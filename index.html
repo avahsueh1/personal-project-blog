@@ -711,6 +711,34 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* Project updates, December 2026. */
+    .project-index { display: none; }
+    .project:not(.project-featured) { grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.65fr) 150px; }
+    .project:not(.project-featured) .project-detail { grid-column: 1 / -1; }
+    .project-tech, .status, .project-featured .status, .note-meta, .section-kicker { font-size: .875rem; text-transform: none; }
+    .project p { font-size: 1rem; }
+    .project-detail summary { font-size: .95rem; }
+    .project-featured.drone-feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; padding: 28px; gap: 28px; background: #f8f3fc; }
+    .project-featured.drone-feature > * { margin: 0; min-width: 0; }
+    .drone-media { grid-row: 1 / 4; }
+    .drone-media video { display: block; width: 100%; aspect-ratio: 16/9; background: #171b23; border-radius: 12px; }
+    .drone-media figcaption { font-size: .875rem; line-height: 1.6; margin-top: 12px; color: var(--muted); }
+    .drone-feature .project-detail { grid-column: 1 / -1; }
+    .drone-feature .training-facts span { font-size: .875rem; }
+    .project-link { line-height: 1.5; }
+    .project-story p + p { margin-top: 12px; }
+    .work-intro { margin: -38px 0 40px; max-width: 700px; color: var(--muted); line-height: 1.7; }
+    .reveal { opacity: 1; transform: none; }
+    @media (max-width: 780px) {
+      .project-featured.drone-feature { grid-template-columns: 1fr; padding: 20px; }
+      .drone-media { grid-row: auto; }
+      .project:not(.project-featured) { grid-template-columns: 1fr; }
+      .project:not(.project-featured) .project-description, .project:not(.project-featured) .project-actions { grid-column: 1; }
+      .project-actions, .project-link { justify-self: start; }
+      .work-intro { margin-top: -20px; }
+    }
+
   </style>
 </head>
 <body>
@@ -722,7 +750,7 @@
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="#work">Work</a></li>
-        <li><a href="#direction">AI Direction</a></li>
+        <li><a href="#direction">Current work</a></li>
         <li><a href="#notes">Experience</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -735,7 +763,7 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <h1>Ava<br>Hsueh</h1>
-          <p class="hero-body">I'm a UCLA student studying Mathematics of Computation and Statistics &amp; Data Science. Here are the software, AI, and data projects I've been working on.</p>
+          <p class="hero-body">I'm a UCLA student studying Mathematics of Computation and Statistics &amp; Data Science. I build software, explore machine learning, and test how systems behave when things get messy. These are my projects and contributions.</p>
           <div class="hero-actions">
             <a class="button primary" href="#work">View selected work</a>
             <a class="button" href="#about">About me</a>
@@ -763,7 +791,24 @@
         <h2>My projects</h2>
       </div>
 
+      <p class="work-intro">A selection of independent builds, research experiments, and contributions to existing products. Open each project for the details behind the work.</p>
       <div class="project-list">
+        <article class="project project-featured drone-feature reveal" id="elodin">
+          <figure class="drone-media">
+            <video controls playsinline preload="metadata" poster="assets/drone-preview.png" aria-label="Elodin simulated drone turn and return with animated rotors" aria-describedby="drone-caption">
+              <source src="assets/drone-rotors-discord.mp4" type="video/mp4">
+              <a href="assets/drone-rotors-discord.mp4">Download the drone demo</a>
+            </video>
+            <figcaption id="drone-caption">A simulated turn-and-return maneuver in Elodin: 2× playback, then 100× slow motion to show rotor motion. This nominal demo is separate from the noisy and delayed-feedback evaluations.</figcaption>
+          </figure>
+          <div><span class="status">Independent project / Open source</span><h3 style="margin-top:14px">Elodin Drone<br>Maneuver Planner</h3></div>
+          <div class="project-description"><p>I built a motor-aware yaw maneuver planner and a reproducible simulation workflow to study weak motors, sensor noise, and delayed or missing RPM feedback. The project combines controller improvements with paired experiments and focused upstream fixes.</p><span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
+            <div class="training-facts"><div><strong>9,200 / 9,216</strong><span>Full maneuver passes with the revised controller</span></div><div><strong>1,154</strong><span>Failures recovered in matched evaluation cases</span></div></div>
+          </div>
+          <div class="project-actions"><a class="project-link" href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">Explore the project</a><a class="project-link" href="https://github.com/elodin-sys/elodin/pull/1014" target="_blank" rel="noopener noreferrer">Yaw mixer contribution</a></div>
+          <details class="project-detail"><summary>Experiments, results, and limitations</summary><div class="project-story"><p class="story-heading">Testing the controller beyond a clean demo</p><p>In a held-out paired study, age-aware RPM compensation increased full maneuver passes from 8,046 to 9,200 out of 9,216 cases. All revised cases stayed within the target altitude band of 10 ± 0.5 m; 16 still failed the final vertical-speed settling requirement. There were no newly failing matched cases.</p><p>The work uses frozen controller selections, fresh evaluation seeds, saved traces, and independent audits. It is simulation-only: synthetic faults and noise, with no physical drone validation. Implementation and experiment preparation are AI-assisted.</p><p>I also contributed a yaw-headroom correction to Elodin, preserving roll and pitch authority under yaw saturation, with regression coverage.</p></div></details>
+        </article>
+
         <article class="project project-featured reveal" id="brighter-finance">
           <a class="screenshot-card finance-shot" href="assets/brighter-finance-screen.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size Brighter Finance screenshot">
             <div class="screenshot-toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>brighterfinance.co</span><span aria-hidden="true">↗</span></div>
@@ -771,11 +816,11 @@
             <span class="screenshot-caption">PUBLIC DEMO <span>View screenshot ↗</span></span>
           </a>
           <div class="project-identity"><img class="project-logo" src="assets/brighter-finance-logo.svg" alt="" width="56" height="56"><div><h3>Brighter Finance</h3><span class="status">In progress · Mandalena LLC</span></div></div>
-          <div class="project-description"><p>I build a finance research application that brings market data, news, and SEC filings into one place. My work includes React interfaces, relational data models, API integrations, and a fleet dashboard with city selection and keyboard-accessible markers.</p><span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span></div>
+          <div class="project-description"><p>I build a finance research application that brings market data, news, and SEC filings into one place. My work spans React interfaces, relational data models, API integrations, and Ask Brighter, a member-facing research assistant with source-linked answers.</p><span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span></div>
           <div class="project-actions"><a class="project-link" href="https://brighterfinance.co/demo" target="_blank" rel="noopener noreferrer">Open demo ↗</a></div>
           <details class="project-detail">
             <summary>Behind the build</summary>
-            <div class="project-story"><p class="story-heading">From scattered sources to a useful research workflow</p><p>The fleet interface presents dated source information so users can distinguish reported vehicle counts from live activity. I also built a maintenance planner that identifies pending work and produces review reports.</p></div>
+            <div class="project-story"><p class="story-heading">From scattered sources to a useful research workflow</p><p>The fleet interface presents dated source information so users can distinguish reported vehicle counts from live activity. Ask Brighter connects member questions to published research passages and source citations. Ongoing infrastructure work focuses on shared Redis caching and background indexing, with AWS Amplify hosting and Supabase for content.</p></div>
           </details>
         </article>
         <article class="project project-featured reveal" id="nourishme">
@@ -792,6 +837,7 @@
             <div class="project-story"><p class="story-heading">A daily workflow, from food entry to saved records</p><p>This project connects a user-facing interface with food data and a relational backend. Recent work includes custom-domain setup and improvements to logging and entry workflows.</p></div>
           </details>
         </article>
+        <article class="project reveal" id="orgorg"><div><h3>OrgOrg</h3><span class="status">Product contribution</span></div><div class="project-description"><p>I contribute to a founder CRM that connects Gmail and Calendar with fundraising workflows. My work includes investor-meeting reminders, financial summaries, profile settings, and developer tooling.</p><span class="project-tech">TypeScript / Next.js / React / Convex / Google OAuth</span></div><div class="project-actions"><a class="project-link" href="mailto:avahsueh1@ucla.edu">Get in touch</a></div><details class="project-detail"><summary>Behind the build</summary><div class="project-story"><p>Built debrief reminders that surface in the notification inbox, group by fundraising round, and avoid a burst of historical alerts. Fixed inconsistent burn and runway summaries, reorganized profile settings, improved Windows development support, and added CRM regression coverage. Further work on AI-suggested pipeline stage changes is planned. The repository is private.</p></div></details></article><article class="project reveal" id="mujoco"><div><h3>Fusion-to-MuJoCo Harness</h3><span class="status">BruinML / Robotics</span></div><div class="project-description"><p>A repeatable way to test motion requests against a Fusion-designed robot in MuJoCo. The harness reads actuator names and limits, prepares an LLM prompt, validates a JSON motion plan, and replays it in simulation.</p><span class="project-tech">Python / MuJoCo / JSON validation / CAD</span></div><div class="project-actions"><a class="project-link" href="https://github.com/PhysicalAI-BML" target="_blank" rel="noopener noreferrer">Project organization</a></div><details class="project-detail"><summary>Behind the build</summary><div class="project-story"><p>The current workflow takes a prompt to an external LLM, then validates and simulates its returned plan. Saved plans can be replayed without another model call. A single-command hosted or local model integration is planned; the existing controller is scripted, not a trained RL policy.</p></div></details></article><article class="project reveal" id="retrieval"><div><h3>Evidence-Based Retrieval</h3><span class="status">Research in progress</span></div><div class="project-description"><p>I am developing a retrieval evaluation workflow for finding connected evidence across documents, with extensions for de-identified email threads and multimedia. The focus is answer support, context efficiency, and reproducible comparisons.</p><span class="project-tech">Python / Retrieval evaluation / Hybrid search / Evidence tracking</span></div><div class="project-actions"><a class="project-link" href="mailto:avahsueh1@ucla.edu">Get in touch</a></div><details class="project-detail"><summary>Behind the build</summary><div class="project-story"><p>The evaluation compares keyword, semantic, hybrid, and graph-assisted retrieval, alongside full-context and memory-based approaches. It considers evidence coverage, multi-document completeness, tokens, and latency. Real de-identified email validation awaits an approved sample; image and video support remain development goals.</p></div></details></article><article class="project reveal" id="qdrant"><div><h3>Qdrant Diagnostics</h3><span class="status">Open-source contribution</span></div><div class="project-description"><p>Fixed pathname parsing in a memory diagnostic tool so filenames with spaces and deleted-file suffixes remain intact. Added six regression tests to protect filtering, aggregation, and reported cache percentages.</p><span class="project-tech">Python / Linux smaps / unittest</span></div><div class="project-actions"><a class="project-link" href="https://github.com/qdrant/qdrant/pull/11802" target="_blank" rel="noopener noreferrer">View contribution</a></div><details class="project-detail"><summary>Behind the build</summary><div class="project-story"><p>The original parser kept only the last whitespace-separated token of a pathname. The correction preserves the entire pathname after the five metadata fields. Six tests cover complete paths, distinct and repeated mappings, exclusions, verbose output, and aggregate percentages.</p></div></details></article>
         <article class="project reveal" id="qwen-sft">
           <span class="project-index">03</span>
           <div><h3>Qwen Reasoning<br>Fine-Tuning</h3><span class="status">Independent ML project</span></div>
@@ -827,7 +873,7 @@
           <div class="project-actions"><a class="project-link" href="https://github.com/avahsueh1/yelp-qsr-business-analysis" target="_blank" rel="noopener noreferrer">View code ↗</a></div>
           <details class="project-detail">
             <summary>Explore project details</summary>
-            <div class="project-story"><p class="story-heading">Raw reviews → Parquet → validation → analysis</p><p>Moving from raw JSON to Parquet reduced query latency by more than 60% in my project workflow. Automated checks flag null text, spam, and anomalies before downstream sentiment and topic analysis.</p></div>
+            <div class="project-story"><p class="story-heading">Raw reviews → Parquet → validation → analysis</p><p>The pipeline moves raw JSON into Parquet and checks missing text, spam, and anomalies before analysis. Sentiment and topic analysis explore differences across brands, service experiences, and time periods.</p></div>
           </details>
         </article>
         <article class="project reveal" id="options">
@@ -871,7 +917,7 @@
         </div>
         <div>
           <p class="direction-copy">I'm interested in software development and machine learning, especially the math behind language models.</p>
-          <p class="direction-small">My recent work includes fine-tuning Qwen, building web applications, and automating tasks with AI tools.</p>
+          <p class="direction-small">My recent work spans drone-control experiments in Elodin, research retrieval, founder CRM automation, and contributions to open-source tools.</p>
         </div>
       </div>
     </section>
