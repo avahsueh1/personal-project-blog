@@ -1046,3 +1046,6 @@
 .dialog-title-links { display: flex; align-items: center; gap: 20px; }
 .dialog-title-links h2 { margin: 0; }
 #work .uniform-card .project-actions:has(.demo-link) { justify-content: flex-end; }
+
+#work .uniform-card .read-more { width: auto; justify-self: end; padding: 8px 0 8px 16px; border: 0; border-radius: 0; background: transparent; text-decoration: none; }
+#work .uniform-card .read-more:hover { background: transparent; color: #633049; }
