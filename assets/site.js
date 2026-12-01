@@ -85,6 +85,7 @@ if (resumeSection && resumeSection.dataset.resumeUrl) {
   const viewer = document.getElementById('resume-viewer');
   const open = document.getElementById('resume-open');
   const print = document.getElementById('resume-print');
+  viewer.addEventListener('load', () => { print.disabled = false; }, { once: true });
   viewer.src = url;
   viewer.hidden = false;
   open.href = url;
@@ -92,7 +93,7 @@ if (resumeSection && resumeSection.dataset.resumeUrl) {
   open.rel = 'noopener noreferrer';
   open.removeAttribute('aria-disabled');
   document.getElementById('resume-status').hidden = true;
-  viewer.addEventListener('load', () => { print.disabled = false; });
+
   print.addEventListener('click', () => {
     try { viewer.contentWindow.focus(); viewer.contentWindow.print(); }
     catch { window.open(url, '_blank', 'noopener,noreferrer'); }

@@ -1041,3 +1041,8 @@
 .dialog-header > .dialog-close { justify-self: end; }
 #work .uniform-card .project-actions:has(.demo-link) { justify-content: center; }
 @media(max-width:700px) { .dialog-header:has(> .demo-link) { grid-template-columns: minmax(0,1fr) auto; } .dialog-header > .demo-link { grid-column: 1 / -1; grid-row: 2; } .dialog-header > .dialog-close { grid-column: 2; grid-row: 1; } }
+
+/* Demo links sit beside modal titles and at the right of preview cards. */
+.dialog-title-links { display: flex; align-items: center; gap: 20px; }
+.dialog-title-links h2 { margin: 0; }
+#work .uniform-card .project-actions:has(.demo-link) { justify-content: flex-end; }
