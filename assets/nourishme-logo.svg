@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Nourish</title>
+  <rect width="64" height="64" rx="18" fill="#95634f"/>
+  <path d="M17 39C16 23 29 14 48 15C49 33 39 46 24 44Z" fill="#fbf8f4"/>
+  <path d="M19 49C24 37 31 28 41 22" fill="none" stroke="#95634f" stroke-width="4" stroke-linecap="round"/>
+</svg>

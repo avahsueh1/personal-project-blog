@@ -1079,3 +1079,7 @@
 #work .uniform-card .project-tech { display: block; height: auto; max-height: none; overflow: visible; -webkit-line-clamp: unset; -webkit-box-orient: initial; overflow-wrap: anywhere; }
 #work .uniform-card .card-footer { margin-top: auto; padding-top: 4px; min-height: 44px; flex-shrink: 0; }
 @media(max-width:700px) { #work .project-list { grid-auto-rows: auto; } }
+
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-icon { display: block; flex-shrink: 0; width: 30px; height: 30px; }
+.brand-dot { margin-left: -10px; }
