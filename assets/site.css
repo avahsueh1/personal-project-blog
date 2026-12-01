@@ -969,3 +969,7 @@
 .resume-actions [disabled], .resume-actions [aria-disabled="true"] { opacity: .5; cursor: default; }
 #resume-viewer { width: 100%; height: 80vh; border: 0; background: white; border-radius: 12px; }
 #resume-status { color: var(--muted); margin-top: 24px; }
+
+#work .uniform-card .card-title-brand { display: flex; align-items: center; gap: 12px; }
+.card-title-brand img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+#work .card-title-brand .nourish-wordmark { flex-shrink: 0; font-size: 1rem; }
