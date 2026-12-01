@@ -1035,3 +1035,9 @@
 
 .dialog-header .dialog-close { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .dialog-header .dialog-close:hover { background: transparent; color: #633049; }
+
+.dialog-header:has(> .demo-link) { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(44px,1fr); }
+.dialog-header > .demo-link { justify-self: center; white-space: nowrap; }
+.dialog-header > .dialog-close { justify-self: end; }
+#work .uniform-card .project-actions:has(.demo-link) { justify-content: center; }
+@media(max-width:700px) { .dialog-header:has(> .demo-link) { grid-template-columns: minmax(0,1fr) auto; } .dialog-header > .demo-link { grid-column: 1 / -1; grid-row: 2; } .dialog-header > .dialog-close { grid-column: 2; grid-row: 1; } }

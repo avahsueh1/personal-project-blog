@@ -13,3 +13,9 @@ Added December 1, 2026.
 - MuJoCo, automation, and Qdrant: HTML workflow/example illustrations; labeled as illustrations, not screenshots.
 
 Existing Brighter Finance and NourishMe screenshots and the Elodin video are retained. Figures open at full size, use lazy loading and descriptive alternate text. Decorative card outlines remain removed.
+
+
+## Copart forecasting preview
+- Source: https://github.com/avahsueh1/citadel-comp/blob/main/docs/figures/06-predictive-weather.svg
+- Original SVG copied without alteration; source blob 4e75acfcc6e7f1f5cb75cee010cdcf0db10ba798.
+- Forecast dated September 30, 2026; seasonal NOAA event-count outlook, not a revenue forecast. Method: docs/predictive-weather-methodology.md in source repo.
