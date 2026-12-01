@@ -1049,3 +1049,13 @@
 
 #work .uniform-card .read-more { width: auto; justify-self: end; padding: 8px 0 8px 16px; border: 0; border-radius: 0; background: transparent; text-decoration: none; }
 #work .uniform-card .read-more:hover { background: transparent; color: #633049; }
+
+/* Compact actions share one row in all preview cards. */
+#work .project.uniform-card { grid-template-rows: 172px 96px 78px 64px minmax(44px,auto); gap: 12px; }
+#work .uniform-card .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#work .uniform-card .card-footer .project-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px 16px; min-width: 0; }
+#work .uniform-card .card-footer .project-link { align-self: center; line-height: 1.4; }
+#work .uniform-card .card-footer .demo-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0; }
+#work .uniform-card .card-footer .read-more { flex-shrink: 0; margin-left: auto; min-height: 44px; padding: 0; line-height: 1.4; font-size: .875rem; }
+.active-tag { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; padding: 4px 9px; border: 0; border-radius: 999px; background: rgb(32 155 87 / 10%); color: #247146; font-size: .75rem; font-weight: 600; line-height: 1.5; }
+.active-tag > span { width: 6px; height: 6px; border-radius: 50%; background: #299458; }
