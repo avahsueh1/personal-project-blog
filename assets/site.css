@@ -1028,3 +1028,5 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   h1, .hero-body, .hero-actions, .agent-scene, .reveal { opacity: 1; }
 }
+
+.project-link.demo-link { border-bottom: 0; text-decoration: none; }
