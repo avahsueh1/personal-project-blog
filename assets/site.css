@@ -991,3 +991,6 @@
 #work .work-intro { margin-bottom: 20px; }
 .page-heading { margin-bottom: 20px; }
 .home-section-title { margin-bottom: 20px; }
+
+.about-copy .home-contact { margin-top: 24px; justify-content: flex-start; gap: 8px 20px; }
+.about-copy .home-contact h3 { font: 600 1rem 'Manrope',sans-serif; margin: 0; }
