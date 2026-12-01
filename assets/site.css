@@ -1006,3 +1006,25 @@
 .about-visual .home-contact { margin-top: 18px; justify-content: flex-start; }
 .about-visual .social-icons { gap: 4px; }
 .about-visual .social-icon { padding: 8px 6px; }
+
+/* A complete first screen before the projects begin. */
+.home-main .hero { min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); max-height: none; }
+.home-main .hero-inner { min-height: inherit; padding-block: clamp(32px,6vh,72px); }
+.reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #work .uniform-card { transition: box-shadow 220ms ease, background 220ms ease; }
+  #work .uniform-card:hover { box-shadow: 0 12px 32px #49333f0d; }
+  @supports (animation-timeline: scroll()) {
+    .home-main .hero::before {
+      animation: hero-grid-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 85vh;
+    }
+    @keyframes hero-grid-drift { from { transform: translateY(0); } to { transform: translateY(64px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  h1, .hero-body, .hero-actions, .agent-scene, .reveal { opacity: 1; }
+}

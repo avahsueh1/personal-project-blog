@@ -14,16 +14,28 @@
       }
     });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const activeReveals = new Set();
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        revealObserver.unobserve(entry.target);
+        entry.target.classList.add('visible');
+        if (motionPreference.matches || !entry.target.animate) return;
+        const siblings = entry.target.parentElement?.querySelectorAll('.uniform-card');
+        const index = siblings ? Array.from(siblings).indexOf(entry.target) : 0;
+        const animation = entry.target.animate([
+          { opacity: 0, transform: 'translateY(28px) scale(.985)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ], { duration: 650, delay: Math.max(0, index % 3) * 85, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        activeReveals.add(animation);
+        animation.finished.then(() => activeReveals.delete(animation)).catch(() => activeReveals.delete(animation));
       });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    }, { threshold: .08, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.reveal, .uniform-card, .home-section-title').forEach(element => revealObserver.observe(element));
+    motionPreference.addEventListener('change', () => {
+      if (motionPreference.matches) activeReveals.forEach(animation => animation.cancel());
+    });
 
     const scene = document.querySelector('.agent-scene');
     const hero = document.querySelector('.hero');
