@@ -1069,3 +1069,13 @@
 #work .uniform-card .card-footer .project-actions { margin: 0; padding: 0; }
 #work .uniform-card .card-footer .project-link, #work .uniform-card .card-footer .read-more { font-size: .875rem; line-height: 1.4; }
 .dialog-title-links .github-link { display: inline-flex; align-items: center; gap: 5px; border: 0; text-decoration: none; }
+
+/* Let wrapped content determine card height instead of clipping text. */
+#work .project-list { grid-auto-rows: 1fr; align-items: stretch; }
+#work .project.uniform-card { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+#work .uniform-card .card-preview { flex: 0 0 150px; }
+#work .uniform-card .card-heading { min-height: 0; }
+#work .uniform-card .card-description,
+#work .uniform-card .project-tech { display: block; height: auto; max-height: none; overflow: visible; -webkit-line-clamp: unset; -webkit-box-orient: initial; overflow-wrap: anywhere; }
+#work .uniform-card .card-footer { margin-top: auto; padding-top: 4px; min-height: 44px; flex-shrink: 0; }
+@media(max-width:700px) { #work .project-list { grid-auto-rows: auto; } }
