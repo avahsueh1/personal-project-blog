@@ -65,3 +65,23 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
   if (legacyRoutes[hash]) location.replace(legacyRoutes[hash]);
   else if (projects.includes(hash)) location.replace('/projects.html#'+hash);
 }
+
+const resumeSection = document.querySelector('[data-resume-url]');
+if (resumeSection && resumeSection.dataset.resumeUrl) {
+  const url = resumeSection.dataset.resumeUrl;
+  const viewer = document.getElementById('resume-viewer');
+  const open = document.getElementById('resume-open');
+  const print = document.getElementById('resume-print');
+  viewer.src = url;
+  viewer.hidden = false;
+  open.href = url;
+  open.target = '_blank';
+  open.rel = 'noopener noreferrer';
+  open.removeAttribute('aria-disabled');
+  document.getElementById('resume-status').hidden = true;
+  viewer.addEventListener('load', () => { print.disabled = false; });
+  print.addEventListener('click', () => {
+    try { viewer.contentWindow.focus(); viewer.contentWindow.print(); }
+    catch { window.open(url, '_blank', 'noopener,noreferrer'); }
+  });
+}
