@@ -1059,3 +1059,13 @@
 #work .uniform-card .card-footer .read-more { flex-shrink: 0; margin-left: auto; min-height: 44px; padding: 0; line-height: 1.4; font-size: .875rem; }
 .active-tag { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; padding: 4px 9px; border: 0; border-radius: 999px; background: rgb(32 155 87 / 10%); color: #247146; font-size: .75rem; font-weight: 600; line-height: 1.5; }
 .active-tag > span { width: 6px; height: 6px; border-radius: 50%; background: #299458; }
+
+/* Equal, compact cards with no unused action rows. */
+#work .project.uniform-card { grid-template-rows: 150px 96px 72px 44px 44px; gap: 10px; padding: 20px; align-content: start; }
+#work .uniform-card .card-preview { height: 150px; }
+#work .uniform-card .card-description { line-height: 1.5; margin: 0; }
+#work .uniform-card .project-tech { margin: 0; line-height: 1.5; -webkit-line-clamp: 2; }
+#work .uniform-card .card-footer { align-self: stretch; margin: 0; padding: 0; }
+#work .uniform-card .card-footer .project-actions { margin: 0; padding: 0; }
+#work .uniform-card .card-footer .project-link, #work .uniform-card .card-footer .read-more { font-size: .875rem; line-height: 1.4; }
+.dialog-title-links .github-link { display: inline-flex; align-items: center; gap: 5px; border: 0; text-decoration: none; }
