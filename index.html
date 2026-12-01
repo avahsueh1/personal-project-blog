@@ -742,6 +742,42 @@
   
     #work .section-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; }
     #work .work-intro { margin: 0 0 40px; }
+  
+    /* Give project content consistent breathing room at every width. */
+    #work .project-list { row-gap: 36px; }
+    #work .project:not(.project-featured) {
+      padding: 44px 36px;
+      column-gap: 36px;
+      row-gap: 28px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fffdfd;
+      transition: background 180ms ease;
+    }
+    #work .project:not(.project-featured) > * { min-width: 0; }
+    #work .project:not(.project-featured) h3 { margin-bottom: 18px; line-height: 1.15; overflow-wrap: anywhere; }
+    #work .project .status { padding: 7px 11px; line-height: 1.6; }
+    #work .project:not(.project-featured) .project-tech { margin-top: 20px; line-height: 1.8; }
+    #work .project:not(.project-featured) .project-actions { padding-top: 6px; }
+    #work .project:not(.project-featured) .project-detail {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    #work .project:not(.project-featured) .project-detail summary { padding: 12px 4px; line-height: 1.6; }
+    #work .project:not(.project-featured) .project-story { margin: 18px 0 4px; padding: 8px 24px; }
+    @media (max-width: 1000px) {
+      #work .project:not(.project-featured) { grid-template-columns: 1fr; padding: 36px 28px; gap: 24px; }
+      #work .project:not(.project-featured) .project-description,
+      #work .project:not(.project-featured) .project-actions,
+      #work .project:not(.project-featured) .project-detail { grid-column: 1; }
+      #work .project:not(.project-featured) .project-link { justify-self: start; }
+    }
+    @media (max-width: 480px) {
+      #work .project-list { row-gap: 28px; }
+      #work .project:not(.project-featured) { padding: 30px 22px; }
+      #work .project:not(.project-featured) .project-story { padding-left: 18px; padding-right: 4px; }
+    }
   </style>
 </head>
 <body>
