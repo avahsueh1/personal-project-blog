@@ -1081,5 +1081,5 @@
 @media(max-width:700px) { #work .project-list { grid-auto-rows: auto; } }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; }
-.brand-icon { display: block; flex-shrink: 0; width: 30px; height: 30px; }
+.brand-icon { display: block; flex-shrink: 0; width: 38px; height: 38px; }
 .brand-dot { margin-left: -10px; }
