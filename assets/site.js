@@ -63,6 +63,7 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
   const hash=location.hash.slice(1);
   const projects=["elodin","brighter-finance","nourishme","orgorg","mujoco","retrieval","qdrant","qwen-sft","mealstretch","yelp","options","automation"];
   if (legacyRoutes[hash]) location.replace(legacyRoutes[hash]);
+  else if (['orgorg','mealstretch'].includes(hash)) location.replace('/experience.html#'+hash);
   else if (projects.includes(hash)) location.replace('/projects.html#'+hash);
 }
 
@@ -85,3 +86,5 @@ if (resumeSection && resumeSection.dataset.resumeUrl) {
     catch { window.open(url, '_blank', 'noopener,noreferrer'); }
   });
 }
+
+if (location.pathname === '/projects.html' && ['#orgorg','#mealstretch'].includes(location.hash)) location.replace('/experience.html'+location.hash);
