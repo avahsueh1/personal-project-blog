@@ -22,9 +22,71 @@
           <div class="node node-four">EXPLORE</div>
         </div>
       </div>
-    </section><section class="section"><div class="home-section-title"><h2>Projects</h2></div><div class="home-previews">
-<a class="home-preview" href="/projects.html#elodin"><img src="/assets/drone-preview.png" alt="Elodin drone simulation" loading="lazy"><h3>Elodin Drone Maneuver Planner</h3><p>Control experiments and repeatable drone simulations.</p></a>
-<a class="home-preview" href="/projects.html#brighter-finance"><img src="/assets/brighter-finance-screen.png" alt="Brighter Finance dashboard" loading="lazy"><h3>Brighter Finance</h3><p>Market research, interactive dashboards, and source-linked AI answers.</p></a>
-<a class="home-preview" href="/projects.html#nourishme"><img src="/assets/nourishme-screen.png" alt="NourishMe app preview" loading="lazy"><h3>NourishMe</h3><p>Food logging, symptom tracking, and persistent health records.</p></a></div><div style="display:flex;justify-content:center;margin-top:2rem"><a class="button primary" href="/projects.html">View all</a></div></section>
+    </section><section class="section" id="work"><div class="home-section-title"><h2>Projects</h2></div><div class="project-list"><article class="project uniform-card" id="elodin">
+<button type="button" class="card-preview" data-project-dialog="details-elodin" aria-label="Open Elodin Drone Maneuver Planner details"><img src="assets/drone-preview.png" alt="Elodin Drone Maneuver Planner project preview" loading="lazy" decoding="async" class=""><span class="preview-label">Watch demo</span></button>
+<h3>Elodin Drone Maneuver Planner</h3>
+<p class="card-description">A motor-aware drone planner with repeatable simulations for weak motors, noise, and delayed RPM feedback.</p>
+<span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
+<div class="project-actions"><a class="project-link" href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">Explore the project</a><a class="project-link" href="https://github.com/elodin-sys/elodin/pull/1014" target="_blank" rel="noopener noreferrer">Contribution</a></div>
+<button class="read-more" type="button" data-project-dialog="details-elodin">Read more<span class="sr-only"> about Elodin Drone Maneuver Planner</span></button>
+</article>
+<article class="project uniform-card" id="brighter-finance">
+<button type="button" class="card-preview" data-project-dialog="details-brighter-finance" aria-label="Open Brighter Finance details"><img src="assets/brighter-finance-screen.png" alt="Brighter Finance project preview" loading="lazy" decoding="async" class=""></button>
+<h3>Brighter Finance</h3>
+<p class="card-description">A finance research platform with market data, source-linked AI answers, and interactive dashboards.</p>
+<span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span>
+<div class="project-actions"><a class="project-link" href="https://brighterfinance.co/demo" target="_blank" rel="noopener noreferrer">Open demo</a></div>
+<button class="read-more" type="button" data-project-dialog="details-brighter-finance">Read more<span class="sr-only"> about Brighter Finance</span></button>
+</article>
+<article class="project uniform-card" id="nourishme">
+<button type="button" class="card-preview" data-project-dialog="details-nourishme" aria-label="Open NourishMe details"><img src="assets/nourishme-screen.png" alt="NourishMe project preview" loading="lazy" decoding="async" class=""></button>
+<h3>NourishMe</h3>
+<p class="card-description">A nutrition and wellness app connecting food logging, symptom tracking, and persistent health records.</p>
+<span class="project-tech">Next.js / TypeScript / Supabase / USDA food data</span>
+<div class="project-actions"><a class="project-link" href="https://www.nourishme.lol/demo" target="_blank" rel="noopener noreferrer">Open demo</a><a class="project-link" href="https://github.com/avahsueh1/calorie-track-app" target="_blank" rel="noopener noreferrer">View code</a></div>
+<button class="read-more" type="button" data-project-dialog="details-nourishme">Read more<span class="sr-only"> about NourishMe</span></button>
+</article></div><div style="display:flex;justify-content:center;margin-top:2rem"><a class="button primary" href="/projects.html">View all</a></div></section><dialog class="project-dialog" id="details-elodin" aria-labelledby="dialog-title-elodin"><div class="dialog-header"><h2 id="dialog-title-elodin">Elodin Drone Maneuver Planner</h2><button type="button" class="dialog-close" aria-label="Close project details">Close</button></div><div class="dialog-body">
+          <figure class="drone-media">
+            <video controls playsinline preload="metadata" poster="assets/drone-preview.png" aria-label="Elodin simulated drone turn and return with animated rotors" aria-describedby="drone-caption">
+              <source src="assets/drone-rotors-discord.mp4" type="video/mp4">
+              <a href="assets/drone-rotors-discord.mp4">Download the drone demo</a>
+            </video>
+            <figcaption id="drone-caption">A simulated turn-and-return maneuver in Elodin: 2× playback, then 100× slow motion to show rotor motion. This nominal demo is separate from the noisy and delayed-feedback evaluations.</figcaption>
+          </figure>
+          <div><span class="status">Independent project / Open source</span><h3 style="margin-top:14px">Elodin Drone<br>Maneuver Planner</h3></div>
+          <div class="project-description"><p>I built a motor-aware yaw maneuver planner and a reproducible simulation workflow to study weak motors, sensor noise, and delayed or missing RPM feedback. The project combines controller improvements with paired experiments and focused upstream fixes.</p><span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
+            <div class="training-facts"><div><strong>9,200 / 9,216</strong><span>Full maneuver passes with the revised controller</span></div><div><strong>1,154</strong><span>Failures recovered in matched evaluation cases</span></div></div>
+          </div>
+          <div class="project-actions"><a class="project-link" href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">Explore the project</a><a class="project-link" href="https://github.com/elodin-sys/elodin/pull/1014" target="_blank" rel="noopener noreferrer">Yaw mixer contribution</a></div>
+          <details class="project-detail" open><summary>Experiments, results, and limitations</summary><div class="project-story"><p class="story-heading">Testing the controller beyond a clean demo</p><p>In a held-out paired study, age-aware RPM compensation increased full maneuver passes from 8,046 to 9,200 out of 9,216 cases. All revised cases stayed within the target altitude band of 10 ± 0.5 m; 16 still failed the final vertical-speed settling requirement. There were no newly failing matched cases.</p><p>The work uses frozen controller selections, fresh evaluation seeds, saved traces, and independent audits. It is simulation-only: synthetic faults and noise, with no physical drone validation. Implementation and experiment preparation are AI-assisted.</p><p>I also contributed a yaw-headroom correction to Elodin, preserving roll and pitch authority under yaw saturation, with regression coverage.</p></div><figure class="project-visual"><a href="assets/elodin-rpm-comparison.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Altitude ranges under different motor strengths and RPM feedback delays"><img src="assets/elodin-rpm-comparison.png" alt="Altitude ranges under different motor strengths and RPM feedback delays" loading="lazy" decoding="async"></a><figcaption>Held-out simulation: altitude ranges across motor strengths and telemetry conditions. Open the figure to inspect labels. <a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/main/docs/rpm-age.md" target="_blank" rel="noopener noreferrer">Experiment report</a>.</figcaption></figure></details>
+        </div></dialog>
+<dialog class="project-dialog" id="details-brighter-finance" aria-labelledby="dialog-title-brighter-finance"><div class="dialog-header"><h2 id="dialog-title-brighter-finance">Brighter Finance</h2><button type="button" class="dialog-close" aria-label="Close project details">Close</button></div><div class="dialog-body">
+          <a class="screenshot-card finance-shot" href="assets/brighter-finance-screen.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size Brighter Finance screenshot">
+            <div class="screenshot-toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>brighterfinance.co</span><span aria-hidden="true">↗</span></div>
+            <img class="project-screenshot" src="assets/brighter-finance-screen.png" alt="Brighter Finance public demo showing the Tesla dashboard and robotaxi rollout map." width="1270" height="714" loading="lazy">
+            <span class="screenshot-caption">PUBLIC DEMO <span>View screenshot ↗</span></span>
+          </a>
+          <div class="project-identity"><img class="project-logo" src="assets/brighter-finance-logo.svg" alt="" width="56" height="56"><div><h3>Brighter Finance</h3><span class="status">In progress · Mandalena LLC</span></div></div>
+          <div class="project-description"><p>I build a finance research application that brings market data, news, and SEC filings into one place. My work spans React interfaces, relational data models, API integrations, and Ask Brighter, a member-facing research assistant with source-linked answers.</p><span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span></div>
+          <div class="project-actions"><a class="project-link" href="https://brighterfinance.co/demo" target="_blank" rel="noopener noreferrer">Open demo ↗</a></div>
+          <details class="project-detail" open>
+            <summary>Behind the build</summary>
+            <div class="project-story"><p class="story-heading">From scattered sources to a useful research workflow</p><p>The fleet interface presents dated source information so users can distinguish reported vehicle counts from live activity. Ask Brighter connects member questions to published research passages and source citations. Ongoing infrastructure work focuses on shared Redis caching and background indexing, with AWS Amplify hosting and Supabase for content.</p></div>
+          </details>
+        </div></dialog>
+<dialog class="project-dialog" id="details-nourishme" aria-labelledby="dialog-title-nourishme"><div class="dialog-header"><h2 id="dialog-title-nourishme">NourishMe</h2><button type="button" class="dialog-close" aria-label="Close project details">Close</button></div><div class="dialog-body">
+          <a class="screenshot-card nourish-shot" href="assets/nourishme-screen.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size NourishMe screenshot">
+            <div class="screenshot-toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>nourishme.lol</span><span aria-hidden="true">↗</span></div>
+            <img class="project-screenshot" src="assets/nourishme-screen.png" alt="Nourish nutrition dashboard with daily energy, nutrient totals, and a wellness check-in." width="1280" height="720" loading="lazy">
+            <span class="screenshot-caption">APP PREVIEW <span>View screenshot ↗</span></span>
+          </a>
+          <div class="project-identity"><span class="nourish-wordmark" aria-label="Nourish">Nourish</span><div><h3>NourishMe</h3><span class="status">Active development</span></div></div>
+          <div class="project-description"><p>A mobile-first nutrition and wellness app with food logging, symptom-entry workflows, and persistent records. I refine the experience through usability feedback and deploy the application on AWS Amplify.</p><span class="project-tech">Next.js / TypeScript / Supabase / USDA food data</span></div>
+          <div class="project-actions"><a class="project-link" href="https://www.nourishme.lol/demo" target="_blank" rel="noopener noreferrer">Open demo ↗</a><a class="project-link" href="https://github.com/avahsueh1/calorie-track-app" target="_blank" rel="noopener noreferrer">View code ↗</a></div>
+          <details class="project-detail" open>
+            <summary>Behind the build</summary>
+            <div class="project-story"><p class="story-heading">A daily workflow, from food entry to saved records</p><p>This project connects a user-facing interface with food data and a relational backend. Recent work includes custom-domain setup and improvements to logging and entry workflows.</p></div>
+          </details>
+        </div></dialog>
 <section class="section overview-grid"><div class="overview-card"><h2>Experience</h2><p>My work spans software contributions, research, consulting, and community leadership.</p><a href="/experience.html">Explore my experience</a></div><div class="overview-card home-about"><img class="home-about-portrait" src="/assets/ava-portrait.jpg" alt="Ava Hsueh" loading="lazy"><div><h2>A little about me</h2><p>I'm a UCLA student studying Mathematics of Computation and Statistics &amp; Data Science, interested in software and AI engineering.</p><a href="/about.html">More about me</a></div></div></section>
 <section class="section"><div class="home-section-title"><h2>Let's connect</h2><a href="/contact.html">Contact me</a></div></section></main><footer class="page-footer"><span>Ava Hsueh · Software &amp; AI</span><a href="/contact.html">Get in touch</a></footer></body></html>
