@@ -952,3 +952,10 @@
 .home-preview img { height:180px; }
 .page-footer { width:calc(100% - 32px); }
 }
+
+/* Minimal contact icon links. */
+.social-icons { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 32px; }
+.social-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; color: #86435f; border-radius: 14px; text-decoration: none; transition: background .15s, color .15s; }
+.social-icon svg { display: block; width: 32px; height: 32px; }
+.social-icon:hover { color: #633049; background: #f3e1eb; }
+.social-icon:focus-visible { outline: 3px solid #9b456b; outline-offset: 4px; }
