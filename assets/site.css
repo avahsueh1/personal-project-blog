@@ -1,7 +1,7 @@
 
     :root {
       --ink: #49333f;
-      --paper: #fff9f7;
+      --paper: #fffdf7;
       --paper-strong: #ffffff;
       --muted: #786370;
       --line: #ead7df;
@@ -660,7 +660,7 @@
     /* Personal palette: rose lettering, blush paper, and lavender accents. */
     .site-header { background: #fff9f7ee; color: var(--ink); border-color: var(--line); }
     .brand-dot, .nav-links a:hover, .nav-links a:focus-visible { color: #9b456b; }
-    .hero { background: radial-gradient(ellipse at 90% 20%, #e9e1f2, transparent 60%), linear-gradient(120deg, #fff6f2, #f9e2e9); color: var(--ink); }
+    .hero { background: radial-gradient(ellipse at 90% 20%, #eee8f3, transparent 65%), linear-gradient(120deg, #fffdf7, #faf5ed); color: var(--ink); }
     .hero::before { opacity: 0.22; background-image: linear-gradient(#d6bdcb 1px, transparent 1px), linear-gradient(90deg, #d6bdcb 1px, transparent 1px); background-size: 64px 64px; }
     h1, h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
     h1 { color: #a74470; }
@@ -691,7 +691,7 @@
     .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .about-tags span { background: #f4e9ef; border: 1px solid #ead7df; padding: 9px 15px; border-radius: 999px; color: #80546e; font-size: 0.8rem; }
     @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
-    @media (max-width: 700px) { .nav-links { background: #fff9f7; border-color: var(--line); } }
+    @media (max-width: 700px) { .nav-links { background: #f4e7ed; border-color: var(--line); } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -802,14 +802,14 @@
     @media(max-width:680px) { .workflow-steps, .path-comparison { grid-template-columns: 1fr; } #work .workflow-visual, #work .code-visual { padding: 22px; } }
 
     /* Brighter surfaces against a slightly deeper blush background. */
-    :root { --paper: #fcf3f5; --paper-strong: #ffffff; }
+    :root { --paper: #fffdf7; --paper-strong: #ffffff; }
     #work .project,
     #work .project:not(.project-featured),
     #work .project-featured.drone-feature { background: #ffffff; }
     #work .project .status,
     .about-tags span { background: #fff4f8; color: #8b3f64; }
     #work .training-facts > div { background: #f7f2fb; }
-    .site-header { background: #fcf3f5f2; }
+    .site-header { background: #f4e7ed; }
     @media (max-width: 700px) { .nav-links { background: #fcf3f5; } }
 
     /* Compact responsive project gallery. */
