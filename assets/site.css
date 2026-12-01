@@ -959,3 +959,6 @@
 .social-icon svg { display: block; width: 32px; height: 32px; }
 .social-icon:hover { color: #633049; background: #f3e1eb; }
 .social-icon:focus-visible { outline: 3px solid #9b456b; outline-offset: 4px; }
+
+/* Keep the homepage About heading visible below the sticky navigation. */
+.home-main #about { scroll-margin-top: 100px; }

@@ -59,7 +59,7 @@
     });
 
 if (location.pathname === '/' || location.pathname === '/index.html') {
-  const legacyRoutes = {work:'/projects.html',direction:'/experience.html',notes:'/experience.html',about:'/about.html',contact:'/contact.html'};
+  const legacyRoutes = {work:'/projects.html',direction:'/experience.html',notes:'/experience.html',contact:'/contact.html'};
   const hash=location.hash.slice(1);
   const projects=["elodin","brighter-finance","nourishme","orgorg","mujoco","retrieval","qdrant","qwen-sft","mealstretch","yelp","options","automation"];
   if (legacyRoutes[hash]) location.replace(legacyRoutes[hash]);
