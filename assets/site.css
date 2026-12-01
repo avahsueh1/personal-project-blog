@@ -978,3 +978,10 @@
 .card-heading { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 #work .uniform-card .card-heading h3 { align-self: auto; }
 .project-category { font: 400 .8rem "DM Mono",monospace; color: #86435f; }
+
+.home-contact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; scroll-margin-top: 100px; }
+.home-contact h2 { font-size: clamp(1.5rem,3vw,2rem); margin: 0; }
+.home-contact .social-icons { margin: 0; gap: 12px; }
+.home-contact .social-icon { min-height: 44px; padding: 8px; gap: 8px; }
+.home-contact .social-icon svg { width: 22px; height: 22px; }
+.home-contact .social-icon span { font-size: .875rem; }
