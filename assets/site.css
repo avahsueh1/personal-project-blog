@@ -1,7 +1,7 @@
 
     :root {
       --ink: #49333f;
-      --paper: #fffdf7;
+      --paper: #fff8f6;
       --paper-strong: #ffffff;
       --muted: #786370;
       --line: #ead7df;
@@ -660,7 +660,7 @@
     /* Personal palette: rose lettering, blush paper, and lavender accents. */
     .site-header { background: #fff9f7ee; color: var(--ink); border-color: var(--line); }
     .brand-dot, .nav-links a:hover, .nav-links a:focus-visible { color: #9b456b; }
-    .hero { background: radial-gradient(ellipse at 90% 20%, #eee8f3, transparent 65%), linear-gradient(120deg, #fffdf7, #faf5ed); color: var(--ink); }
+    .hero { background: radial-gradient(ellipse at 90% 20%, #eee8f3, transparent 65%), linear-gradient(120deg, #fff8f6, #fcf2f1); color: var(--ink); }
     .hero::before { opacity: 0.22; background-image: linear-gradient(#d6bdcb 1px, transparent 1px), linear-gradient(90deg, #d6bdcb 1px, transparent 1px); background-size: 64px 64px; }
     h1, h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
     h1 { color: #a74470; }
@@ -802,7 +802,7 @@
     @media(max-width:680px) { .workflow-steps, .path-comparison { grid-template-columns: 1fr; } #work .workflow-visual, #work .code-visual { padding: 22px; } }
 
     /* Brighter surfaces against a slightly deeper blush background. */
-    :root { --paper: #fffdf7; --paper-strong: #ffffff; }
+    :root { --paper: #fff8f6; --paper-strong: #ffffff; }
     #work .project,
     #work .project:not(.project-featured),
     #work .project-featured.drone-feature { background: #ffffff; }
