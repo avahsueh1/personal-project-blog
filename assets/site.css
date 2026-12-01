@@ -912,15 +912,15 @@
 
 /* Shared multi-page layout. */
 .nav-links a[aria-current="page"] { opacity: 1; color: #9b456b; }
-.page-main > .section { padding-top: 64px; padding-bottom: 64px; }
+.page-main > .section { padding-top: 32px; padding-bottom: 32px; }
 .page-main .page-title { font-size: clamp(2.6rem,6vw,4.8rem); line-height: 1.1; opacity: 1; animation: none; margin: 0; }
 .page-intro { max-width: 760px; font-size: 1.1rem; line-height: 1.8; color: var(--muted); margin: 24px 0 36px; }
 .page-heading { display: block; margin-bottom: 32px; }
 .page-heading .section-kicker { margin-bottom: 16px; }
-.home-main .hero { min-height: 520px; max-height: none; }
-.home-main .hero-inner { padding: 64px 0; }
+.home-main .hero { min-height: 440px; max-height: none; }
+.home-main .hero-inner { padding: 40px 0; }
 .home-main .hero h1 { font-size: clamp(4rem,8vw,7rem); }
-.home-main .section { padding: 52px 0; }
+.home-main .section { padding: 32px 0; }
 .home-section-title { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 24px; }
 .home-section-title h2 { font-size: clamp(2rem,4vw,3rem); }
 .home-section-title a,.overview-card a { color: #86435f; text-underline-offset: 5px; font-weight: 700; }
@@ -944,11 +944,11 @@
 .experience-current { margin-bottom: 44px; max-width: 900px; }
 .experience-current h2 { font-size: 1.6rem; margin: 28px 0 12px; }
 .experience-current p { font-size: 1rem; line-height: 1.8; color: var(--muted); }
-.page-main #notes.section,.page-main #about.section { padding-top:64px; padding-bottom:64px; }
+.page-main #notes.section,.page-main #about.section { padding-top:32px; padding-bottom:32px; }
 @media(max-width:700px) {
-.home-main .hero { min-height: 460px; }
+.home-main .hero { min-height: 380px; }
 .home-previews,.overview-grid { grid-template-columns:1fr; }
-.home-main .section,.page-main > .section,.page-main #notes.section,.page-main #about.section { padding-top:36px; padding-bottom:36px; }
+.home-main .section,.page-main > .section,.page-main #notes.section,.page-main #about.section { padding-top:24px; padding-bottom:24px; }
 .home-preview img { height:180px; }
 .page-footer { width:calc(100% - 32px); }
 }
@@ -985,3 +985,9 @@
 .home-contact .social-icon { min-height: 44px; padding: 8px; gap: 8px; }
 .home-contact .social-icon svg { width: 22px; height: 22px; }
 .home-contact .social-icon span { font-size: .875rem; }
+
+/* Compact spacing between section titles and content. */
+#work .section-heading { gap: 10px; margin-bottom: 16px; }
+#work .work-intro { margin-bottom: 20px; }
+.page-heading { margin-bottom: 20px; }
+.home-section-title { margin-bottom: 20px; }
