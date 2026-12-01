@@ -973,3 +973,8 @@
 #work .uniform-card .card-title-brand { display: flex; align-items: center; gap: 12px; }
 .card-title-brand img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
 #work .card-title-brand .nourish-wordmark { flex-shrink: 0; font-size: 1rem; }
+
+#work .project.uniform-card { grid-template-rows: 172px 100px 78px 68px 64px 44px; }
+.card-heading { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+#work .uniform-card .card-heading h3 { align-self: auto; }
+.project-category { font: 400 .8rem "DM Mono",monospace; color: #86435f; }
