@@ -61,7 +61,7 @@
 if (location.pathname === '/' || location.pathname === '/index.html') {
   const legacyRoutes = {work:'/projects.html',direction:'/experience.html',notes:'/experience.html'};
   const hash=location.hash.slice(1);
-  const projects=["elodin","brighter-finance","nourishme","orgorg","mujoco","retrieval","qdrant","qwen-sft","mealstretch","yelp","options","automation"];
+  const projects=["copart","elodin","brighter-finance","nourishme","orgorg","mujoco","retrieval","qdrant","qwen-sft","mealstretch","yelp","options","automation"];
   if (legacyRoutes[hash]) location.replace(legacyRoutes[hash]);
   else if (['orgorg','mealstretch'].includes(hash)) location.replace('/experience.html#'+hash);
   else if (projects.includes(hash)) location.replace('/projects.html#'+hash);

@@ -1002,3 +1002,7 @@
 .dialog-title-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; min-width: 0; }
 .dialog-title-links .project-link { flex-shrink: 0; font-size: .875rem; padding-bottom: 3px; }
 .dialog-header .dialog-close { flex-shrink: 0; }
+
+.about-visual .home-contact { margin-top: 18px; justify-content: flex-start; }
+.about-visual .social-icons { gap: 4px; }
+.about-visual .social-icon { padding: 8px 6px; }
