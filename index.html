@@ -810,6 +810,17 @@
     .path-comparison span { display: block; margin-bottom: 12px; color: var(--muted); font-size: .875rem; }
     .path-comparison code { display: block; overflow-wrap: anywhere; font-size: 1rem; padding: 22px; background: #fff9fc; border-radius: 12px; }
     @media(max-width:680px) { .workflow-steps, .path-comparison { grid-template-columns: 1fr; } #work .workflow-visual, #work .code-visual { padding: 22px; } }
+
+    /* Brighter surfaces against a slightly deeper blush background. */
+    :root { --paper: #f8e9ee; --paper-strong: #ffffff; }
+    #work .project,
+    #work .project:not(.project-featured),
+    #work .project-featured.drone-feature { background: #ffffff; }
+    #work .project .status,
+    .about-tags span { background: #fff4f8; color: #8b3f64; }
+    #work .training-facts > div { background: #f7f2fb; }
+    .site-header { background: #f8e9eef2; }
+    @media (max-width: 700px) { .nav-links { background: #f8e9ee; } }
 </style>
 </head>
 <body>
