@@ -34,12 +34,13 @@
 </video>
 <figcaption id="video-caption">The clip shows a nominal maneuver at 2× speed, followed by 100× slow motion to show simulated rotor motion. This is a simulation, not a physical flight.</figcaption>
 </figure>
-<div class="links"><a href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">Project code and experiments</a><a href="/assets/drone-rotors-discord.mp4">Open video file</a></div>
+<div class="links"><a href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">Project code and experiments</a><a href="/fault-hover.html">Fault-tolerant hover study</a><a href="/assets/drone-rotors-discord.mp4">Open video file</a></div>
 <section class="details" aria-labelledby="about-demo">
 <h2 id="about-demo">Behind the demo</h2>
 <p>I developed a motor-aware yaw maneuver planner, altitude-control improvements, and reproducible evaluations under motor-strength variation, synthetic sensor noise, and delayed or missing RPM feedback. Development and experiment preparation are AI-assisted.</p>
 <p>In a separate held-out paired study, the revised controller increased full maneuver passes from 8,046 to 9,200 of 9,216 cases. All revised cases remained within the 10 ± 0.5 m altitude band; 16 still failed the final vertical-speed settling requirement. The nominal video above does not demonstrate those fault scenarios.</p>
 </section>
+<section class="details" aria-labelledby="faults"><h2 id="faults">What happens when one rotor loses thrust?</h2><p>I tested a fault-tolerant controller in 5,120 simulated flights. With one rotor at half output, the adaptive controller passed all 1,024 matched trials across four rotor positions. At quarter output on rotor one, it passed 48 of 256.</p><a href="/fault-hover.html">Compare the flight traces and see how the controller works →</a></section>
 </main>
 </body>
 </html>
