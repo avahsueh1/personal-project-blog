@@ -142,8 +142,8 @@
             </button>
             <h3>Elodin Drone Maneuver Planner</h3>
             <p>
-              I wrote a controller for a simulated drone with one dead motor. It met five landing targets in
-              69.3% of trials on the original frame.
+              I replanned a simulated drone’s descent after motor 1 failed. It met all five landing
+              targets in 242 of 384 trials, up from zero.
             </p>
             <div class="card-footer">
               <button type="button" data-project-dialog="details-elodin" aria-haspopup="dialog">
@@ -152,7 +152,7 @@
               <a
                 aria-label="Landing results · Elodin Drone Maneuver Planner"
                 class="project-link demo-link"
-                href="/fixed-frame.html"
+                href="/adaptive-descent.html"
                 >Landing results</a
               >
             </div>
@@ -318,9 +318,15 @@
         <p>
           I went back to the original frame and programmed the three remaining motors to follow a planned
           descent. Feedback raised the five-target pass count from 1 to 1,065 out of 1,536 compared with
-          replaying the same commands. Every motor 1 failure still missed the spin limit.
+          replaying the same commands. That controller missed the spin limit every time motor 1 failed.
           <a href="/fixed-frame.html">Explore the software-only landing tests</a>
         </p>
+          <p>
+            For motor 1, I used the drone’s estimated motion at the alarm to plan a different descent for
+            each flight. Median spin fell from 99.6°/s to 89.6°/s. In the same 384 simulations, 242 met all
+            five landing targets. The planner assumes ideal vertical measurements and takes time to solve
+            offline. <a href="/adaptive-descent.html">See the motor 1 experiment</a>
+          </p>
         <section class="project-features">
           <h3>Experiments, results, and limitations</h3>
           <ul>
