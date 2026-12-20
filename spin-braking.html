@@ -24,6 +24,7 @@ footer{margin-top:32px;border-top:1px solid #e8cbd6;padding-top:18px}
 <h1>Could a yaw brake slow<br>the drone before landing?</h1>
 <p class="intro">I added a hypothetical brake to the simulation after a rotor failure. With the extra braking torque, <strong>1,504 of 1,536 flights (97.9%)</strong> met all five landing targets. Adjusting the remaining motors alone produced zero passes.</p>
 <p class="status">Simulation only · The original drone has no separate yaw brake. I haven’t established that a real device could supply this much torque.</p>
+<p><b>Follow-up study</b> · I removed the brake and tested a sliding rotor frame. <a href="/rotors-only.html">Compare fixed and sliding frames →</a></p>
 <section aria-label="Compare the landing tests">
 <div class="row"><label>Test condition<select id="mode">
 <option value="assisted">Simulated brake</option><option value="original">Original controller</option><option value="rotors">Rotor adjustment only</option><option value="delayed">Brake delayed 50 ms</option><option value="weaker">Brake with 20% less torque</option></select></label>
