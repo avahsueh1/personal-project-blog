@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "scripts": {
+    "build:gallery": "esbuild assets/gallery-client-source.js --bundle --format=esm --minify --outfile=assets/vendor/supabase.js",
+    "test": "node --test tests/gallery-permissions.test.mjs",
+    "test:browser": "node --test tests/gallery.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  },
+  "type": "module"
+}
