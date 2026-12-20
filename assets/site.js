@@ -71,7 +71,7 @@ document.querySelectorAll('[data-project-dialog]').forEach(button => {
   const dialog = document.getElementById(button.dataset.projectDialog);
   button.addEventListener('click', () => {
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.querySelector('.dialog-body').scrollTop = 0;
     if (button.hasAttribute('data-play')) {
       // If playback is blocked, the native controls remain available.
       dialog.querySelector('video').play().catch(() => {});
@@ -112,8 +112,9 @@ if (preview) {
     const y = event.detail ? event.clientY : before.top;
     const zoomIn = preview.getAttribute('aria-pressed') === 'false';
     preview.setAttribute('aria-pressed', String(zoomIn));
-    const scale = preview.offsetWidth / before.width;
-    frame.scrollLeft += (x - before.left) * (scale - 1);
+    const resized = preview.getBoundingClientRect();
+    const scale = resized.width / before.width;
+    frame.scrollLeft += resized.left + (x - before.left) * scale - x;
     window.scrollBy({ top: (y - before.top) * (scale - 1), behavior: 'instant' });
 
     // Animate from the previous screen position without resizing the page on every frame.

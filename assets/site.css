@@ -210,19 +210,22 @@ html:has(dialog[open]) { overflow: hidden; }
   border: none;
   padding: 0;
   border-radius: 1.15rem;
+  flex-direction: column;
+  overflow: hidden;
   overscroll-behavior: contain;
   --pad: clamp(1.2rem, 4vw, 2rem);
 }
+.project-dialog[open] { display: flex; }
 .project-dialog::backdrop { background: rgb(37 23 32 / 47%); }
 .dialog-header {
-  position: sticky; top: 0; z-index: 1;
+  flex: none;
   display: flex; gap: .75rem; align-items: flex-start;
   border-bottom: 1px solid var(--line);
   padding: 1.1rem var(--pad);
   background: white;
 }
 .dialog-title-links, .project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .92rem; }
-.dialog-title-links h2 { width: 100%; font-size: clamp(1.45rem, 4vw, 2rem); margin-block: .3rem; }
+.dialog-header h2 { width: 100%; font-size: clamp(1.45rem, 4vw, 2rem); margin-block: .3rem; }
 .dialog-title-links a, .project-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .dialog-close {
   margin-left: auto; flex: none;
@@ -233,8 +236,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .dialog-body {
   padding: var(--pad);
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem;
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 1rem;
   overflow-wrap: anywhere;
 }
+.dialog-body figure > a { display: block; }
 .status { font-size: .92rem; color: var(--accent); font-weight: 700; margin-bottom: -.65rem; }
 .project-tech { display: block; margin-top: .8rem; font-size: .9rem; color: var(--muted); }
 .dialog-body :is(video, img) { width: 100%; height: auto; border-radius: .55rem; }
@@ -296,6 +301,36 @@ li::marker, summary::marker { color: var(--accent); }
   .selected .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .experience article { grid-template-columns: 1fr; gap: 1.4rem; }
 }
+@media (width > 47rem) {
+  .nav-links a:not(.resume-link) { position: relative; }
+  .nav-links a:not(.resume-link)::after {
+    content: "";
+    position: absolute; inset: auto 0 .25rem; height: 2px;
+    background: var(--accent); transform: scaleX(0);
+  }
+  .nav-links a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  .hero { padding-block: clamp(2.1rem, 10svh - 2rem, 3.8rem); }
+  .art { max-width: clamp(24rem, 56svh, 30rem); }
+
+  #work { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem 1.5rem; }
+  #work .project-list { width: 100%; }
+  .filters { margin: 0; }
+  .filters button { font-size: 1rem; }
+
+  .dialog-header { align-items: center; padding-block: 1rem; }
+  .dialog-title-links { flex: 1; row-gap: 0; }
+  .dialog-header h2 { width: auto; font-size: 1.75rem; margin-right: auto; }
+  .dialog-body { padding-top: 1.5rem; }
+  .dialog-body video { width: min(100%, (86svh - 7.5rem) * 16 / 9); margin-inline: auto; }
+}
+@media screen and (width > 47rem) {
+  .resume { width: 100%; max-width: none; }
+  .resume .section-heading, .resume-preview {
+    width: min(58rem, 100% - 2 * var(--gutter)); margin-inline: auto;
+  }
+  .resume-preview:has([aria-pressed=true]) { width: min(84rem, 100% - 3rem); }
+  .resume-preview button[aria-pressed=true] { width: clamp(100%, 70rem, 145%); }
+}
 @media (max-width: 47rem) {
   :root { --header: 4rem; --gutter: max(1.2rem, 5.5vw); }
   .brand { font-size: 1.32rem; gap: .5rem; }
@@ -356,7 +391,7 @@ li::marker, summary::marker { color: var(--accent); }
 @media (max-height: 30rem) {
   .project-dialog { max-height: 94dvh; }
   .dialog-header { padding-block: .5rem; align-items: center; }
-  .dialog-title-links h2 { width: auto; font-size: 1.3rem; }
+  .dialog-header h2 { width: auto; font-size: 1.3rem; }
   .dialog-body { padding-top: .8rem; }
   .dialog-body video { width: min(100%, (94dvh - 6rem) * 16 / 9); margin-inline: auto; }
 }
@@ -368,7 +403,12 @@ li::marker, summary::marker { color: var(--accent); }
   .menu-button span::before, .menu-button span::after { transition: transform .18s; }
   .hero-copy { animation: enter .32s ease-out; }
   .rose { animation: bloom .85s cubic-bezier(.22,.68,.24,1); transition: rotate .8s cubic-bezier(.22,.68,.24,1); }
-  .brand img, .card-preview img { transition: transform .35s ease; }
+  .nav-links a::after { transition: transform .18s ease-out; }
+  .brand img, .card-preview img, .mini-workflow { transition: transform .3s ease-out; }
+  #work .project { transition: opacity .16s ease-out, transform .18s ease-out; }
+  @starting-style {
+    .filters:focus-within ~ .project-list .project { opacity: .55; transform: translateY(5px); }
+  }
   .studio-link img { transition: transform .2s ease; }
   .studio-link:is(:hover, :focus-visible) img { transform: rotate(-10deg); }
   /* Let the browser handle focus, Escape and quick reversals during dismissal. */
@@ -405,7 +445,7 @@ li::marker, summary::marker { color: var(--accent); }
   }
   @media (hover: hover) {
     .brand:hover img { transform: rotate(45deg); }
-    .project:has(button:hover) .card-preview img { transform: scale(1.035); }
+    .project:has(button:hover) .card-preview :is(img, .mini-workflow) { transform: scale(1.035); }
     .art:hover .rose { rotate: 12deg; }
   }
 }
