@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#9b456b"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="31" font-weight="bold" letter-spacing="-2" fill="#fff">AH</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
+  <g fill="none" stroke="#ac3e69" stroke-width="1.95">
+    <ellipse id="loop" rx="5.5" ry="18.5" />
+    <use href="#loop" transform="rotate(45)" />
+    <use href="#loop" transform="rotate(90)" />
+    <use href="#loop" transform="rotate(135)" />
+  </g>
+</svg>

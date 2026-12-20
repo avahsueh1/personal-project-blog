@@ -1,61 +1,210 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Testing a simulated yaw brake | Ava Hsueh</title>
-<meta name="description" content="Ava Hsueh tested a hypothetical yaw brake across 7,680 simulated emergency descents after complete motor loss.">
-<link rel="canonical" href="https://personal-project-blog-nine.vercel.app/spin-braking.html">
-<link rel="icon" href="/assets/favicon.svg">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fff9f7;color:#49333f;font:16px/1.58 system-ui,sans-serif}main{width:min(960px,92%);margin:auto;padding:24px 0 60px}
-nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:#86435f;text-underline-offset:4px}
-h1,h2{font:400 clamp(36px,5.7vw,60px)/1.06 Georgia,serif;color:#943f65;letter-spacing:-.035em;margin:14px 0 18px}h2{font-size:32px;margin-top:34px}
-p{max-width:75ch}small,.tag{color:#725765;font-size:14px}.tag{margin:44px 0 0;letter-spacing:.11em;font-size:12px;font-weight:700}.intro{font-size:19px;max-width:69ch}
-section{margin:28px 0;padding:clamp(14px,3vw,30px);background:white;border:1px solid #edd6dd;border-radius:20px;box-shadow:0 10px 40px #69334f08}
-label{font-weight:600;display:block;font-size:14px;min-width:0}select{display:block;margin-top:5px;max-width:100%;padding:9px 12px;background:#fff9fb;color:#752749;border:1px solid #c58ea4;border-radius:10px;font:400 16px/1.4 system-ui}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stats div{border-radius:12px;background:#f7f2f4;padding:14px}.stats div:nth-child(2){background:#e5f5f0;color:#116557}.stats div:last-child{background:#ffeff3;color:#963758}.stats b{display:block;font:400 clamp(24px,3.5vw,35px) Georgia;margin-bottom:5px}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #f1e5e9}th:first-child,td:first-child{text-align:left}tr:last-child td{color:#963758;font-weight:650}
-#note{font-size:15px;min-height:3em}canvas{display:block;width:100%;height:248px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#9b335f;font-weight:600;font-size:14px}.legend span+span{color:#12665b}#trace{border-top:1px solid #ecd8de;padding-top:22px;margin-top:20px}
-footer{margin-top:32px;border-top:1px solid #e8cbd6;padding-top:18px}
-@media(max-width:600px){.stats{grid-template-columns:1fr;gap:6px}.stats div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px;font-size:14px}.stats b{margin:0;font-size:21px}table{font-size:12px}td,th{padding:8px 2px}label,select{width:100%}.intro{font-size:17px}canvas{height:195px}.legend{gap:10px}}
-#context{padding:12px 15px;border-left:3px solid #ad7290;background:#fff7fa;font-size:15px}#comparison{min-width:0}.legend span:last-child{color:#6d5d65}#results th,#results td{font-variant-numeric:tabular-nums}.row label{min-width:0}select{max-width:100%}#matrix td{font-weight:600;text-align:center;border:3px solid white;border-radius:7px}#matrix th{text-align:center}#matrix th:first-child{text-align:left}.ok{color:#12594e;background:#def3ec}.miss{background:#f9e4ed;color:#963758}.row label{min-width:0}.status{font-size:14px;margin:0 0 12px;color:#6e495b}h3{margin:26px 0 6px}.stats div:last-child{background:#f7f2f4;color:#49333f}#metrics td:first-child{white-space:nowrap} @media(max-width:480px){#matrix td,#matrix th{padding:8px 1px}#metrics td{padding:8px 0;font-size:12px}}</style></head>
-<body><main>
-<nav><a href="/touchdown-spin.html">← Spin study</a><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/spin-braking">View code ↗</a></nav>
-<p class="tag">AVA HSUEH &nbsp; / &nbsp; FLIGHT CONTROL &nbsp; / &nbsp; ELODIN</p>
-<h1>Could a yaw brake slow<br>the drone before landing?</h1>
-<p class="intro">I added a hypothetical brake to the simulation after a rotor failure. With the extra braking torque, <strong>1,504 of 1,536 flights (97.9%)</strong> met all five landing targets. Adjusting the remaining motors alone produced zero passes.</p>
-<p class="status">Simulation only · The original drone has no separate yaw brake. I haven’t established that a real device could supply this much torque.</p>
-<p><b>Follow-up study</b> · I removed the brake and tested a sliding rotor frame. <a href="/rotors-only.html">Compare fixed and sliding frames →</a></p>
-<section aria-label="Compare the landing tests">
-<div class="row"><label>Test condition<select id="mode">
-<option value="assisted">Simulated brake</option><option value="original">Original controller</option><option value="rotors">Rotor adjustment only</option><option value="delayed">Brake delayed 50 ms</option><option value="weaker">Brake with 20% less torque</option></select></label>
-<label>Example flight<select id="rotor"><option value="0">Rotor 1 lost</option><option value="1">Rotor 2 lost</option><option value="2">Rotor 3 lost</option><option value="3">Rotor 4 lost</option></select></label></div>
-<p id="context"></p>
-<div class="stats" aria-live="polite"><div><b id="spin"></b>Median spin at contact</div><div><b id="all"></b>Met all five targets</div><div><b id="sets"></b>Groups at 95% or better</div></div>
-<div class="row"><strong>Spin in the last 2.5 seconds</strong><small>Degrees per second</small></div>
-<p class="legend"><span>┄ Original</span><span id="chosen"></span><span>··· 90°/s limit</span></p>
-<canvas id="plot" role="img" aria-label="Spin at the end of two matched flights"></canvas>
-<small id="caption"></small>
-<div id="trace"><strong>Touchdown results across all four rotor positions</strong>
-<table><thead><tr><th>Metric</th><th>Median</th><th>Target</th><th>Met</th></tr></thead><tbody id="metrics"></tbody></table>
-<p id="counts"></p>
-<small>Medians cover the 1,534 ground crossings. Two flights per condition ended early when tilt exceeded 75°. Both count as failures. A flight can miss more than one target.</small></div>
-<h3>Was it consistent?</h3>
-<p>I set a threshold of at least 95% passing all five checks in each group of 128 flights. That requires 122 passes per group. The grid shows the number that passed.</p>
-<table id="matrix"><thead><tr><th>Trial set</th><th>Rotor 1</th><th>Rotor 2</th><th>Rotor 3</th><th>Rotor 4</th></tr></thead><tbody id="groups"></tbody></table>
-<small>Each column identifies the failed rotor. Green cells reached 122 passes. Each row uses a fresh set of starting conditions and sensor noise.</small>
-</section>
-<h2>What changed in the model?</h2>
-<p>In my <a href="/touchdown-spin.html">previous study</a>, a shorter descent left less time for the aircraft to spin up. I wanted to see what it would take to actually slow the rotation. I kept the original landing profile and tested five configurations over 7,680 simulated flights.</p>
-<p>First, I shifted a small amount of thrust toward the motor opposite the failed one. Median spin barely changed, from 352.1°/s to 351.8°/s. Then I modeled an extra torque around the drone’s vertical axis. The simulated brake uses the gyroscope to oppose rotation below 0.55 m, with a 40 ms response time constant and a maximum torque of 1.24 N·m.</p>
-<p>The brake brought every recorded touchdown in the main test below 90°/s. Median spin was 80.1°/s and the highest was 85.85°/s. Tilt accounted for 24 misses. The weakest group passed 122 of 128 flights, exactly the cutoff.</p>
-<h2>How much did brake strength matter?</h2>
-<p>Reducing the modeled torque limit from 1.24 to 0.99 N·m dropped the all-target pass count from 1,504 to just one. An extra 50 ms of delay at full strength produced 1,517 passes, though three touchdowns exceeded the spin limit. I’d want to measure the available torque before drawing conclusions about a real aircraft.</p>
-<h2>What I verified</h2>
-<p>Each flight began near a 10 m hover in wind. At eight seconds one rotor lost all thrust and reaction torque. I reused the same initial states and sensor noise across conditions and scored the first ground crossing at 100 Hz. Elodin and NumPy agreed on all 7,680 verdicts using the same control and sensor models.</p>
-<p>The model assumes ideal height, vertical velocity and motor speed readings. It adds braking torque without modeling a device’s mass, energy supply or effects on the other axes. There’s no landing gear or impact model. The five targets are experimental and can’t establish real-world landing safety.</p>
-<small>Development and analysis were AI-assisted.</small>
-<footer><a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/spin-braking/docs/spin-braking.md">Methods and data</a><a href="https://github.com/avahsueh1/elodin-drone-sweep/actions/runs/50654382299">Elodin validation ↗</a><a href="/projects.html">All projects</a></footer>
-</main><script>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Testing a simulated yaw brake | Ava Hsueh</title>
+    <meta
+      name="description"
+      content="Ava Hsueh tested a hypothetical yaw brake across 7,680 simulated emergency descents after complete motor loss."
+    />
+    <link rel="canonical" href="https://personal-project-blog-nine.vercel.app/spin-braking.html" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/study.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ava Hsueh, home"
+          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        >
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu<span aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/projects.html">Projects</a></li>
+          <li><a href="/experience.html">Experience</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li>
+            <a href="/resume.html" class="resume-link"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
+              >Résumé</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="wrap study" id="main">
+      <div class="study-meta">
+        <a href="/projects.html#elodin">Elodin drone planner</a
+        ><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/spin-braking">View code</a>
+      </div>
+      <nav aria-label="Elodin studies" class="study-nav">
+        <a href="/elodin.html">Demo</a><a href="/fault-hover.html">Hover</a
+        ><a href="/emergency-landing.html">Landing</a><a href="/touchdown-spin.html">Spin</a
+        ><a href="/spin-braking.html" aria-current="page">Yaw brake</a
+        ><a href="/rotors-only.html">Sliding frame</a><a href="/fixed-frame.html">Fixed frame</a>
+      </nav>
+
+      <h1>Could a yaw brake slow the drone before landing?</h1>
+      <p class="intro">
+        I added a hypothetical brake to the simulation after a rotor failure. With the extra braking torque,
+        <strong>1,504 of 1,536 flights (97.9%)</strong> met all five landing targets. Adjusting the remaining
+        motors alone produced zero passes.
+      </p>
+      <p class="status">
+        Simulation only · The original drone has no separate yaw brake. I haven’t established that a real
+        device could supply this much torque.
+      </p>
+      <p>
+        <b>Follow-up study</b> · I removed the brake and tested a sliding rotor frame.
+        <a href="/rotors-only.html">Compare fixed and sliding frames</a>
+      </p>
+      <section aria-label="Compare the landing tests">
+        <div class="row">
+          <label
+            >Test condition<select id="mode">
+              <option value="assisted">Simulated brake</option>
+              <option value="original">Original controller</option>
+              <option value="rotors">Rotor adjustment only</option>
+              <option value="delayed">Brake delayed 50 ms</option>
+              <option value="weaker">Brake with 20% less torque</option>
+            </select></label
+          >
+          <label
+            >Example flight<select id="rotor">
+              <option value="0">Rotor 1 lost</option>
+              <option value="1">Rotor 2 lost</option>
+              <option value="2">Rotor 3 lost</option>
+              <option value="3">Rotor 4 lost</option>
+            </select></label
+          >
+        </div>
+        <p id="context"></p>
+        <div class="stats" aria-live="polite">
+          <div><b id="spin"></b>Median spin at contact</div>
+          <div><b id="all"></b>Met all five targets</div>
+          <div><b id="sets"></b>Groups at 95% or better</div>
+        </div>
+        <div class="row"><strong>Spin in the last 2.5 seconds</strong><small>Degrees per second</small></div>
+        <p class="legend"><span>┄ Original</span><span id="chosen"></span><span>··· 90°/s limit</span></p>
+        <canvas id="plot" role="img" aria-label="Spin at the end of two matched flights"></canvas>
+        <small id="caption"></small>
+        <div id="trace">
+          <strong>Touchdown results across all four rotor positions</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Median</th>
+                  <th>Target</th>
+                  <th>Met</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <p id="counts"></p>
+          <small
+            >Medians cover the 1,534 ground crossings. Two flights per condition ended early when tilt
+            exceeded 75°. Both count as failures. A flight can miss more than one target.</small
+          >
+        </div>
+        <h3>Was it consistent?</h3>
+        <p>
+          I set a threshold of at least 95% passing all five checks in each group of 128 flights. That
+          requires 122 passes per group. The grid shows the number that passed.
+        </p>
+        <div class="table-wrap">
+          <table id="matrix">
+            <thead>
+              <tr>
+                <th>Trial set</th>
+                <th>Rotor 1</th>
+                <th>Rotor 2</th>
+                <th>Rotor 3</th>
+                <th>Rotor 4</th>
+              </tr>
+            </thead>
+            <tbody id="groups"></tbody>
+          </table>
+        </div>
+        <small
+          >Each column identifies the failed rotor. Green cells reached 122 passes. Each row uses a fresh set
+          of starting conditions and sensor noise.</small
+        >
+      </section>
+      <h2>What changed in the model?</h2>
+      <p>
+        In my <a href="/touchdown-spin.html">previous study</a>, a shorter descent left less time for the
+        aircraft to spin up. I wanted to see what it would take to actually slow the rotation. I kept the
+        original landing profile and tested five configurations over 7,680 simulated flights.
+      </p>
+      <p>
+        First, I shifted a small amount of thrust toward the motor opposite the failed one. Median spin barely
+        changed, from 352.1°/s to 351.8°/s. Then I modeled an extra torque around the drone’s vertical axis.
+        The simulated brake uses the gyroscope to oppose rotation below 0.55 m, with a 40 ms response time
+        constant and a maximum torque of 1.24 N·m.
+      </p>
+      <p>
+        The brake brought every recorded touchdown in the main test below 90°/s. Median spin was 80.1°/s and
+        the highest was 85.85°/s. Tilt accounted for 24 misses. The weakest group passed 122 of 128 flights,
+        exactly the cutoff.
+      </p>
+      <h2>How much did brake strength matter?</h2>
+      <p>
+        Reducing the modeled torque limit from 1.24 to 0.99 N·m dropped the all-target pass count from 1,504
+        to just one. An extra 50 ms of delay at full strength produced 1,517 passes, though three touchdowns
+        exceeded the spin limit. I’d want to measure the available torque before drawing conclusions about a
+        real aircraft.
+      </p>
+      <h2>What I verified</h2>
+      <p>
+        Each flight began near a 10 m hover in wind. At eight seconds one rotor lost all thrust and reaction
+        torque. I reused the same initial states and sensor noise across conditions and scored the first
+        ground crossing at 100 Hz. Elodin and NumPy agreed on all 7,680 verdicts using the same control and
+        sensor models.
+      </p>
+      <p>
+        The model assumes ideal height, vertical velocity and motor speed readings. It adds braking torque
+        without modeling a device’s mass, energy supply or effects on the other axes. There’s no landing gear
+        or impact model. The five targets are experimental and can’t establish real-world landing safety.
+      </p>
+      <small>Development and analysis were AI-assisted.</small>
+      <footer class="resources">
+        <a
+          href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/spin-braking/docs/spin-braking.md"
+          >Methods and data</a
+        ><a href="https://github.com/avahsueh1/elodin-drone-sweep/actions/runs/50654382299"
+          >Elodin validation</a
+        ><a href="/projects.html">All projects</a>
+      </footer>
+    </main>
+    <script>
 const data={"original":{"total":1536,"contact":1534,"passes":0,"groups":[[0,0,0,0],[0,0,0,0],[0,0,0,0]],"size":128,"counts":{"sink_mps":1534,"lateral_mps":1532,"radius_m":1534,"tilt_deg":1534,"spin_dps":0},"medians":{"sink_mps":0.3673,"lateral_mps":0.0941,"radius_m":0.2667,"tilt_deg":3.5204,"spin_dps":352.1068},"examples":[["contact",[282.19,284.81,287.15,289.43,291.92,294.5,297.13,299.76,302.39,305.03,307.63,310.03,312.41,315.08,317.94,320.86,323.79,326.69,329.36,331.85,334.51,337.3,340.11,342.93,345.73,348.36]],["contact",[281.54,283.86,286.39,289,291.63,294.27,296.87,299.23,301.56,303.97,306.53,309.21,311.98,314.82,317.71,320.62,323.31,325.7,328.31,331.11,333.98,336.85,339.71,342.28,344.54,347.08]],["contact",[288.44,291.04,293.37,295.82,298.4,301.02,303.66,306.3,308.93,311.35,313.42,315.67,318.31,321.15,324.06,327.01,329.93,332.5,334.9,337.6,340.42,343.28,346.13,348.97,351.64,354.2]],["contact",[279.99,282.11,284.35,286.85,289.45,292.09,294.73,297.37,299.85,301.98,304.14,306.66,309.41,312.28,315.2,318.14,320.96,323.36,325.88,328.65,331.5,334.37,337.23,340.05,342.73,345.43]]]},"rotors":{"total":1536,"contact":1534,"passes":0,"groups":[[0,0,0,0],[0,0,0,0],[0,0,0,0]],"size":128,"counts":{"sink_mps":1534,"lateral_mps":1532,"radius_m":1534,"tilt_deg":1534,"spin_dps":0},"medians":{"sink_mps":0.3633,"lateral_mps":0.1037,"radius_m":0.2671,"tilt_deg":3.4081,"spin_dps":351.8307},"examples":[["contact",[282.19,284.81,287.15,289.43,291.92,294.5,297.13,299.76,302.39,305.03,307.63,310.03,312.41,315.08,317.94,320.86,323.78,326.66,329.33,331.84,334.47,337.19,339.94,342.69,345.43,348.09]],["contact",[281.54,283.86,286.39,289,291.63,294.27,296.87,299.23,301.56,303.97,306.53,309.21,311.98,314.82,317.71,320.62,323.31,325.7,328.28,331.02,333.82,336.62,339.42,342.02,344.21,346.62]],["contact",[288.44,291.04,293.37,295.82,298.4,301.02,303.66,306.3,308.93,311.35,313.42,315.67,318.31,321.15,324.06,327.01,329.93,332.49,334.87,337.52,340.28,343.06,345.85,348.62,351.26,353.69]],["contact",[279.99,282.11,284.35,286.85,289.45,292.09,294.73,297.37,299.85,301.98,304.14,306.66,309.41,312.28,315.2,318.14,320.96,323.35,325.84,328.55,331.33,334.13,336.92,339.7,342.34,344.88]]]},"assisted":{"total":1536,"contact":1534,"passes":1504,"groups":[[128,127,125,124],[127,127,126,125],[124,123,126,122]],"size":128,"counts":{"sink_mps":1534,"lateral_mps":1526,"radius_m":1533,"tilt_deg":1510,"spin_dps":1534},"medians":{"sink_mps":0.3577,"lateral_mps":0.1666,"radius_m":0.2672,"tilt_deg":5.015,"spin_dps":80.115},"examples":[["contact",[282.19,284.81,287.15,289.43,291.92,294.5,297.13,299.76,302.39,305.03,307.63,310.03,312.41,315.08,317.94,320.86,320.06,293.94,261.88,229.06,196.26,163.5,130.78,102.29,86.62,79.9]],["contact",[283.86,286.39,289,291.63,294.27,296.87,299.23,301.56,303.97,306.53,309.21,311.98,314.82,317.71,320.62,323.31,321.98,295.56,263.53,230.95,198.31,165.65,132.98,103.87,87.36,80.18]],["contact",[288.44,291.04,293.37,295.82,298.4,301.02,303.66,306.3,308.93,311.35,313.42,315.67,318.31,321.15,324.06,327.01,329.93,318.86,288.41,255.87,223.2,190.53,157.86,125.21,98.78,85]],["contact",[279.99,282.11,284.35,286.85,289.45,292.09,294.73,297.37,299.85,301.98,304.14,306.66,309.41,312.28,315.2,318.14,320.96,312.53,282.85,250.46,217.83,185.17,152.51,120.03,95.71,83.64]]]},"delayed":{"total":1536,"contact":1534,"passes":1517,"groups":[[127,127,127,127],[128,127,127,126],[126,126,127,122]],"size":128,"counts":{"sink_mps":1534,"lateral_mps":1529,"radius_m":1533,"tilt_deg":1523,"spin_dps":1531},"medians":{"sink_mps":0.358,"lateral_mps":0.1516,"radius_m":0.2644,"tilt_deg":4.9273,"spin_dps":83.2296},"examples":[["contact",[282.19,284.81,287.15,289.43,291.92,294.5,297.13,299.76,302.39,305.03,307.63,310.03,312.41,315.08,317.94,320.86,323.79,310.1,279.42,246.72,213.93,181.19,148.48,116.3,93.64,82.79]],["contact",[283.86,286.39,289,291.63,294.27,296.87,299.23,301.56,303.97,306.53,309.21,311.98,314.82,317.71,320.62,323.31,325.7,311.71,281.12,248.69,216.07,183.41,150.74,118.39,94.76,83.24]],["contact",[288.44,291.04,293.37,295.82,298.4,301.02,303.66,306.3,308.93,311.35,313.42,315.67,318.31,321.15,324.06,327.01,329.93,330.51,305.51,273.56,240.95,208.29,175.62,142.94,111.5,91.09]],["contact",[279.99,282.11,284.35,286.85,289.45,292.09,294.73,297.37,299.85,301.98,304.14,306.66,309.41,312.28,315.2,318.14,320.96,322.65,299.79,268.13,235.57,202.93,170.27,137.59,107.25,88.97]]]},"weaker":{"total":1536,"contact":1534,"passes":1,"groups":[[0,0,0,0],[0,1,0,0],[0,0,0,0]],"size":128,"counts":{"sink_mps":1534,"lateral_mps":1530,"radius_m":1533,"tilt_deg":1527,"spin_dps":3},"medians":{"sink_mps":0.358,"lateral_mps":0.1399,"radius_m":0.2646,"tilt_deg":4.9478,"spin_dps":100.7379},"examples":[["contact",[282.19,284.81,287.15,289.43,291.92,294.5,297.13,299.76,302.39,305.03,307.63,310.03,312.41,315.08,317.94,320.86,320.81,300.55,275.49,249.78,224.13,198.54,172.98,147.44,121.88,98.72]],["contact",[283.86,286.39,289,291.63,294.27,296.87,299.23,301.56,303.97,306.53,309.21,311.98,314.82,317.71,320.62,323.31,322.73,302.16,277.16,251.72,226.24,200.75,175.24,149.71,124.15,100.43]],["contact",[288.44,291.04,293.37,295.82,298.4,301.02,303.66,306.3,308.93,311.35,313.42,315.67,318.31,321.15,324.06,327.01,329.93,321.61,297.78,272.35,246.84,221.33,195.82,170.3,144.77,119.24]],["contact",[279.99,282.11,284.35,286.85,289.45,292.09,294.73,297.37,299.85,301.98,304.14,306.66,309.41,312.28,315.2,318.14,320.96,314.71,291.53,266.22,240.74,215.25,189.75,164.24,138.71,113.21]]]}}, $=id=>document.getElementById(id)
 const notes={
  assisted:'The simulated brake can apply up to 1.24 N·m of torque to oppose rotation. It engages during descent at 0.55 m.',
@@ -95,4 +244,9 @@ function draw(){
  el.setAttribute('aria-label','Original final sample '+a.at(-1)+' degrees per second. Comparison '+b.at(-1)+' degrees per second.')
 }
 $('mode').onchange=update;$('rotor').onchange=draw;window.onresize=draw;update()
-</script></body></html>
+</script>
+    <footer class="site-footer wrap">
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

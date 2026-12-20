@@ -1,59 +1,192 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reducing touchdown spin | Ava Hsueh</title>
-<meta name="description" content="What changed when I shortened a simulated emergency descent? Compare 7,168 flights after complete rotor loss.">
-<link rel="canonical" href="https://personal-project-blog-nine.vercel.app/touchdown-spin.html">
-<link rel="icon" href="/assets/favicon.svg">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#fff9f7;color:#49333f;font:16px/1.58 system-ui,sans-serif}main{width:min(960px,92%);margin:auto;padding:24px 0 60px}
-nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:#86435f;text-underline-offset:4px}
-h1,h2{font:400 clamp(36px,5.7vw,60px)/1.06 Georgia,serif;color:#943f65;letter-spacing:-.035em;margin:14px 0 18px}h2{font-size:32px;margin-top:34px}
-p{max-width:75ch}small,.tag{color:#725765;font-size:14px}.tag{margin:44px 0 0;letter-spacing:.11em;font-size:12px;font-weight:700}.intro{font-size:19px;max-width:69ch}
-section{margin:28px 0;padding:clamp(14px,3vw,30px);background:white;border:1px solid #edd6dd;border-radius:20px;box-shadow:0 10px 40px #69334f08}
-label{font-weight:600;display:block;font-size:14px;min-width:0}select{display:block;margin-top:5px;max-width:100%;padding:9px 12px;background:#fff9fb;color:#752749;border:1px solid #c58ea4;border-radius:10px;font:400 16px/1.4 system-ui}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stats div{border-radius:12px;background:#f7f2f4;padding:14px}.stats div:nth-child(2){background:#e5f5f0;color:#116557}.stats div:last-child{background:#ffeff3;color:#963758}.stats b{display:block;font:400 clamp(24px,3.5vw,35px) Georgia;margin-bottom:5px}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #f1e5e9}th:first-child,td:first-child{text-align:left}tr:last-child td{color:#963758;font-weight:650}
-#note{font-size:15px;min-height:3em}canvas{display:block;width:100%;height:248px}.legend{display:flex;gap:16px;flex-wrap:wrap;color:#9b335f;font-weight:600;font-size:14px}.legend span+span{color:#12665b}#trace{border-top:1px solid #ecd8de;padding-top:22px;margin-top:20px}
-footer{margin-top:32px;border-top:1px solid #e8cbd6;padding-top:18px}
-@media(max-width:600px){.stats{grid-template-columns:1fr;gap:6px}.stats div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px;font-size:14px}.stats b{margin:0;font-size:21px}table{font-size:12px}td,th{padding:8px 2px}label,select{width:100%}.intro{font-size:17px}canvas{height:195px}.legend{gap:10px}}
-#context{padding:12px 15px;border-left:3px solid #ad7290;background:#fff7fa;font-size:15px}#comparison{min-width:0}.legend span:last-child{color:#6d5d65}#results th,#results td{font-variant-numeric:tabular-nums}.row label{min-width:0}select{max-width:100%}</style></head>
-<body><main>
-<nav><a href="/emergency-landing.html">← Landing study</a><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/touchdown-spin">View code ↗</a></nav>
-<p class="tag">AVA HSUEH &nbsp; / &nbsp; FLIGHT CONTROL &nbsp; / &nbsp; ELODIN</p>
-<h1>Less time to spin</h1>
-<p class="intro">I changed when a simulated quadcopter starts descending after losing a rotor and how fast it descends before slowing near the ground. Median spin at touchdown fell <strong>21%, from 352°/s to 278°/s.</strong> The drone still spun more than three times faster than my 90°/s target.</p>
-<p><b>Follow-up study</b> · I tested an extra simulated yaw brake against the original aircraft. <a href="/spin-braking.html">Explore the simulated yaw brake →</a></p>
-<section aria-label="Compare touchdown spin">
-<div class="row"><label>Compare with the original descent
-<select id="comparison">
-<optgroup label="Original physics"><option value="shorter">Shorter descent</option><option value="early">Earlier start only</option></optgroup>
-<optgroup label="Hypothetical yaw resistance"><option value="light">Light resistance</option><option value="strong">Strong resistance</option><option value="timed">Strong + timed steering</option><option value="stronger">Highest resistance</option></optgroup></select></label>
-<label>Example flight<select id="rotor"><option value="0">Rotor 1 lost</option><option value="1">Rotor 2 lost</option><option value="2">Rotor 3 lost</option><option value="3">Rotor 4 lost</option></select></label></div>
-<p id="context"></p>
-<div class="stats" aria-live="polite"><div><b id="median"></b>Median spin at contact</div><div><b id="spin"></b>Within spin limit</div><div><b id="all"></b>Met all five targets</div></div>
-<div class="row"><strong>Body spin after rotor loss</strong><small>Degrees per second</small></div>
-<p class="legend"><span>┄ Original</span><span id="line"></span><span>··· 90°/s target</span></p>
-<canvas id="plot" role="img" aria-label="Spin over time"></canvas>
-<small id="caption"></small>
-<div id="trace"><b>All four rotor positions · 1,024 flights per setting</b>
-<table id="results"><thead><tr><th>At contact</th><th>Original</th><th>Selected</th><th>Limit</th></tr></thead><tbody id="metrics"></tbody></table>
-<p id="counts"></p>
-<small>The table shows medians. The first four targets cover downward speed, sideways speed, distance from the landing spot and tilt. A flight must also meet the spin limit to pass all five.</small></div>
-</section>
-<h2>Why touching down sooner helped</h2>
-<p>After a rotor loses thrust, the remaining motors have to keep the drone upright. They also produce a turning force that makes it spin faster. In the original model, nothing resists that rotation. The new controller gets the drone to the ground sooner, while it’s still speeding up.</p>
-<p>I shortened the minimum recovery period from 4.5 to 3.7 seconds and raised the descent speed limit from 1.45 to 2.4 m/s. I kept the same slowdown near the ground. Median time from rotor loss to contact fell from 12.87 to 10.04 seconds.</p>
-<p>Spin was lower in all 1,024 matched flights. The tradeoff was lateral speed. Eleven flights exceeded the 0.5 m/s sideways limit. The other 1,013 met all four targets apart from spin.</p>
-<h2>Would air resistance solve it?</h2>
-<p>I ran four separate tests with hypothetical resistance to rotation. With strong resistance, 1,014 flights met the spin limit, but only three met all five targets. Median distance from the landing spot rose to 2.09 m. Changing when the drone steered back toward the target reduced that distance to 0.65 m, but increased tilt and sideways speed.</p>
-<p>I don’t have measured drag data for this aircraft. Those tests show how much the outcome depends on the physics model. They don’t establish that a real drone could land safely.</p>
-<h2>How I checked the result</h2>
-<p>I used a fresh set of 256 starting states and sensor noise sequences for each of four rotor positions. Every setting used the same 1,024 combinations. I ran seven settings for 7,168 simulated flights and checked NumPy against Elodin’s rigid-body integrator. All touchdown outcomes agreed.</p>
-<p>The fault begins eight seconds into a windy hover at 10 m. The simulation uses ideal height and vertical speed measurements, accurate motor speeds and a single permanent loss of thrust and reaction torque. All flights reached the ground in this evaluation. I scored the first ground crossing at 100 Hz. Impact and landing gear behavior are outside the model.</p>
-<small>These are experimental targets. Development and analysis were AI-assisted.</small>
-<footer><a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/touchdown-spin/docs/touchdown-spin.md">Methods and results</a><a href="https://github.com/avahsueh1/elodin-drone-sweep/actions/runs/50579194677">Elodin validation ↗</a><a href="/projects.html">All projects</a></footer>
-</main><script>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reducing touchdown spin | Ava Hsueh</title>
+    <meta
+      name="description"
+      content="What changed when I shortened a simulated emergency descent? Compare 7,168 flights after complete rotor loss."
+    />
+    <link rel="canonical" href="https://personal-project-blog-nine.vercel.app/touchdown-spin.html" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/study.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ava Hsueh, home"
+          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        >
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu<span aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/projects.html">Projects</a></li>
+          <li><a href="/experience.html">Experience</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li>
+            <a href="/resume.html" class="resume-link"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
+              >Résumé</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="wrap study" id="main">
+      <div class="study-meta">
+        <a href="/projects.html#elodin">Elodin drone planner</a
+        ><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/touchdown-spin">View code</a>
+      </div>
+      <nav aria-label="Elodin studies" class="study-nav">
+        <a href="/elodin.html">Demo</a><a href="/fault-hover.html">Hover</a
+        ><a href="/emergency-landing.html">Landing</a
+        ><a href="/touchdown-spin.html" aria-current="page">Spin</a><a href="/spin-braking.html">Yaw brake</a
+        ><a href="/rotors-only.html">Sliding frame</a><a href="/fixed-frame.html">Fixed frame</a>
+      </nav>
+
+      <h1>Less time to spin</h1>
+      <p class="intro">
+        I changed when a simulated quadcopter starts descending after losing a rotor and how fast it descends
+        before slowing near the ground. Median spin at touchdown fell
+        <strong>21%, from 352°/s to 278°/s.</strong> The drone still spun more than three times faster than my
+        90°/s target.
+      </p>
+      <p>
+        <b>Follow-up study</b> · I tested an extra simulated yaw brake against the original aircraft.
+        <a href="/spin-braking.html">Explore the simulated yaw brake</a>
+      </p>
+      <section aria-label="Compare touchdown spin">
+        <div class="row">
+          <label
+            >Compare with the original descent
+            <select id="comparison">
+              <optgroup label="Original physics">
+                <option value="shorter">Shorter descent</option>
+                <option value="early">Earlier start only</option>
+              </optgroup>
+              <optgroup label="Hypothetical yaw resistance">
+                <option value="light">Light resistance</option>
+                <option value="strong">Strong resistance</option>
+                <option value="timed">Strong + timed steering</option>
+                <option value="stronger">Highest resistance</option>
+              </optgroup>
+            </select></label
+          >
+          <label
+            >Example flight<select id="rotor">
+              <option value="0">Rotor 1 lost</option>
+              <option value="1">Rotor 2 lost</option>
+              <option value="2">Rotor 3 lost</option>
+              <option value="3">Rotor 4 lost</option>
+            </select></label
+          >
+        </div>
+        <p id="context"></p>
+        <div class="stats" aria-live="polite">
+          <div><b id="median"></b>Median spin at contact</div>
+          <div><b id="spin"></b>Within spin limit</div>
+          <div><b id="all"></b>Met all five targets</div>
+        </div>
+        <div class="row"><strong>Body spin after rotor loss</strong><small>Degrees per second</small></div>
+        <p class="legend"><span>┄ Original</span><span id="line"></span><span>··· 90°/s target</span></p>
+        <canvas id="plot" role="img" aria-label="Spin over time"></canvas>
+        <small id="caption"></small>
+        <div id="trace">
+          <b>All four rotor positions · 1,024 flights per setting</b>
+          <div class="table-wrap">
+            <table id="results">
+              <thead>
+                <tr>
+                  <th>At contact</th>
+                  <th>Original</th>
+                  <th>Selected</th>
+                  <th>Limit</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+          <p id="counts"></p>
+          <small
+            >The table shows medians. The first four targets cover downward speed, sideways speed, distance
+            from the landing spot and tilt. A flight must also meet the spin limit to pass all five.</small
+          >
+        </div>
+      </section>
+      <h2>Why touching down sooner helped</h2>
+      <p>
+        After a rotor loses thrust, the remaining motors have to keep the drone upright. They also produce a
+        turning force that makes it spin faster. In the original model, nothing resists that rotation. The new
+        controller gets the drone to the ground sooner, while it’s still speeding up.
+      </p>
+      <p>
+        I shortened the minimum recovery period from 4.5 to 3.7 seconds and raised the descent speed limit
+        from 1.45 to 2.4 m/s. I kept the same slowdown near the ground. Median time from rotor loss to contact
+        fell from 12.87 to 10.04 seconds.
+      </p>
+      <p>
+        Spin was lower in all 1,024 matched flights. The tradeoff was lateral speed. Eleven flights exceeded
+        the 0.5 m/s sideways limit. The other 1,013 met all four targets apart from spin.
+      </p>
+      <h2>Would air resistance solve it?</h2>
+      <p>
+        I ran four separate tests with hypothetical resistance to rotation. With strong resistance, 1,014
+        flights met the spin limit, but only three met all five targets. Median distance from the landing spot
+        rose to 2.09 m. Changing when the drone steered back toward the target reduced that distance to 0.65
+        m, but increased tilt and sideways speed.
+      </p>
+      <p>
+        I don’t have measured drag data for this aircraft. Those tests show how much the outcome depends on
+        the physics model. They don’t establish that a real drone could land safely.
+      </p>
+      <h2>How I checked the result</h2>
+      <p>
+        I used a fresh set of 256 starting states and sensor noise sequences for each of four rotor positions.
+        Every setting used the same 1,024 combinations. I ran seven settings for 7,168 simulated flights and
+        checked NumPy against Elodin’s rigid-body integrator. All touchdown outcomes agreed.
+      </p>
+      <p>
+        The fault begins eight seconds into a windy hover at 10 m. The simulation uses ideal height and
+        vertical speed measurements, accurate motor speeds and a single permanent loss of thrust and reaction
+        torque. All flights reached the ground in this evaluation. I scored the first ground crossing at 100
+        Hz. Impact and landing gear behavior are outside the model.
+      </p>
+      <small>These are experimental targets. Development and analysis were AI-assisted.</small>
+      <footer class="resources">
+        <a
+          href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/touchdown-spin/docs/touchdown-spin.md"
+          >Methods and results</a
+        ><a href="https://github.com/avahsueh1/elodin-drone-sweep/actions/runs/50579194677"
+          >Elodin validation</a
+        ><a href="/projects.html">All projects</a>
+      </footer>
+    </main>
+    <script>
 const data={"baseline":{"sink_mps":0.3661,"lateral_mps":0.0958,"radius_m":0.2689,"tilt_deg":3.4876,"spin_dps":352.1009,"end_s":20.87,"peak_radius_m":6.5588,"total":1024,"hit":1024,"four":1024,"five":0,"spin":0,"paired":1024,"lower":0,"examples":[["contact",[0.1,1.4,4,7,10.1,13.2,16.6,20.2,24,27.8,31.6,34.9,38,40.9,43.7,46.6,49.5,52.6,55.8,59.2,62.7,66.3,70,73.8,77.6,81.5,85.3,89,92.6,96.1,99.4,102.2,103.9,105.7,108.1,110.8,113.6,116.4,119.2,122,124.8,127.6,130.4,133.1,135.9,138.6,141.1,142.9,144.7,146.8,148.9,151.1,153.3,155.6,158.1,160.6,163.2,165.9,168.5,171.2,173.8,176.3,178.4,180.5,182.9,185.4,187.9,190.5,193.1,195.7,198.3,200.9,203.5,206.1,208.7,211.2,213.5,215.8,218.2,220.8,223.5,226.1,228.7,231.3,233.5,235.7,238.1,240.7,243.3,246,248.6,251.3,253.9,256.6,259.1,261.3,263.7,266.3,268.9,271.5,274.2,276.8,279.4,281.8,284.2,286.5,289,291.6,294.2,296.8,299.5,302.1,304.5,306.7,309.2,311.9,314.7,317.3,320.1,323,325.9,328.8,331.7,334.5,337.1,339.6,342.3,345.1,347.9]],["contact",[0.1,1.5,4.1,7.2,10.3,13.5,16.9,20.6,24.5,28.6,32.8,36.9,41.1,44.9,48.6,52.1,55.6,59.1,62.7,66.4,70.1,73.8,77.4,81,84.5,87.9,91.2,94.3,97.3,99.9,101.5,102.6,104.5,107.1,110.1,113.1,116.3,119.4,122.5,125.7,128.8,131.9,134.9,137.8,140.3,141.8,142.8,144.3,146.3,148.4,150.5,152.7,155,157.5,160.1,162.7,165.4,168.1,170.8,172.7,174,176,178.6,181.3,184.1,186.9,189.7,192.5,195.2,197.9,200.2,202,204,206.2,208.7,211.2,213.9,216.5,219.1,221.8,224.4,227,229.5,232.1,234.7,237.1,239.5,242,244.6,247.3,249.9,252.5,255.2,257.8,260.3,262.8,265.3,267.7,270.2,272.8,275.5,278.1,280.8,283.3,285.7,288.3,290.9,293.3,295.9,298.5,301.2,303.8,306.5,309.1,311.7,314.5,317.4,320.3,323.2,326,328.5,331.1,333.9,336.7,339.5,342.4,345.2,347.9]],["contact",[0.1,1.3,3.9,7,10.1,13.4,16.8,20.4,24.2,28.1,31.7,35.1,38.1,41,43.9,46.8,49.7,52.7,55.9,59.1,62.5,66,69.5,73.1,76.7,80.3,83.9,87.4,90.8,94.2,97.5,100.1,101.9,103.4,105.9,109,112.3,115.6,119,122.3,125.7,129,132.2,135.2,138.1,140.8,142.6,143.4,144.1,145.8,147.9,150,152.3,154.7,157.3,159.9,162.7,165.4,168.2,170.9,173.1,174.7,176.6,178.9,181.4,184,186.5,189.1,191.7,194.3,196.9,199.3,201.7,204.2,206.8,209.4,212,214.6,217.3,219.9,222.5,224.9,227.2,229.5,232,234.6,237.2,239.8,242.5,245.1,247.7,250.2,252.8,255.3,257.8,260.5,263.1,265.7,268.4,271,273.6,276.1,278.4,280.8,283.4,286.1,288.7,291.3,293.8,296.3,298.9,301.5,304.1,306.7,309.4,312,314.7,317.4,320.3,323.2,326.1,329,331.9,334.8,337.4,340.1,342.8,345.6,348.5]],["contact",[0.1,1.3,3.9,7,10,13.1,16.4,20,24,28.1,32.3,36.4,40.5,44.4,48.1,51.6,55.1,58.7,62.4,66.2,70.1,74,77.8,81.6,85.3,88.9,92.3,95.5,98.5,101.4,103.8,105.4,107.2,109.5,112.1,114.8,117.6,120.3,123.1,125.8,128.6,131.3,134,136.8,139.5,142.3,144.9,147.3,149.5,151.6,153.7,155.8,158,160.2,162.6,165.1,167.7,170.3,172.9,175.5,177.9,179.8,181.9,184.3,186.9,189.5,192.2,194.9,197.6,200.3,203,205.7,208.1,209.9,211.8,214.2,216.7,219.3,222,224.7,227.3,230,232.6,235.1,236.7,238.6,241,243.6,246.3,249,251.7,254.3,256.8,259.2,261.7,264.1,266.7,269.3,271.9,274.6,277.2,279.9,282.5,284.6,286.7,289.2,291.8,294.4,297.1,299.7,302.1,304.3,306.7,309.2,312,314.8,317.7,320.6,323.1,325.5,328.2,331,333.8,336.7,339.5,342.4,345.2,348,350.8]]]},"early":{"sink_mps":0.3697,"lateral_mps":0.1055,"radius_m":0.2233,"tilt_deg":3.5009,"spin_dps":324.4772,"end_s":19.8,"peak_radius_m":6.5669,"total":1024,"hit":1024,"four":1023,"five":0,"spin":0,"paired":1024,"lower":1014,"examples":[["contact",[0.1,1.4,4,7,10.1,13.2,16.6,20.2,24,27.8,31.6,34.9,38,40.9,43.7,46.6,49.5,52.6,55.8,59.2,62.7,66.3,70,73.8,77.6,81.5,85.3,89,92.6,96.1,99.4,102.2,103.9,105.7,107.8,110,112.2,114.4,116.7,118.9,121.1,123.5,126,128.5,131.1,133.7,136.3,138.9,141.1,143.4,145.9,148.5,151.2,153.8,156.5,159.1,161.8,164.4,167.1,169.7,172.4,175,177.5,179.4,181.5,183.9,186.4,189,191.6,194.2,196.8,199.4,201.9,204.5,207.1,209.8,212.3,214.4,216.8,219.4,222,224.6,227.3,229.9,232.3,234.4,236.9,239.4,242.1,244.7,247.4,250,252.6,255.3,257.9,260.2,262.5,265,267.7,270.3,272.9,275.6,278.3,280.9,283.4,286,288.7,291.6,294.5,297.5,300.4,303.2,305.9,308.3,311,313.8,316.6]],["contact",[0.1,1.5,4.1,7.2,10.3,13.5,16.9,20.6,24.5,28.6,32.8,36.9,41.1,44.9,48.6,52.1,55.6,59.1,62.7,66.4,70.1,73.8,77.4,81,84.5,87.9,91.2,94.3,97.3,99.9,101.5,102.6,104.5,107.1,110.1,113.1,116.3,119.4,122.5,125.7,128.8,131.9,134.9,137.5,139.6,140.5,141,142.4,144.3,146.5,148.9,151.5,154.1,156.9,159.6,162.4,165.1,167.8,170.5,172.2,173.4,175.4,178,180.8,183.6,186.4,189.2,192,194.8,197.4,199.6,201.1,203.1,205.4,207.9,210.5,213.1,215.7,218.4,221,223.6,226.2,228.6,231.1,233.7,236.2,238.7,241.3,243.9,246.5,249.1,251.8,254.4,257,259.6,262.1,264.7,267.2,269.7,272.3,274.9,277.5,280.2,282.8,285.3,287.8,290.4,292.9,295.4,298,300.8,303.6,306.5,309.3,312,314.9,317.7,320.6,323.5,326.2,328.7,331.2,334,336.8,339.6]],["contact",[0.1,1.3,3.9,7,10.1,13.4,16.8,20.4,24.2,28.1,31.7,35.1,38.1,41,43.9,46.8,49.7,52.7,55.9,59.1,62.5,66,69.5,73.1,76.7,80.3,83.9,87.4,90.8,94.2,97.5,100.1,101.9,103.4,105.9,109,112.3,115.6,119,122.3,125.7,129,132.2,135.2,137.9,140.2,141.7,142.3,143.1,144.8,146.9,149.2,151.7,154.3,157,159.7,162.5,165.2,168,170.7,172.9,174.5,176.4,178.7,181.2,183.7,186.3,188.9,191.5,194.1,196.7,199.1,201.4,203.9,206.5,209.1,211.7,214.4,217,219.6,222.2,224.6,226.9,229.2,231.7,234.3,236.9,239.5,242.2,244.8,247.4,249.9,252.5,254.9,257.5,260.1,262.8,265.4,268,270.7,273.3,275.7,278,280.5,283.1,285.7,288.4,291,293.5,296,298.6,301.2,303.9,306.6,309.3,312.1,314.9,317.6,320.5,323.3,326.2,329.1,332,334.8,337.5,340.1,342.9,345.7]],["contact",[0.1,1.3,3.9,7,10,13.1,16.4,20,24,28.1,32.3,36.4,40.5,44.4,48.1,51.6,55.1,58.7,62.4,66.2,70.1,74,77.8,81.6,85.3,88.9,92.3,95.5,98.5,101.4,103.5,104.6,105.9,107.7,109.8,111.9,114.1,116.3,118.8,121.2,123.8,126.4,129,131.7,134.3,137,139.7,142.4,145.1,147.7,150.2,152.7,155.4,158,160.6,163.2,165.8,168.5,171.1,173.7,176.2,178.3,180.2,182.4,184.9,187.6,190.3,193,195.7,198.4,201.1,203.7,206.3,208.2,210,212.3,214.8,217.4,220.1,222.7,225.4,228,230.7,233.3,235.3,237.1,239.3,241.8,244.4,247.1,249.7,252.4,255,257.4,259.8,262.1,264.6,267.2,269.9,272.7,275.6,278.6,281.5,283.9,286.2,288.9,291.7,294.6,297.5,300.3,303,305.3,307.8]]]},"shorter":{"sink_mps":0.3737,"lateral_mps":0.1827,"radius_m":0.2232,"tilt_deg":1.9667,"spin_dps":277.9297,"end_s":18.04,"peak_radius_m":6.5588,"total":1024,"hit":1024,"four":1013,"five":0,"spin":0,"paired":1024,"lower":1024,"examples":[["contact",[0.1,1.4,4,7,10.1,13.2,16.6,20.2,24,27.8,31.6,34.9,38,40.9,43.7,46.6,49.5,52.6,55.8,59.2,62.7,66.3,70,73.8,77.6,81.5,85.3,89,92.6,96.1,99.4,102.2,103.9,105.7,108.1,110.8,113.6,116.4,119,121.4,123.7,125.9,128.1,130.3,132.5,134.7,136.8,138.8,140.6,142.4,144.5,146.8,149.1,151.6,154.1,156.6,159.1,161.7,164.2,166.8,169.3,171.9,174.3,176.2,178.3,180.6,183,185.4,187.9,190.4,192.9,195.4,197.8,200.3,202.8,205.3,207.9,210,212.3,214.7,217.4,220.2,223.1,226,228.8,231.3,234.2,237.1,240.1,243,246,248.9,251.8,254.7,257.5,259.9,262.3,264.9,267.7,270.6]],["contact",[0.1,1.5,4.1,7.2,10.3,13.5,16.9,20.6,24.5,28.6,32.8,36.9,41.1,44.9,48.6,52.1,55.6,59.1,62.7,66.4,70.1,73.8,77.4,81,84.5,87.9,91.2,94.3,97.3,99.9,101.5,102.6,104.5,107.1,110.1,113.1,116.3,119.4,122.5,125.7,128.8,131.9,134.9,137.5,139.6,140.5,141,142.4,144.3,146.4,148.5,150.7,152.9,155.1,157.4,159.8,162.3,164.9,167.4,169.4,170.5,172.2,174.6,177.3,180,182.7,185.4,188.1,190.8,193.4,195.9,197.7,199.4,201.3,203.6,206,208.5,211.1,213.6,216.1,218.7,221.2,223.7,226.3,229.1,231.7,234.5,237.4,240.4,243.4,246.4,249.3,252.3,255.2,258.1,260.9,263.8,266.5,269.2,271.9,274.7,277.6,280.4]],["contact",[0.1,1.3,3.9,7,10.1,13.4,16.8,20.4,24.2,28.1,31.7,35.1,38.1,41,43.9,46.8,49.7,52.7,55.9,59.1,62.5,66,69.5,73.1,76.7,80.3,83.9,87.4,90.8,94.2,97.5,100.1,101.9,103.4,105.9,109,112.3,115.6,119,122.3,125.7,129,132.2,135.2,137.9,140.2,141.7,142.3,143.1,144.8,146.8,149,151.2,153.4,155.6,157.9,160.2,162.6,165.1,167.6,169.6,171.3,173.2,175.4,177.8,180.3,182.8,185.2,187.7,190.2,192.7,195.1,197.5,199.9,202.4,204.9,207.4,209.9,212.4,215,217.5,219.9,222.1,224.2,226.6,229.1,231.9,234.7,237.7,240.7,243.7,246.7,249.6,252.5,255.4,258.3,261.2,264.1,267,269.9,272.8,275.4,278,280.7,283.5,286.3]],["contact",[0.1,1.3,3.9,7,10,13.1,16.4,20,24,28.1,32.3,36.4,40.5,44.4,48.1,51.6,55.1,58.7,62.4,66.2,70.1,74,77.8,81.6,85.3,88.9,92.3,95.5,98.5,101.4,103.8,105.4,107.2,109.5,112.1,114.8,117.6,120.3,122.9,125.2,127.5,129.6,131.8,134,136.2,138.3,140.5,142.7,144.8,146.8,148.9,151.1,153.5,155.9,158.4,161,163.5,166.1,168.6,171.1,173.5,175.3,177,179.1,181.5,184.1,186.7,189.3,192,194.6,197.2,199.8,202.3,204.1,205.6,207.7,210.1,212.7,215.2,217.9,220.7,223.6,226.6,229.6,232.4,234.6,237,239.7,242.6,245.5,248.5,251.4,254.2,256.8,259.4,261.9,264.6,267.4,270.2]]]},"light":{"sink_mps":0.3625,"lateral_mps":0.1531,"radius_m":0.2627,"tilt_deg":4.3746,"spin_dps":220.5658,"end_s":20.9,"peak_radius_m":6.6147,"total":1024,"hit":1024,"four":1023,"five":0,"spin":0,"paired":1024,"lower":1024,"examples":[["contact",[0.1,1.4,4,7,10.1,13.2,16.6,20.2,23.9,27.7,31.4,34.8,37.8,40.6,43.4,46.1,49,51.9,55,58.2,61.6,65,68.6,72.2,75.8,79.4,83,86.4,89.8,92.9,95.9,98.6,100.3,101.5,103.1,105.2,107.5,109.7,112,114.2,116.5,118.7,120.8,123,125.1,127.1,128.9,130.5,132,133.1,134.1,135.2,136.5,137.9,139.5,141.2,142.9,144.7,146.4,148.2,150,151.7,153.3,154.9,156.2,157.1,158,159.3,160.8,162.2,163.6,165,166.4,167.8,169.2,170.5,171.8,173.1,174.4,175.7,177,178.2,179.5,180.7,181.9,183,184.2,185.3,186.4,187.5,188.6,189.6,190.7,191.7,192.7,193.7,194.7,195.7,196.6,197.6,198.5,199.4,200.3,201.1,201.9,202.6,203.4,204.2,205,205.8,206.5,207.3,208.1,208.8,209.6,210.3,210.8,211.4,212.2,213.1,214,215,215.9,216.7,217.5,218.3,218.9,219.2,219.5,220.1]],["contact",[0.1,1.5,4.1,7.2,10.3,13.5,16.9,20.5,24.4,28.5,32.7,36.8,40.8,44.6,48.2,51.6,54.9,58.3,61.8,65.3,68.8,72.3,75.8,79.1,82.4,85.5,88.4,91.2,93.9,96.4,97.9,98.7,99.8,101.9,104.3,106.9,109.4,112,114.6,117.1,119.7,122.2,124.6,126.9,129,131.1,132,132,132.3,133.4,134.6,136,137.4,139,140.8,142.6,144.4,146.3,148.1,149.9,151.6,153.2,153.9,154.3,155.5,157.2,158.9,160.6,162.3,163.9,165.5,167,168.5,169.9,171.2,172,172.5,173.4,174.6,175.8,177.1,178.3,179.6,180.8,182,183.2,184.3,185.5,186.6,187.7,188.8,189.6,190.3,191.1,192.1,193.1,194.1,195.1,196,197,197.9,198.8,199.8,200.7,201.4,202,202.6,203.3,204.1,204.9,205.7,206.5,207.3,208.2,209.1,210,211,211.8,212.6,213.2,213.9,214.7,215.6,216.4,217.2,218,218.7,219.5]],["contact",[0.1,1.3,3.9,7,10.1,13.4,16.8,20.4,24.1,28,31.6,34.9,37.9,40.7,43.5,46.3,49.1,52.1,55.1,58.2,61.4,64.7,68.1,71.4,74.8,78.2,81.5,84.8,88,91,94,96.6,98.3,99.4,100.9,103.4,106.1,108.9,111.7,114.4,117.1,119.8,122.4,124.9,127.2,129.3,131.2,132.6,133,133,133.7,134.9,136.3,137.8,139.5,141.2,142.9,144.7,146.5,148.4,150.2,151.9,153.6,155.2,156.2,156.9,158,159.2,160.6,162,163.5,164.9,166.3,167.7,169,170.4,171.7,173,174.3,175.6,176.9,178.1,179.4,180.5,181.5,182.6,183.7,184.8,186,187.1,188.2,189.3,190.3,191.4,192.4,192.9,193.6,194.6,195.5,196.5,197.5,198.4,199.4,200.3,201.2,202,202.8,203,203.5,204.3,205,205.9,206.7,207.4,208.2,209.1,209.7,209.9,210.5,211.4,212.4,213.4,214.3,215.2,216.1,216.9,217.6,218.1,218.5,218.9]],["contact",[0.1,1.3,3.9,7,10,13.1,16.4,20,23.9,28,32.2,36.3,40.3,44.1,47.7,51.1,54.5,58,61.5,65.2,68.9,72.6,76.2,79.7,83.2,86.5,89.6,92.5,95.2,97.7,100,101.3,102.5,104.2,106.3,108.5,110.7,112.9,115.1,117.3,119.4,121.5,123.6,125.6,127.7,129.7,131.6,133.1,134.6,136,137.4,138.7,140.1,141.4,142.9,144.5,146.1,147.8,149.4,151.1,152.7,154.3,155.8,156.8,157.8,159.2,160.7,162.2,163.8,165.3,166.8,168.2,169.7,171.1,172.5,173.8,174.6,175.3,176.3,177.5,178.8,180,181.2,182.4,183.6,184.7,185.9,187,188.1,189.2,190,190.9,191.7,192.5,193.5,194.4,195.4,196.4,197.4,198.3,199.2,200.1,200.9,201.5,202.1,202.9,203.7,204.5,205.3,206.1,206.9,207.7,208.4,209.2,209.9,210.7,211.6,212.5,213.4,214.3,215.2,216.1,216.9,217.7,218.4,219.1,219.8,220.5,221.2]]]},"strong":{"sink_mps":0.3527,"lateral_mps":1.0322,"radius_m":2.091,"tilt_deg":9.5511,"spin_dps":89.3219,"end_s":20.98,"peak_radius_m":7.3162,"total":1024,"hit":1024,"four":3,"five":3,"spin":1014,"paired":1024,"lower":1024,"examples":[["contact",[0.1,1.4,4,7,10,13.2,16.5,19.9,23.5,27.2,30.6,33.7,36.3,38.7,41,43.3,45.5,47.8,50.2,52.6,55.1,57.6,60.2,62.8,65.4,67.9,70.4,72.7,74.8,76.7,78.4,79.7,80.9,81.7,82.4,82.6,81.9,81.5,81.5,81.8,82.2,82.5,82.9,83.3,83.6,83.9,84.1,83.9,83.7,83.5,83.3,83,82.8,82.7,82.7,82.9,83.1,83.3,83.5,83.8,84,84.2,84.4,84.6,84.8,85,85.2,85.4,85.5,85.6,85.8,85.9,86,86,86.1,86.2,86.2,86.2,86.3,86.3,86.3,86.4,86.4,86.4,86.4,86.5,86.5,86.5,86.6,86.6,86.6,86.6,86.7,86.7,86.7,86.7,86.8,86.8,86.8,86.9,86.9,87,87.1,87.1,87.2,87.2,87.3,87.3,87.4,87.4,87.4,87.4,87.4,87.4,87.4,87.5,87.7,87.9,88.1,88.3,88.4,88.6,88.7,88.8,88.9,89,89.1,89.1,89.2,89.2]],["contact",[0.1,1.5,4.1,7.2,10.3,13.4,16.7,20.3,24,27.9,31.8,35.6,39.3,42.6,45.6,48.3,51,53.6,56.2,58.8,61.3,63.8,66.2,68.4,70.5,72.4,74.1,75.6,76.8,77.9,78.7,79.5,80,79.7,79.1,79.2,79.7,80.4,81,81.7,82.3,82.8,83.3,83.7,84.1,84.5,84.9,85.3,85.7,86,86.1,85.9,85.7,85.4,85.1,84.8,84.5,84.3,84.2,84.2,84.3,84.3,84.2,84,84.1,84.2,84.3,84.4,84.6,84.7,84.8,84.9,85.1,85.2,85.3,85.5,85.6,85.8,86,86.2,86.4,86.6,86.8,86.9,87.1,87.3,87.4,87.5,87.6,87.7,87.8,87.7,87.3,87,86.9,86.9,86.9,86.9,87,87,87,87.1,87.1,87.2,87.2,87.2,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.3,87.4,87.5,87.7,87.9,87.9,88.1,88.3,88.5,88.7,88.9,89,89.1,89.2,89.3,89.4,89.5]],["contact",[0.1,1.3,3.9,7,10.1,13.3,16.6,20.1,23.7,27.4,30.8,33.8,36.4,38.8,41.2,43.4,45.7,48,50.3,52.6,55,57.4,59.8,62.1,64.5,66.8,69,71.1,73,74.8,76.4,77.8,79,80,80.9,81.1,80.5,80.3,80.7,81.3,81.9,82.5,83.1,83.6,84,84.4,84.7,84.6,84.5,84.3,84.1,83.9,83.7,83.6,83.6,83.7,83.8,84,84.1,84.3,84.4,84.5,84.7,84.7,84.6,84.6,84.7,84.9,85,85.2,85.3,85.4,85.5,85.6,85.7,85.8,85.9,86,86.2,86.3,86.5,86.6,86.8,86.9,87,87.1,87.1,87.2,87.2,87.2,87.2,87.1,87.1,87,87,86.9,86.9,86.8,86.6,86.5,86.4,86.3,86.3,86.3,86.3,86.4,86.4,86.4,86.4,86.5,86.5,86.6,86.6,86.7,86.8,87,87.3,87.6,88,88.3,88.6,88.9,89.1,89.3,89.4,89.5,89.6,89.6,89.6,89.6,89.5,89.1]],["contact",[0.1,1.3,3.9,7,10,13,16.3,19.8,23.5,27.4,31.4,35.1,38.7,42.1,45.1,47.9,50.6,53.3,56,58.7,61.4,64.1,66.7,69.2,71.4,73.5,75.3,76.9,78.2,79.3,80.1,80.8,81.3,81.6,81.1,80.7,80.6,80.9,81.3,81.7,82.1,82.5,82.9,83.2,83.6,83.9,84,83.8,83.6,83.4,83.2,83,82.8,82.8,82.9,83.1,83.4,83.7,84,84.2,84.5,84.7,84.9,85,85.1,85.3,85.3,85.4,85.5,85.5,85.6,85.6,85.7,85.7,85.7,85.7,85.7,85.8,85.8,85.9,86,86,86.1,86.2,86.2,86.3,86.3,86.4,86.5,86.5,86.6,86.7,86.8,86.9,87,87.1,87.2,87.3,87.4,87.4,87.5,87.5,87.5,87.5,87.5,87.5,87.5,87.5,87.4,87.4,87.3,87,86.9,86.8,86.8,86.9,87.1,87.3,87.6,87.8,88.1,88.3,88.5,88.6,88.8,89,89.1,89.2,89.3,89.4]]]},"timed":{"sink_mps":0.3643,"lateral_mps":1.4061,"radius_m":0.6503,"tilt_deg":12.2402,"spin_dps":90.0826,"end_s":21.09,"peak_radius_m":7.2804,"total":1024,"hit":1024,"four":2,"five":0,"spin":401,"paired":1024,"lower":1024,"examples":[["contact",[0.1,1.4,4,7,10,13.2,16.5,19.9,23.5,27.2,30.6,33.7,36.3,38.7,41,43.3,45.5,47.8,50.2,52.6,55.1,57.6,60.2,62.8,65.4,67.9,70.4,72.7,74.8,76.7,78.4,79.7,80.9,81.7,82.4,82.6,81.9,81.5,81.5,81.8,82.2,82.5,82.9,83.3,83.6,83.9,84.1,84,83.8,83.5,83.3,83.1,82.9,82.8,82.8,82.9,83.1,83.3,83.6,83.9,84.2,84.6,84.9,85.2,85.5,85.8,86,86.2,86.4,86.5,86.7,86.8,86.9,86.9,87,87,87,86.8,86.7,86.7,86.6,86.6,86.6,86.6,86.6,86.6,86.6,86.6,86.7,86.7,86.7,86.7,86.7,86.8,86.8,86.9,87,87.1,87.3,87.4,87.5,87.7,87.8,87.9,87.9,88,88,87.9,87.9,87.9,87.8,87.8,87.7,87.7,87.6,87.7,87.8,87.9,88.1,88.2,88.4,88.6,88.7,88.8,88.9,89,89.1,89.2,89.2,89.3,89.3]],["contact",[0.1,1.5,4.1,7.2,10.3,13.4,16.7,20.3,24,27.9,31.8,35.6,39.3,42.6,45.6,48.3,51,53.6,56.2,58.8,61.3,63.8,66.2,68.4,70.5,72.4,74.1,75.6,76.8,77.9,78.7,79.5,80,79.7,79.1,79.2,79.7,80.4,81,81.7,82.3,82.8,83.3,83.7,84.1,84.5,84.9,85.3,85.7,86,86.4,86.6,86.4,86.2,85.9,85.6,85.2,84.9,84.6,84.4,84.3,84.4,84.5,84.5,84.2,84.2,84.2,84.4,84.5,84.7,84.8,84.9,85,85.2,85.3,85.5,85.7,85.9,86.1,86.4,86.7,87,87.4,87.8,88.2,88.7,89.2,89.6,90.1,90.5,90.9,91.1,91.2,90.6,89.9,89.5,89.3,89.1,89,88.8,88.7,88.6,88.4,88.3,88.3,88.2,88.1,88.1,88.1,88.1,88.1,88.2,88.3,88.4,88.5,88.7,88.8,88.9,89.1,89.2,89.5,89.7,90,90.3,90.5,90.7,90.8,90.8,90.7,90.4,90.3,90.3,90.2,90.2,90.1,90.1]],["contact",[0.1,1.3,3.9,7,10.1,13.3,16.6,20.1,23.7,27.4,30.8,33.8,36.4,38.8,41.2,43.4,45.7,48,50.3,52.6,55,57.4,59.8,62.1,64.5,66.8,69,71.1,73,74.8,76.4,77.8,79,80,80.9,81.1,80.5,80.3,80.7,81.3,81.9,82.5,83.1,83.6,84,84.4,84.7,84.6,84.5,84.3,84.2,84,83.8,83.7,83.8,83.9,84,84.1,84.2,84.4,84.5,84.7,84.8,85,85.3,85.5,85.7,85.8,85.8,85.8,85.8,85.8,85.9,85.9,86,86,86.1,86.1,86.2,86.3,86.5,86.6,86.8,87,87.1,87.3,87.4,87.5,87.6,87.6,87.6,87.5,87.5,87.4,87.4,87.3,87.3,87.4,87.5,87.7,87.4,87,86.9,87,87.1,87.1,87.1,87,87,87,87.1,87.2,87.3,87.5,87.7,88,88.4,88.8,89.4,89.9,90.4,90.8,91.2,91.5,91.8,92,92,92.1,92,91.4,90.9,90.5]],["contact",[0.1,1.3,3.9,7,10,13,16.3,19.8,23.5,27.4,31.4,35.1,38.7,42.1,45.1,47.9,50.6,53.3,56,58.7,61.4,64.1,66.7,69.2,71.4,73.5,75.3,76.9,78.2,79.3,80.1,80.8,81.3,81.6,81.1,80.7,80.6,80.9,81.3,81.7,82.1,82.5,82.9,83.2,83.6,83.9,84,83.8,83.6,83.4,83.2,83,82.9,82.9,83,83.3,83.6,84,84.3,84.6,84.9,85.1,85.3,85.4,85.5,85.6,85.7,85.7,85.8,85.8,85.9,86,86.1,86.2,86.3,86.5,86.7,86.9,87.1,87.3,87.4,87.6,87.7,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.8,87.9,87.9,87.9,88,88,88.1,88.2,88.2,88.3,88.3,88.4,88.4,88.4,88.5,88.5,88.5,88.5,88.5,88.5,88.5,88.5,88.4,88.4,88.4,88.5,88.7,88.9,89.2,89.4,89.7,89.9,90,90.1,90.1,90.2,90.2,90.2,90.2,90.2]]]},"stronger":{"sink_mps":0.361,"lateral_mps":1.6478,"radius_m":5.8359,"tilt_deg":11.9763,"spin_dps":80.3074,"end_s":20.95,"peak_radius_m":9.4254,"total":1024,"hit":1024,"four":0,"five":0,"spin":1024,"paired":1024,"lower":1024,"examples":[["contact",[0.1,1.4,4,7,10,13.1,16.4,19.9,23.4,27,30.4,33.4,35.9,38.2,40.4,42.5,44.6,46.8,49,51.2,53.5,55.9,58.3,60.7,63,65.4,67.6,69.8,71.7,73.4,74.9,76.1,77,77.7,78.2,78.5,78.3,77.4,76.7,76.4,76.5,76.6,76.8,77,77.2,77.3,77.3,77,76.7,76.3,76,75.7,75.4,75.2,75.2,75.3,75.5,75.6,75.8,76,76.2,76.4,76.6,76.8,76.9,77.1,77.2,77.4,77.5,77.6,77.7,77.8,77.9,78,78,78,78.1,78.1,78,77.9,77.9,77.8,77.8,77.8,77.8,77.8,77.8,77.8,77.8,77.9,77.9,77.9,78,78,78,78.1,78.1,78.1,78.2,78.2,78.2,78.2,78.3,78.3,78.3,78.4,78.4,78.4,78.5,78.5,78.5,78.6,78.6,78.7,78.8,79,79.2,79.4,79.7,79.8,79.9,80,80,80.1,80.1,80.2,80.2,80.2,80.3]],["contact",[0.1,1.5,4.1,7.2,10.3,13.4,16.7,20.2,23.9,27.8,31.6,35.3,38.8,42,44.9,47.5,50,52.4,54.8,57.2,59.5,61.8,64,66,67.9,69.6,71.1,72.3,73.4,74.2,74.9,75.4,75.8,76,75.4,74.7,74.6,74.9,75.3,75.8,76.2,76.5,76.8,77.1,77.4,77.6,77.7,77.5,77.3,77,76.7,76.5,76.3,76.2,76.2,76.3,76.5,76.7,76.8,76.9,77,77,77,77,77,77,77,77,76.9,76.7,76.7,76.7,76.8,76.8,76.9,76.9,77,77,77.1,77.1,77.2,77.3,77.4,77.5,77.6,77.7,77.8,77.9,78,78.2,78.3,78.4,78.5,78.6,78.7,78.8,78.8,78.8,78.8,78.8,78.8,78.8,78.7,78.7,78.5,78.2,77.9,77.7,77.7,77.7,77.7,77.7,77.7,77.7,77.7,77.8,78,78.2,78.5,78.8,79,79.3,79.5,79.7,79.9,80.1,80.2,80.3,80.4,80.6]],["contact",[0.1,1.3,3.9,7,10.1,13.3,16.6,20,23.6,27.3,30.6,33.5,36,38.3,40.5,42.7,44.8,46.9,49.1,51.2,53.4,55.6,57.8,60,62.2,64.3,66.3,68.2,69.9,71.5,72.9,74.1,75.1,76,76.6,77.1,77.1,76.3,75.8,75.9,76.2,76.5,76.9,77.2,77.4,77.7,77.7,77.5,77.2,76.9,76.6,76.3,76,75.9,75.8,75.9,76.1,76.2,76.4,76.5,76.6,76.7,76.8,76.9,76.9,77,77.1,77.2,77.2,77.3,77.4,77.5,77.4,77.4,77.5,77.5,77.6,77.6,77.6,77.7,77.7,77.7,77.8,77.8,77.9,78,78,78.1,78.2,78.2,78.3,78.4,78.4,78.5,78.5,78.5,78.5,78.5,78.5,78.5,78.4,78.4,78.3,78.3,78.2,78.2,78.1,78.1,78.1,78.1,78.1,78,77.8,77.7,77.8,77.9,78.1,78.3,78.6,78.8,79,79.2,79.4,79.6,79.7,79.9,80,80.2,80.3,80.4]],["contact",[0.1,1.3,3.9,7,10,13,16.2,19.7,23.4,27.3,31.1,34.8,38.3,41.6,44.5,47.1,49.6,52.1,54.6,57.2,59.7,62.1,64.5,66.8,68.8,70.7,72.3,73.7,74.8,75.7,76.3,76.7,77,77.2,77.1,76.4,75.7,75.5,75.6,75.9,76.1,76.3,76.5,76.7,76.9,77.1,77.1,76.8,76.5,76.1,75.8,75.5,75.3,75.2,75.2,75.4,75.6,75.9,76.2,76.4,76.7,76.9,77.1,77.2,77.3,77.4,77.5,77.5,77.6,77.6,77.6,77.6,77.5,77.5,77.5,77.5,77.4,77.3,77.2,77.2,77.2,77.2,77.2,77.2,77.3,77.3,77.3,77.4,77.4,77.5,77.5,77.6,77.7,77.8,77.8,78,78.1,78.2,78.3,78.4,78.5,78.6,78.7,78.8,78.8,78.9,78.9,78.9,78.9,78.8,78.8,78.7,78.7,78.6,78.6,78.5,78.4,78.5,78.6,78.8,79,79.1,79.3,79.4,79.5,79.6,79.7,79.8,79.8,79.9]]]}}, $=id=>document.getElementById(id)
 const notes={
  shorter:'Original physics. Start after at least 3.7 s of recovery and descend at up to 2.4 m/s before slowing near the ground.',
@@ -93,4 +226,9 @@ function draw(){
  el.setAttribute('aria-label',$('caption').textContent)
 }
 $('comparison').onchange=update;$('rotor').onchange=draw;window.onresize=draw;update()
-</script></body></html>
+</script>
+    <footer class="site-footer wrap">
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

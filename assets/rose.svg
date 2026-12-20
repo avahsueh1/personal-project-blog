@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400">
+  <defs>
+    <path id="curve" d="M44.15 -21.26 C99 -21 188 -74 188 0 S99 21 44.15 21.26 C78.14 64.31 175.07 100.85 117.22 146.98 S45.31 90.49 10.9 47.77 C-1.56 101.19 30.31 199.75 -41.83 183.29 S-42.5 91.84 -30.55 38.31 C-80.08 61.87 -137.27 148.24 -169.38 81.57 S-98.31 24.03 -49 0 C-98.31 -24.03 -201.49 -14.9 -169.38 -81.57 S-80.08 -61.87 -30.55 -38.31 C-42.5 -91.84 -113.98 -166.82 -41.83 -183.29 S-1.56 -101.19 10.9 -47.77 C45.31 -90.49 59.36 -193.12 117.22 -146.98 S78.14 -64.31 44.15 -21.26Z" />
+    <linearGradient id="thread" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9a2558" />
+      <stop offset=".52" stop-color="#d55b86" />
+      <stop offset="1" stop-color="#b9386d" />
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#thread)" stroke-width=".87" stroke-opacity=".72">
+    <use href="#curve" transform="rotate(-24.00) scale(0.5500)" />
+    <use href="#curve" transform="rotate(-23.20) scale(0.5725)" />
+    <use href="#curve" transform="rotate(-22.40) scale(0.5949)" />
+    <use href="#curve" transform="rotate(-21.60) scale(0.6172)" />
+    <use href="#curve" transform="rotate(-20.80) scale(0.6394)" />
+    <use href="#curve" transform="rotate(-20.00) scale(0.6613)" />
+    <use href="#curve" transform="rotate(-19.20) scale(0.6830)" />
+    <use href="#curve" transform="rotate(-18.40) scale(0.7043)" />
+    <use href="#curve" transform="rotate(-17.60) scale(0.7252)" />
+    <use href="#curve" transform="rotate(-16.80) scale(0.7457)" />
+    <use href="#curve" transform="rotate(-16.00) scale(0.7657)" />
+    <use href="#curve" transform="rotate(-15.20) scale(0.7852)" />
+    <use href="#curve" transform="rotate(-14.40) scale(0.8041)" />
+    <use href="#curve" transform="rotate(-13.60) scale(0.8223)" />
+    <use href="#curve" transform="rotate(-12.80) scale(0.8399)" />
+    <use href="#curve" transform="rotate(-12.00) scale(0.8567)" />
+    <use href="#curve" transform="rotate(-11.20) scale(0.8728)" />
+    <use href="#curve" transform="rotate(-10.40) scale(0.8881)" />
+    <use href="#curve" transform="rotate(-9.60) scale(0.9025)" />
+    <use href="#curve" transform="rotate(-8.80) scale(0.9160)" />
+    <use href="#curve" transform="rotate(-8.00) scale(0.9287)" />
+    <use href="#curve" transform="rotate(-7.20) scale(0.9403)" />
+    <use href="#curve" transform="rotate(-6.40) scale(0.9510)" />
+    <use href="#curve" transform="rotate(-5.60) scale(0.9607)" />
+    <use href="#curve" transform="rotate(-4.80) scale(0.9694)" />
+    <use href="#curve" transform="rotate(-4.00) scale(0.9770)" />
+    <use href="#curve" transform="rotate(-3.20) scale(0.9836)" />
+    <use href="#curve" transform="rotate(-2.40) scale(0.9891)" />
+    <use href="#curve" transform="rotate(-1.60) scale(0.9935)" />
+    <use href="#curve" transform="rotate(-0.80) scale(0.9967)" />
+    <use href="#curve" transform="rotate(0.00) scale(0.9989)" />
+    <use href="#curve" transform="rotate(0.80) scale(0.9999)" />
+    <use href="#curve" transform="rotate(1.60) scale(0.9998)" />
+    <use href="#curve" transform="rotate(2.40) scale(0.9986)" />
+    <use href="#curve" transform="rotate(3.20) scale(0.9962)" />
+    <use href="#curve" transform="rotate(4.00) scale(0.9928)" />
+    <use href="#curve" transform="rotate(4.80) scale(0.9882)" />
+    <use href="#curve" transform="rotate(5.60) scale(0.9826)" />
+    <use href="#curve" transform="rotate(6.40) scale(0.9758)" />
+    <use href="#curve" transform="rotate(7.20) scale(0.9680)" />
+    <use href="#curve" transform="rotate(8.00) scale(0.9592)" />
+    <use href="#curve" transform="rotate(8.80) scale(0.9493)" />
+    <use href="#curve" transform="rotate(9.60) scale(0.9384)" />
+    <use href="#curve" transform="rotate(10.40) scale(0.9266)" />
+    <use href="#curve" transform="rotate(11.20) scale(0.9138)" />
+    <use href="#curve" transform="rotate(12.00) scale(0.9001)" />
+  </g>
+</svg>

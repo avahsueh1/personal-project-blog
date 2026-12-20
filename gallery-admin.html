@@ -1,21 +1,121 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My photo studio | Ava Hsueh</title><meta name="description" content="Ava’s photo journal: family, dogs, little adventures, and everyday moments."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/gallery.css"><meta name="robots" content="noindex,nofollow"><script type="module" src="/assets/gallery-admin.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/"><img class="brand-icon" src="/assets/favicon.svg" alt="" width="30" height="30">Ava Hsueh<span class="brand-dot">.</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button><ul class="nav-links" id="nav-links"><li><a href="/">Home</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/experience.html">Experience</a></li><li><a href="/resume.html">Résumé</a></li><li><a href="/#about">About</a></li><li><a href="/gallery.html" aria-current="page">Gallery</a></li></ul></nav></header><main id="main" class="section gallery-page">
-<p class="section-kicker">Just for Ava</p><h1 class="gallery-title">My photo studio.</h1>
-<p class="gallery-intro">Little moments, ready to share.</p>
-<p id="studio-status" role="status" aria-live="polite">Connecting…</p>
-<form id="studio-login" class="studio-form" hidden>
-<h2>Sign in</h2><label>Email<input type="email" name="email" autocomplete="username" required></label>
-<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-<button class="button primary" type="submit">Sign in</button></form>
-<section id="studio-workspace" hidden>
-<div class="studio-toolbar"><a href="/gallery.html">View gallery →</a><button id="studio-signout" type="button">Sign out</button></div>
-<form id="studio-upload" class="studio-form">
-<h2>Add a photo</h2><label class="upload-area">Choose a photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><span>JPG, PNG, or WebP · up to 20 MB</span></label>
-<img id="upload-preview" alt="Selected photo preview" hidden>
-<label>Caption<input name="caption" maxlength="300" placeholder="A little memory from today" required></label>
-<label>Describe the photo<textarea name="alt_text" maxlength="500" placeholder="A short description for people using screen readers" required></textarea></label>
-<label>Album<select name="category"><option>Little adventures</option><option>Family</option><option>Dogs</option><option>Everyday</option></select></label>
-<p class="studio-hint">Photos start as private drafts. Choose Publish when you’re ready for everyone to see them.</p>
-<button class="button primary" type="submit">Save draft</button></form>
-<h2 class="studio-photos-title">Your photos</h2><div id="studio-photos" class="studio-photos"></div>
-</section>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My photo studio | Ava Hsueh</title>
+    <meta
+      name="description"
+      content="Ava’s photo journal: family, dogs, little adventures, and everyday moments."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/gallery.css" />
+    <meta name="robots" content="noindex,nofollow" />
+    <script type="module" src="/assets/gallery-admin.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ava Hsueh, home"
+          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        >
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu<span aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/projects.html">Projects</a></li>
+          <li><a href="/experience.html">Experience</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/gallery.html" aria-current="page">Gallery</a></li>
+          <li>
+            <a href="/resume.html" class="resume-link"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
+              >Résumé</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap page gallery-page">
+      <p class="section-kicker">Just for Ava</p>
+      <h1 class="gallery-title">My photo studio.</h1>
+      <p class="gallery-intro">Little moments, ready to share.</p>
+      <p id="studio-status" role="status" aria-live="polite">Connecting…</p>
+      <form id="studio-login" class="studio-form" hidden>
+        <h2>Sign in</h2>
+        <label>Email<input type="email" name="email" autocomplete="username" required /></label>
+        <label
+          >Password<input type="password" name="password" autocomplete="current-password" required
+        /></label>
+        <button class="button primary" type="submit">Sign in</button>
+      </form>
+      <section id="studio-workspace" hidden>
+        <div class="studio-toolbar">
+          <a href="/gallery.html">View gallery →</a
+          ><button id="studio-signout" type="button">Sign out</button>
+        </div>
+        <form id="studio-upload" class="studio-form">
+          <h2>Add a photo</h2>
+          <label class="upload-area"
+            >Choose a photo<input
+              type="file"
+              name="photo"
+              accept="image/jpeg,image/png,image/webp"
+              required
+            /><span>JPG, PNG, or WebP · up to 20 MB</span></label
+          >
+          <img id="upload-preview" alt="Selected photo preview" hidden />
+          <label
+            >Caption<input name="caption" maxlength="300" placeholder="A little memory from today" required
+          /></label>
+          <label
+            >Describe the photo<textarea
+              name="alt_text"
+              maxlength="500"
+              placeholder="A short description for people using screen readers"
+              required
+            ></textarea>
+          </label>
+          <label
+            >Album<select name="category">
+              <option>Little adventures</option>
+              <option>Family</option>
+              <option>Dogs</option>
+              <option>Everyday</option>
+            </select></label
+          >
+          <p class="studio-hint">
+            Photos start as private drafts. Choose Publish when you’re ready for everyone to see them.
+          </p>
+          <button class="button primary" type="submit">Save draft</button>
+        </form>
+        <h2 class="studio-photos-title">Your photos</h2>
+        <div id="studio-photos" class="studio-photos"></div>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

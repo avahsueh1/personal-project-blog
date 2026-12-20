@@ -1,113 +1,508 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ava Hsueh | Software and AI Engineering</title><meta name="description" content="Ava Hsueh: UCLA student building software, exploring AI, and contributing to open-source projects."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/gallery.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/"><img class="brand-icon" src="/assets/favicon.svg" alt="" width="30" height="30">Ava Hsueh<span class="brand-dot">.</span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button><ul class="nav-links" id="nav-links"><li><a href="/" aria-current="page">Home</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/experience.html">Experience</a></li><li><a href="/resume.html">Résumé</a></li><li><a href="/#about">About</a></li><li><a href="/gallery.html">Gallery</a></li></ul></nav></header><main id="main" class="home-main"><section class="hero" id="home">
-      <div class="hero-inner">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ava Hsueh | Software and AI Engineering</title>
+    <meta
+      name="description"
+      content="Ava Hsueh: UCLA student building software, exploring AI, and contributing to open-source projects."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script src="/assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ava Hsueh, home"
+          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        >
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu<span aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/projects.html">Projects</a></li>
+          <li><a href="/experience.html">Experience</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li>
+            <a href="/resume.html" class="resume-link"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
+              >Résumé</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="wrap" id="main">
+      <section class="hero" id="home">
         <div class="hero-copy">
-          <h1>Ava<br>Hsueh</h1>
-          <p class="hero-body">I'm a UCLA student studying Mathematics of Computation and Statistics &amp; Data Science. I build software, explore machine learning, and test how systems behave when things get messy. These are my projects and contributions.</p>
+          <h1>Hi, I’m <em>Ava.</em></h1>
+          <p>
+            I study math and data science at UCLA. I build software, explore machine learning, and test how
+            robots handle the unexpected.
+          </p>
           <div class="hero-actions">
-            <a class="button primary" href="/projects.html">Explore projects</a>
-            <a class="button" href="/#about">About me</a>
+            <a class="button primary" href="#selected">View projects</a>
+            <div aria-label="Contact links" class="social-icons" role="group">
+              <a
+                aria-label="GitHub"
+                class="social-icon"
+                href="https://github.com/avahsueh1"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="GitHub"
+                ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.087-.744.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.098c1.02.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.596 24 12.297c0-6.627-5.373-12-12-12"
+                  ></path></svg
+              ></a>
+              <a
+                aria-label="LinkedIn"
+                class="social-icon"
+                href="https://www.linkedin.com/in/avahsueh/"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="LinkedIn"
+                ><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"
+                  ></path></svg
+              ></a>
+              <a aria-label="Email Ava" class="social-icon" href="mailto:avahsueh1@ucla.edu" title="Email"
+                ><svg
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                  viewBox="0 0 24 24"
+                >
+                  <rect height="16" rx="2" width="20" x="2" y="4"></rect>
+                  <path d="m3 6 9 7 9-7"></path></svg
+              ></a>
+            </div>
           </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <img class="rose" src="/assets/rose.svg" width="400" height="400" alt="" />
+          <svg viewBox="0 0 480 400" fill="currentColor">
+            <defs><path id="spark" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13" /></defs>
+            <use href="#spark" x="55" y="87" />
+            <use href="#spark" x="440" y="288" />
+            <use href="#spark" transform="translate(386 56) scale(.63)" />
+            <circle cx="44" cy="260" r="3" />
+            <circle cx="450" cy="140" r="2.5" />
+            <circle cx="123" cy="355" r="2.5" />
+          </svg>
+        </div>
+      </section>
+      <section class="selected" id="selected" aria-labelledby="selected-heading">
+        <div class="section-heading">
+          <h2 id="selected-heading">Selected projects</h2>
+          <a href="/projects.html">View all<span class="sr-only"> projects</span></a>
+        </div>
+        <div class="project-list">
+          <article class="project" id="elodin" data-category="Robotics">
+            <button
+              aria-haspopup="dialog"
+              aria-label="Play the Elodin drone demo"
+              class="card-preview"
+              data-play=""
+              data-project-dialog="details-elodin"
+              type="button"
+            >
+              <img alt="" decoding="async" loading="lazy" src="/assets/drone-preview.png" /><span
+                aria-hidden="true"
+                class="play"
+                ><svg fill="currentColor" height="17" viewBox="0 0 24 24" width="17">
+                  <path d="M6 3 21 12 6 21Z"></path></svg
+              ></span>
+            </button>
+            <h3>Elodin Drone Maneuver Planner</h3>
+            <p>
+              I wrote a controller for a simulated drone with one dead motor. It met five landing targets in
+              69.3% of trials on the original frame.
+            </p>
+            <div class="card-footer">
+              <button type="button" data-project-dialog="details-elodin" aria-haspopup="dialog">
+                View details<span class="sr-only"> for Elodin Drone Maneuver Planner</span>
+              </button>
+              <a
+                aria-label="Landing results · Elodin Drone Maneuver Planner"
+                class="project-link demo-link"
+                href="/fixed-frame.html"
+                >Landing results</a
+              >
+            </div>
+          </article>
+          <article class="project" id="brighter-finance" data-category="Software">
+            <div aria-hidden="true" class="card-preview">
+              <img alt="" decoding="async" loading="lazy" src="/assets/brighter-finance-screen.png" />
+            </div>
+            <h3>Brighter Finance</h3>
+            <p>Financial dashboards and an AI research assistant that cites its sources.</p>
+            <div class="card-footer">
+              <button type="button" data-project-dialog="details-brighter-finance" aria-haspopup="dialog">
+                View details<span class="sr-only"> for Brighter Finance</span>
+              </button>
+              <a
+                aria-label="Live demo · Brighter Finance"
+                class="project-link demo-link"
+                href="https://brighterfinance.co/demo"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Live demo</a
+              >
+            </div>
+          </article>
+          <article class="project" id="brighter-robots" data-category="Robotics">
+            <div aria-hidden="true" class="card-preview">
+              <img alt="" decoding="async" loading="lazy" src="/assets/brighter-robots-screen.png" />
+            </div>
+            <h3>Brighter Robots</h3>
+            <p>
+              I worked on tools that help businesses compare robots and check whether they fit in a workspace.
+            </p>
+            <div class="card-footer">
+              <button type="button" data-project-dialog="details-brighter-robots" aria-haspopup="dialog">
+                View details<span class="sr-only"> for Brighter Robots</span>
+              </button>
+              <a
+                aria-label="Live demo · Brighter Robots"
+                class="project-link demo-link"
+                href="https://brighterrobots.com/#demo"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Live demo</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-heading">
+        <a href="/gallery.html" aria-label="Visit my photo gallery"
+          ><img
+            src="/assets/ava-strawberry-portrait.jpg"
+            alt="Ava holding a bucket of strawberries in a strawberry field."
+            loading="lazy"
+            decoding="async"
+        /></a>
+        <div>
+          <h2 id="about-heading">About me</h2>
+          <p>
+            I’m based in Solana Beach, California. I study Mathematics of Computation and Statistics &amp;
+            Data Science at UCLA. I expect to graduate in June 2028.
+          </p>
+          <p>
+            I like finding patterns and sitting with a challenging problem until the pieces start to make
+            sense. I’d like to work in software and AI engineering.
+          </p>
+          <div class="about-links" id="contact">
+            <a href="/experience.html">Experience</a><a href="/resume.html">Résumé</a
+            ><a href="mailto:avahsueh1@ucla.edu">Email me</a>
+          </div>
+        </div>
+      </section>
+      <section class="gallery-invitation" aria-labelledby="gallery-heading">
+        <div>
+          <h2 id="gallery-heading">Life outside the code.</h2>
+          <p>My people, my dogs, and the little things I love.</p>
+        </div>
+        <a href="/gallery.html">Visit my gallery</a>
+      </section>
+    </main>
+    <dialog aria-labelledby="dialog-title-elodin" class="project-dialog" id="details-elodin">
+      <div class="dialog-header">
+        <div class="dialog-title-links">
+          <h2 id="dialog-title-elodin">Elodin Drone Maneuver Planner</h2>
+          <a
+            class="project-link github-link"
+            href="https://github.com/avahsueh1/elodin-drone-sweep"
+            rel="noopener noreferrer"
+            target="_blank"
+            >GitHub</a
+          >
+        </div>
+        <button aria-label="Close project details" autofocus="" class="dialog-close" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <figure class="drone-media">
+          <video
+            aria-describedby="drone-caption"
+            aria-label="Elodin simulated drone turn and return with animated rotors"
+            controls=""
+            playsinline=""
+            poster="assets/drone-preview.png"
+            preload="none"
+          >
+            <source src="assets/drone-rotors-discord.mp4" type="video/mp4" />
+            <a href="assets/drone-rotors-discord.mp4">Download the drone demo</a>
+          </video>
+          <figcaption id="drone-caption">
+            A simulated turn-and-return maneuver in Elodin: 2× playback, then 100× slow motion to show rotor
+            motion. This nominal demo is separate from the noisy and delayed-feedback evaluations.
+          </figcaption>
+        </figure>
+        <span class="status">Independent project / Open source</span>
+        <div class="project-description">
+          <p>
+            I built a motor-aware yaw maneuver planner and a reproducible simulation workflow to study weak
+            motors, sensor noise, and delayed or missing RPM feedback. The project combines controller
+            improvements with paired experiments and focused upstream fixes.
+          </p>
+          <span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
+          <div class="training-facts">
+            <div>
+              <strong>9,200 / 9,216</strong><span>Full maneuver passes with the revised controller</span>
+            </div>
+            <div><strong>1,154</strong><span>Failures recovered in matched evaluation cases</span></div>
+          </div>
+        </div>
+        <div class="project-actions">
+          <a
+            class="project-link"
+            href="https://github.com/elodin-sys/elodin/pull/1014"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Yaw mixer contribution</a
+          ><a href="/elodin.html">Full drone demo</a>
+        </div>
+        <p>
+          In a separate hover study, I tested a controller that detects and compensates for a weak rotor. It
+          passed all 1,024 half-output trials across four rotor positions. With one rotor completely off, it
+          passed none. <a href="/fault-hover.html">View the hover study</a>
+        </p>
+        <p>
+          My next controller let the drone spin while it descended. Slowing near the ground reduced median
+          downward speed by 73%, but every touchdown exceeded my spin limit.
+          <a href="/emergency-landing.html">Explore the emergency landing study</a>
+        </p>
+        <p>
+          In a follow-up, a shorter descent cut median spin from 352°/s to 278°/s. All 1,024 matched flights
+          still exceeded the 90°/s target. <a href="/touchdown-spin.html">Explore the spin comparison</a>
+        </p>
+        <p>
+          I modeled an extra yaw brake. It helped 1,504 of 1,536 simulated flights meet all five targets. The
+          original aircraft lacks this brake, and the rotor-only adjustment passed none.
+          <a href="/spin-braking.html">Explore the simulated yaw brake</a>
+        </p>
+        <p>
+          Without a brake, a hypothetical 12 cm frame shift met all five landing targets in 1,536 simulated
+          flights. The three fixed-frame strategies in that comparison all fell short.
+          <a href="/rotors-only.html">Compare fixed and sliding frames</a>
+        </p>
+        <p>
+          I went back to the original frame and programmed the three remaining motors to follow a planned
+          descent. Feedback raised the five-target pass count from 1 to 1,065 out of 1,536 compared with
+          replaying the same commands. Every motor 1 failure still missed the spin limit.
+          <a href="/fixed-frame.html">Explore the software-only landing tests</a>
+        </p>
+        <section class="project-features">
+          <h3>Experiments, results, and limitations</h3>
+          <ul>
+            <li>
+              In a held-out paired study, age-aware RPM compensation increased full maneuver passes from 8,046
+              to 9,200 out of 9,216 cases.
+            </li>
+            <li>
+              All revised cases stayed within the target altitude band of 10 ± 0.5 m; 16 still failed the
+              final vertical-speed settling requirement.
+            </li>
+            <li>There were no newly failing matched cases.</li>
+            <li>
+              The work uses frozen controller selections, fresh evaluation seeds, saved traces, and
+              independent audits.
+            </li>
+            <li>It is simulation-only: synthetic faults and noise, with no physical drone validation.</li>
+            <li>Implementation and experiment preparation are AI-assisted.</li>
+            <li>
+              I also contributed a yaw-headroom correction to Elodin, preserving roll and pitch authority
+              under yaw saturation, with regression coverage.
+            </li>
+          </ul>
+        </section>
+        <figure class="project-visual">
+          <a
+            aria-label="Open full-size Altitude ranges under different motor strengths and RPM feedback delays"
+            href="assets/elodin-rpm-comparison.png"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><img
+              alt="Altitude ranges under different motor strengths and RPM feedback delays"
+              decoding="async"
+              loading="lazy"
+              src="assets/elodin-rpm-comparison.png"
+          /></a>
+          <figcaption>
+            Held-out simulation: altitude ranges across motor strengths and telemetry conditions. Open the
+            figure to inspect labels.
+            <a
+              href="https://github.com/avahsueh1/elodin-drone-sweep/blob/main/docs/rpm-age.md"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Experiment report</a
+            >.
+          </figcaption>
+        </figure>
+      </div>
+    </dialog>
+    <dialog
+      aria-labelledby="dialog-title-brighter-finance"
+      class="project-dialog"
+      id="details-brighter-finance"
+    >
+      <div class="dialog-header">
+        <div class="dialog-title-links">
+          <h2 id="dialog-title-brighter-finance">Brighter Finance</h2>
+          <a
+            class="project-link demo-link"
+            href="https://brighterfinance.co/demo"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Open demo</a
+          >
+        </div>
+        <button aria-label="Close project details" autofocus="" class="dialog-close" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <a
+          aria-label="View full-size Brighter Finance screenshot"
+          class="screenshot-card finance-shot"
+          href="assets/brighter-finance-screen.png"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <img
+            alt="Brighter Finance public demo showing the Tesla dashboard and robotaxi rollout map."
+            class="project-screenshot"
+            height="714"
+            loading="lazy"
+            src="assets/brighter-finance-screen.png"
+            width="1270"
+          />
+        </a>
+        <span class="status">Internship · Mandalena LLC · In progress</span>
+        <div class="project-description">
+          <p>
+            I develop features for a financial research platform serving 200+ active users, working across its
+            React and Next.js interface, PostgreSQL database, and Python data pipelines.
+          </p>
+          <span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span>
         </div>
 
-        <div class="agent-scene" aria-hidden="true">
-          <div class="orbit"></div>
-          <span class="connector a"></span>
-          <span class="connector b"></span>
-          <span class="connector c"></span>
-          <span class="connector d"></span>
-          <div class="node node-core">MY INTERESTS</div>
-          <div class="node node-one">MATH</div>
-          <div class="node node-two">BUILD</div>
-          <div class="node node-three">LEARN</div>
-          <div class="node node-four">EXPLORE</div>
+        <section aria-labelledby="features-brighter-finance" class="project-features">
+          <h3 id="features-brighter-finance">My work</h3>
+          <ul>
+            <li>
+              <strong>Research assistant:</strong> I implemented and shipped features for Ask Brighter, a
+              member-facing assistant that retrieves published research and links answers to supporting
+              sources.
+            </li>
+            <li>
+              <strong>Automated data updates:</strong> I built Python workflows that update 80,000+ data
+              points across 12 companies daily to support interest-rate comparisons.
+            </li>
+            <li>
+              <strong>Data-fetching performance:</strong> I added caching and shared fetching, reducing
+              database queries by approximately 50% and external API calls by approximately 80% in
+              burst-request tests.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
+    <dialog
+      aria-labelledby="dialog-title-brighter-robots"
+      class="project-dialog"
+      id="details-brighter-robots"
+    >
+      <div class="dialog-header">
+        <div class="dialog-title-links">
+          <h2 id="dialog-title-brighter-robots">Brighter Robots</h2>
+          <a
+            class="project-link demo-link"
+            href="https://brighterrobots.com/#demo"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Open demo</a
+          >
         </div>
+        <button aria-label="Close project details" autofocus="" class="dialog-close" type="button">
+          <span aria-hidden="true">×</span>
+        </button>
       </div>
-    </section><section class="section" id="work"><div class="home-section-title"><h2>Projects</h2><a href="/projects.html">View all</a></div><div class="project-list"><article class="project uniform-card" id="elodin">
-<button type="button" class="card-preview" data-project-dialog="details-elodin" aria-label="Open Elodin Drone Maneuver Planner details"><img src="assets/drone-preview.png" alt="Elodin Drone Maneuver Planner project preview" loading="lazy" decoding="async" class=""><span class="preview-label">Watch demo</span></button>
-<div class="card-heading"><h3>Elodin Drone Maneuver Planner</h3><span class="project-category">Independent project</span></div>
-<p class="card-description">I wrote a controller for a simulated drone with one dead motor. It met five landing targets in 69.3% of trials on the original frame.</p>
-<span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
-<div class="card-footer"><div class="project-actions"><a class="project-link demo-link" href="/fixed-frame.html">Landing results</a></div><button class="read-more" type="button" data-project-dialog="details-elodin">Read more<span class="sr-only"> about Elodin Drone Maneuver Planner</span></button></div>
-</article>
-<article class="project uniform-card" id="brighter-finance">
-<button type="button" class="card-preview" data-project-dialog="details-brighter-finance" aria-label="Open Brighter Finance details"><img src="assets/brighter-finance-screen.png" alt="Brighter Finance project preview" loading="lazy" decoding="async" class=""></button>
-<div class="card-heading"><h3 class="card-title-brand"><img src="/assets/brighter-finance-logo.svg" alt="" width="36" height="36"><span>Brighter Finance</span></h3><span class="project-category">Internship</span></div>
-<p class="card-description">A finance research platform with market data, source-linked AI answers, and interactive dashboards.</p>
-<span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span>
-<div class="card-footer"><div class="project-actions"><a class="project-link demo-link" href="https://brighterfinance.co/demo" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">→</span></a></div><button class="read-more" type="button" data-project-dialog="details-brighter-finance">Read more<span class="sr-only"> about Brighter Finance</span></button></div>
-</article>
-<article class="project uniform-card" id="brighter-robots">
-<button type="button" class="card-preview" data-project-dialog="details-brighter-robots" aria-label="Open Brighter Robots details"><img src="assets/brighter-robots-screen.png" alt="SiteFit warehouse floor plan and aisle width controls" style="min-height:0" loading="lazy" decoding="async"></button>
-<div class="card-heading"><h3 class="card-title-brand"><img src="/assets/brighter-robots-logo.svg" alt="" width="36" height="36"><span>Brighter Robots</span></h3><span class="project-category">Robotics</span></div>
-<p class="card-description">I worked on tools that help businesses compare robots and check whether they fit in a workspace.</p>
-<span class="project-tech">Next.js / TypeScript / Supabase / Playwright</span>
-<div class="card-footer"><div class="project-actions"><a class="project-link demo-link" href="https://brighterrobots.com/#demo" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">→</span></a></div><button class="read-more" type="button" data-project-dialog="details-brighter-robots">Read more<span class="sr-only"> about Brighter Robots</span></button></div>
-</article></div></section><dialog class="project-dialog" id="details-elodin" aria-labelledby="dialog-title-elodin"><div class="dialog-header"><div class="dialog-title-links"><h2 id="dialog-title-elodin">Elodin Drone Maneuver Planner</h2><a class="project-link github-link" href="https://github.com/avahsueh1/elodin-drone-sweep" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div><button type="button" class="dialog-close" aria-label="Close project details"><span aria-hidden="true">×</span></button></div><div class="dialog-body">
-          <figure class="drone-media">
-            <video controls playsinline preload="metadata" poster="assets/drone-preview.png" aria-label="Elodin simulated drone turn and return with animated rotors" aria-describedby="drone-caption">
-              <source src="assets/drone-rotors-discord.mp4" type="video/mp4">
-              <a href="assets/drone-rotors-discord.mp4">Download the drone demo</a>
-            </video>
-            <figcaption id="drone-caption">A simulated turn-and-return maneuver in Elodin: 2× playback, then 100× slow motion to show rotor motion. This nominal demo is separate from the noisy and delayed-feedback evaluations.</figcaption>
-          </figure>
-          <div><span class="status">Independent project / Open source</span><h3 style="margin-top:14px">Elodin Drone<br>Maneuver Planner</h3></div>
-          <div class="project-description"><p>I built a motor-aware yaw maneuver planner and a reproducible simulation workflow to study weak motors, sensor noise, and delayed or missing RPM feedback. The project combines controller improvements with paired experiments and focused upstream fixes.</p><span class="project-tech">Python / Elodin / JAX / NumPy / pytest / GitHub Actions</span>
-            <div class="training-facts"><div><strong>9,200 / 9,216</strong><span>Full maneuver passes with the revised controller</span></div><div><strong>1,154</strong><span>Failures recovered in matched evaluation cases</span></div></div>
-          </div>
-          <div class="project-actions"><a class="project-link" href="https://github.com/elodin-sys/elodin/pull/1014" target="_blank" rel="noopener noreferrer">Yaw mixer contribution</a><a class="project-link demo-link" href="/fault-hover.html">Hover study</a></div><p>In a separate hover study, I tested a controller that detects and compensates for a weak rotor. It passed all 1,024 half-output trials across four rotor positions. With one rotor completely off, it passed none. <a href="/fault-hover.html">View the hover study</a></p><p>My next controller let the drone spin while it descended. Slowing near the ground reduced median downward speed by 73%, but every touchdown exceeded my spin limit. <a href="/emergency-landing.html">Explore the emergency landing study →</a></p><p>In a follow-up, a shorter descent cut median spin from 352°/s to 278°/s. All 1,024 matched flights still exceeded the 90°/s target. <a href="/touchdown-spin.html">Explore the spin comparison →</a></p><p>I modeled an extra yaw brake. It helped 1,504 of 1,536 simulated flights meet all five targets. The original aircraft lacks this brake, and the rotor-only adjustment passed none. <a href="/spin-braking.html">Explore the simulated yaw brake →</a></p><p>Without a brake, a hypothetical 12 cm frame shift met all five landing targets in 1,536 simulated flights. The three fixed-frame strategies in that comparison all fell short. <a href="/rotors-only.html">Compare fixed and sliding frames →</a></p><p>I went back to the original frame and programmed the three remaining motors to follow a planned descent. Feedback raised the five-target pass count from 1 to 1,065 out of 1,536 compared with replaying the same commands. Every motor 1 failure still missed the spin limit. <a href="/fixed-frame.html">Explore the software-only landing tests →</a></p>
-          <details class="project-detail" open><summary>Experiments, results, and limitations</summary><section class="project-features"><h3>Features I added</h3><ul><li>In a held-out paired study, age-aware RPM compensation increased full maneuver passes from 8,046 to 9,200 out of 9,216 cases.</li><li>All revised cases stayed within the target altitude band of 10 ± 0.5 m; 16 still failed the final vertical-speed settling requirement.</li><li>There were no newly failing matched cases.</li><li>The work uses frozen controller selections, fresh evaluation seeds, saved traces, and independent audits.</li><li>It is simulation-only: synthetic faults and noise, with no physical drone validation.</li><li>Implementation and experiment preparation are AI-assisted.</li><li>I also contributed a yaw-headroom correction to Elodin, preserving roll and pitch authority under yaw saturation, with regression coverage.</li></ul></section><figure class="project-visual"><a href="assets/elodin-rpm-comparison.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Altitude ranges under different motor strengths and RPM feedback delays"><img src="assets/elodin-rpm-comparison.png" alt="Altitude ranges under different motor strengths and RPM feedback delays" loading="lazy" decoding="async"></a><figcaption>Held-out simulation: altitude ranges across motor strengths and telemetry conditions. Open the figure to inspect labels. <a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/main/docs/rpm-age.md" target="_blank" rel="noopener noreferrer">Experiment report</a>.</figcaption></figure></details>
-        </div></dialog>
-<dialog class="project-dialog" id="details-brighter-finance" aria-labelledby="dialog-title-brighter-finance"><div class="dialog-header"><div class="dialog-title-links"><h2 id="dialog-title-brighter-finance">Brighter Finance</h2><a class="project-link demo-link" href="https://brighterfinance.co/demo" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">→</span></a></div><button type="button" class="dialog-close" aria-label="Close project details"><span aria-hidden="true">×</span></button></div><div class="dialog-body">
-          <a class="screenshot-card finance-shot" href="assets/brighter-finance-screen.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size Brighter Finance screenshot">
-            <div class="screenshot-toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>brighterfinance.co</span><span aria-hidden="true">↗</span></div>
-            <img class="project-screenshot" src="assets/brighter-finance-screen.png" alt="Brighter Finance public demo showing the Tesla dashboard and robotaxi rollout map." width="1270" height="714" loading="lazy">
-            <span class="screenshot-caption">PUBLIC DEMO <span>View screenshot ↗</span></span>
-          </a>
-          <div class="project-identity"><img class="project-logo" src="assets/brighter-finance-logo.svg" alt="" width="56" height="56"><div><h3>Brighter Finance</h3><span class="status">In progress · Mandalena LLC</span></div></div>
-          <div class="project-description"><p>I develop features for a financial research platform serving 200+ active users, working across its React and Next.js interface, PostgreSQL database, and Python data pipelines.</p><span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span></div>
-          <div class="project-actions"></div>
-          <section class="project-features" aria-labelledby="features-brighter-finance"><h3 id="features-brighter-finance">Features I added</h3><ul><li><strong>Research assistant:</strong> I implemented and shipped features for Ask Brighter, a member-facing assistant that retrieves published research and links answers to supporting sources.</li><li><strong>Automated data updates:</strong> I built Python workflows that update 80,000+ data points across 12 companies daily to support interest-rate comparisons.</li><li><strong>Data-fetching performance:</strong> I added caching and shared fetching, reducing database queries by approximately 50% and external API calls by approximately 80% in burst-request tests.</li></ul></section>
-        </div></dialog>
-<dialog class="project-dialog" id="details-brighter-robots" aria-labelledby="dialog-title-brighter-robots">
-  <div class="dialog-header">
-    <div class="dialog-title-links"><h2 id="dialog-title-brighter-robots">Brighter Robots</h2><a class="project-link demo-link" href="https://brighterrobots.com/#demo" target="_blank" rel="noopener noreferrer">Open demo <span aria-hidden="true">→</span></a></div>
-    <button type="button" class="dialog-close" aria-label="Close project details"><span aria-hidden="true">×</span></button>
-  </div>
-  <div class="dialog-body">
-    <a class="screenshot-card" href="assets/brighter-robots-screen.png" target="_blank" rel="noopener noreferrer" aria-label="View full-size SiteFit demo screenshot">
-      <div class="screenshot-toolbar"><span class="window-dots" aria-hidden="true">● ● ●</span><span>SiteFit</span><span aria-hidden="true">↗</span></div>
-      <img class="project-screenshot" src="assets/brighter-robots-screen.png" alt="A compact scrubber needs 90 cm in a sample 110 cm aisle, leaving 20 cm to spare." width="1296" height="807" loading="lazy">
-      <span class="screenshot-caption">PUBLIC DEMO <span>View screenshot ↗</span></span>
-    </a>
-    <div class="project-identity"><img class="project-logo" src="/assets/brighter-robots-logo.svg" alt="" width="56" height="56"><div><h3>Brighter Robots</h3><span class="status">Mandalena LLC</span></div></div>
-    <div class="project-description"><p>Can a floor scrubber get between two rows of shelves? I worked on SiteFit to help buyers answer questions like this before choosing a robot.</p><span class="project-tech">Next.js / TypeScript / Supabase / Playwright</span></div>
-    <section class="project-features" aria-labelledby="features-brighter-robots">
-      <h3 id="features-brighter-robots">My work</h3>
-      <ul>
-        <li>I built an interactive example where changing the robot or aisle width updates the floor plan and shows how much clearance remains.</li>
-        <li>I worked on Mia, the intake assistant that asks about the task and site constraints and turns the answers into a project brief.</li>
-        <li>I wrote browser tests for desktop and mobile, including the case where the aisle exactly matches the robot’s minimum width.</li>
-      </ul>
-    </section>
-  </div>
-</dialog>
-<section class="section about" id="about">
-      <div class="about-visual reveal">
-        <p class="section-kicker">About me</p>
-        <figure class="portrait-frame">
-          <img src="assets/ava-strawberry-portrait.jpg" alt="Ava holding a bucket of strawberries in a strawberry field." loading="lazy" decoding="async">
-        </figure><div class="home-contact" id="contact"><div class="social-icons" aria-label="Contact links">
-<a class="social-icon" href="https://github.com/avahsueh1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.087-.744.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.098c1.02.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.596 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
-<a class="social-icon" href="https://www.linkedin.com/in/avahsueh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg><span>LinkedIn</span></a>
-<a class="social-icon" href="mailto:avahsueh1@ucla.edu" aria-label="Email Ava" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a>
-</div></div>
+      <div class="dialog-body">
+        <a
+          aria-label="View full-size SiteFit demo screenshot"
+          class="screenshot-card"
+          href="assets/brighter-robots-screen.png"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <img
+            alt="A compact scrubber needs 90 cm in a sample 110 cm aisle, leaving 20 cm to spare."
+            class="project-screenshot"
+            height="807"
+            loading="lazy"
+            src="assets/brighter-robots-screen.png"
+            width="1296"
+          />
+        </a>
+        <span class="status">Mandalena LLC</span>
+        <div class="project-description">
+          <p>
+            Can a floor scrubber get between two rows of shelves? I worked on SiteFit to help buyers answer
+            questions like this before choosing a robot.
+          </p>
+          <span class="project-tech">Next.js / TypeScript / Supabase / Playwright</span>
+        </div>
+        <section aria-labelledby="features-brighter-robots" class="project-features">
+          <h3 id="features-brighter-robots">My work</h3>
+          <ul>
+            <li>
+              I built an interactive example where changing the robot or aisle width updates the floor plan
+              and shows how much clearance remains.
+            </li>
+            <li>
+              I worked on Mia, the intake assistant that asks about the task and site constraints and turns
+              the answers into a project brief.
+            </li>
+            <li>
+              I wrote browser tests for desktop and mobile, including the case where the aisle exactly matches
+              the robot’s minimum width.
+            </li>
+          </ul>
+        </section>
       </div>
-      <div class="about-copy reveal">
-        <h2>Hi, I'm Ava.</h2>
-        <p class="about-intro">I'm a UCLA student based in Solana Beach, California.</p>
-        <p>I study Mathematics of Computation and Statistics &amp; Data Science, with graduation expected in June 2028. I enjoy learning how things work, finding patterns, and sitting with a challenging problem until the pieces start to make sense.</p>
-        <p>I'd like to work in software and AI engineering. I enjoy math, learning new things, and taking on projects that challenge me.</p>
-        <div class="about-tags"><span>Solana Beach, CA</span><span>UCLA · Class of 2028</span><span>Math</span><span>Software &amp; AI</span></div>
-      </div>
-    </section>
-<section class="section gallery-invitation" aria-labelledby="gallery-heading"><div><p class="section-kicker">A little more me</p><h2 id="gallery-heading">Life outside the code.</h2><p>My people, my dogs, and the little things I love.</p><a href="/gallery.html" class="gallery-text-link">Visit my gallery <span aria-hidden="true">→</span></a></div><a class="gallery-invitation-photo" href="/gallery.html" aria-label="Visit my photo gallery"><img src="/assets/ava-strawberry-portrait.jpg" alt="A day in the strawberry fields." loading="lazy" decoding="async"></a></section></main></body></html>
+    </dialog>
+    <footer class="site-footer wrap">
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

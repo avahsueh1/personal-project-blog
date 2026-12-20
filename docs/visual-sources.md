@@ -23,3 +23,12 @@ Existing Brighter Finance and NourishMe screenshots and the Elodin video are ret
 ## Brighter Robots
 - Logo from https://brighterrobots.com/icon.svg.
 - Screenshot of the local SiteFit aisle clearance prototype. The warehouse and robot specifications are illustrative.
+
+## Portfolio artwork and résumé
+
+- `assets/rose.svg` and `assets/favicon.svg` are original geometric curves. The homepage animates the rose only when motion is enabled.
+- `assets/resume-preview.png` is a 216 dpi rendering of the single-page résumé. The download and “Open PDF” links use the original PDF. After replacing the PDF, refresh the preview from the repository root with Poppler.
+
+```sh
+pdftoppm -png -singlefile -r 216 assets/ava-hsueh-resume.pdf assets/resume-preview
+```

@@ -1,103 +1,109 @@
-
-    const menuButton = document.querySelector('.menu-button');
-    const navLinks = document.querySelector('.nav-links');
-
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.addEventListener('click', (event) => {
-      if (event.target.matches('a')) {
-        navLinks.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const activeReveals = new Set();
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        revealObserver.unobserve(entry.target);
-        entry.target.classList.add('visible');
-        if (motionPreference.matches || !entry.target.animate) return;
-        const siblings = entry.target.parentElement?.querySelectorAll('.uniform-card');
-        const index = siblings ? Array.from(siblings).indexOf(entry.target) : 0;
-        const animation = entry.target.animate([
-          { opacity: 0, transform: 'translateY(28px) scale(.985)' },
-          { opacity: 1, transform: 'translateY(0) scale(1)' }
-        ], { duration: 650, delay: Math.max(0, index % 3) * 85, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-        activeReveals.add(animation);
-        animation.finished.then(() => activeReveals.delete(animation)).catch(() => activeReveals.delete(animation));
-      });
-    }, { threshold: .08, rootMargin: '0px 0px -20px 0px' });
-    document.querySelectorAll('.reveal, .uniform-card, .home-section-title').forEach(element => revealObserver.observe(element));
-    motionPreference.addEventListener('change', () => {
-      if (motionPreference.matches) activeReveals.forEach(animation => animation.cancel());
-    });
-
-    const scene = document.querySelector('.agent-scene');
-    const hero = document.querySelector('.hero');
-
-    if (hero && scene) hero.addEventListener('pointermove', (event) => {
-      if (window.innerWidth < 900 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const x = (event.clientX / window.innerWidth - 0.5) * 12;
-      const y = (event.clientY / window.innerHeight - 0.5) * 12;
-      scene.style.transform = `translateY(-50%) translate(${x}px, ${y}px)`;
-    });
-  
-    let projectOpener = null;
-    document.querySelectorAll('[data-project-dialog]').forEach(button => {
-      button.addEventListener('click', () => {
-        const dialog = document.getElementById(button.dataset.projectDialog);
-        if (!dialog) return;
-        projectOpener = button;
-        dialog.showModal();
-        document.body.style.overflow = 'hidden';
-      });
-    });
-    document.querySelectorAll('.project-dialog').forEach(dialog => {
-      dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => {
-        const rect = dialog.getBoundingClientRect();
-        if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        dialog.querySelectorAll('video').forEach(video => video.pause());
-        document.body.style.overflow = '';
-        if (projectOpener) projectOpener.focus();
-      });
-    });
-
+// Keep links from earlier, single-page versions of the portfolio working.
+const section = location.hash.slice(1);
 if (location.pathname === '/' || location.pathname === '/index.html') {
-  const legacyRoutes = {work:'/projects.html',direction:'/experience.html',notes:'/experience.html'};
-  const hash=location.hash.slice(1);
-  const projects=["copart","elodin","brighter-finance","nourishme","orgorg","mujoco","retrieval","qdrant","qwen-sft","mealstretch","yelp","options","automation"];
-  if (legacyRoutes[hash]) location.replace(legacyRoutes[hash]);
-  else if (['orgorg','mealstretch'].includes(hash)) location.replace('/experience.html#'+hash);
-  else if (projects.includes(hash)) location.replace('/projects.html#'+hash);
+  if (section === 'work') location.replace('/projects.html');
+  if (['direction', 'notes'].includes(section)) location.replace('/experience.html');
+  if (['copart', 'elodin', 'brighter-finance', 'brighter-robots', 'nourishme', 'mujoco', 'retrieval', 'qdrant', 'qwen-sft', 'yelp', 'options', 'automation'].includes(section)) {
+    location.replace('/projects.html' + location.hash);
+  }
+}
+if (['/', '/index.html', '/projects.html'].includes(location.pathname) && ['orgorg', 'mealstretch'].includes(section)) {
+  location.replace('/experience.html' + location.hash);
 }
 
-const resumeSection = document.querySelector('[data-resume-url]');
-if (resumeSection && resumeSection.dataset.resumeUrl) {
-  const url = resumeSection.dataset.resumeUrl;
-  const viewer = document.getElementById('resume-viewer');
-  const open = document.getElementById('resume-open');
-  const print = document.getElementById('resume-print');
-  viewer.addEventListener('load', () => { print.disabled = false; }, { once: true });
-  viewer.src = url;
-  viewer.hidden = false;
-  open.href = url;
-  open.target = '_blank';
-  open.rel = 'noopener noreferrer';
-  open.removeAttribute('aria-disabled');
-  document.getElementById('resume-status').hidden = true;
+const menu = document.querySelector('.menu-button');
+const navigation = menu.closest('nav');
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+}
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('click', event => {
+  if (!navigation.contains(event.target) || event.target.closest('a')) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!navigation.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+matchMedia('(max-width: 47rem)').addEventListener('change', closeMenu);
+window.addEventListener('pageshow', closeMenu);
 
-  print.addEventListener('click', () => {
-    try { viewer.contentWindow.focus(); viewer.contentWindow.print(); }
-    catch { window.open(url, '_blank', 'noopener,noreferrer'); }
+const filters = document.querySelector('.filters');
+if (filters) {
+  const projects = document.querySelectorAll('.project');
+  const buttons = filters.querySelectorAll('button');
+  const count = document.querySelector('#filter-count');
+  function filterBy(button) {
+    const category = button.textContent.trim();
+    let visible = 0;
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    projects.forEach(project => {
+      project.hidden = category !== 'All' && project.dataset.category !== category;
+      if (!project.hidden) visible++;
+    });
+    count.textContent = visible + (visible === 1 ? ' project' : ' projects') + ' shown';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => filterBy(button)));
+  filters.hidden = false;
+
+  // A link from a study can target an item hidden by an earlier filter.
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.project[hidden]')) {
+      filterBy(buttons[0]);
+      target.scrollIntoView();
+    }
   });
 }
 
-if (location.pathname === '/projects.html' && ['#orgorg','#mealstretch'].includes(location.hash)) location.replace('/experience.html'+location.hash);
+document.querySelectorAll('[data-project-dialog]').forEach(button => {
+  const dialog = document.getElementById(button.dataset.projectDialog);
+  button.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    if (button.hasAttribute('data-play')) {
+      // If playback is blocked, the native controls remain available.
+      dialog.querySelector('video').play().catch(() => {});
+    }
+    dialog.addEventListener('close', () => button.focus({ preventScroll: true }), { once: true });
+  });
+});
+
+document.querySelectorAll('.project-dialog').forEach(dialog => {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    dialog.querySelector('video')?.pause();
+  });
+});
+
+const preview = document.querySelector('.resume-preview button');
+if (preview) {
+  const print = document.querySelector('#resume-print');
+  print.hidden = false;
+  print.addEventListener('click', () => window.print());
+
+  // Keep the same spot in view when zooming into the single-page résumé.
+  preview.addEventListener('click', event => {
+    const frame = preview.parentElement;
+    const before = preview.getBoundingClientRect();
+    const x = event.detail ? event.clientX : frame.getBoundingClientRect().left;
+    const y = event.detail ? event.clientY : before.top;
+    const zoomIn = preview.getAttribute('aria-pressed') === 'false';
+    preview.setAttribute('aria-pressed', String(zoomIn));
+    const scale = preview.offsetWidth / before.width;
+    frame.scrollLeft += (x - before.left) * (scale - 1);
+    window.scrollBy({ top: (y - before.top) * (scale - 1), behavior: 'instant' });
+  });
+}
