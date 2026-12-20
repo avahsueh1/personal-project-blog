@@ -56,7 +56,7 @@ a:hover, button:hover, summary:hover { color: var(--deep); text-decoration-color
 }
 .nav { height: var(--header); justify-content: space-between; }
 .nav a { text-decoration: none; color: var(--ink); }
-.brand { gap: .65rem; font: 400 1.5rem/1 var(--serif); letter-spacing: -.035em; }
+.brand { min-height: 44px; gap: .65rem; font: 400 1.5rem/1 var(--serif); letter-spacing: -.035em; }
 .nav-links { gap: clamp(1.4rem, 3vw, 2.5rem); margin: 0; list-style: none; padding: 0; }
 .nav-links a, .menu-button { min-height: 44px; font-size: .9375rem; font-weight: 650; }
 .nav a:is(:hover, [aria-current]), .menu-button { color: var(--accent); }
@@ -152,7 +152,7 @@ a:hover, button:hover, summary:hover { color: var(--deep); text-decoration-color
 
 /* Project gallery */
 .filters { display: flex; gap: .25rem clamp(.95rem, 2.6vw, 2rem); margin-block: 1.35rem 2.25rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
-.filters button { min-height: 46px; color: var(--muted); font-size: .9375rem; font-weight: 700; border-bottom: 2px solid transparent; }
+.filters button { min-width: 44px; min-height: 46px; color: var(--muted); font-size: .9375rem; font-weight: 700; border-bottom: 2px solid transparent; }
 .filters button:hover, .filters button[aria-pressed=true] { color: var(--accent); }
 .filters button[aria-pressed=true] { border-bottom-color: currentColor; }
 .project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.2vw, 1.8rem); }
@@ -223,7 +223,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .dialog-title-links, .project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .92rem; }
 .dialog-title-links h2 { width: 100%; font-size: clamp(1.45rem, 4vw, 2rem); margin-block: .3rem; }
-.dialog-title-links a { display: inline-flex; align-items: center; min-height: 32px; }
+.dialog-title-links a, .project-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .dialog-close {
   margin-left: auto; flex: none;
   font: 400 1.75rem/1 Arial,sans-serif; width: 44px; height: 44px;
@@ -245,7 +245,7 @@ figcaption { font-size: .9rem; color: var(--muted); margin-top: .65rem; }
 .training-facts strong { display: block; color: var(--accent); font-size: 1.35rem; }
 .workflow-steps span, .path-comparison code { display: block; }
 .workflow-title { font-weight: 700; }
-.project-features ul, .experience ul { margin: .75rem 0 0; padding-left: 1.3rem; }
+.project-features ul, .experience ul { margin: 0; padding: .75rem 0 0 1.3rem; }
 .project-features li + li, .experience li + li { margin-top: .7rem; }
 li::marker, summary::marker { color: var(--accent); }
 
@@ -263,7 +263,7 @@ li::marker, summary::marker { color: var(--accent); }
 .experience details { margin-top: .6rem; }
 .experience summary { padding-block: .7rem; font-size: .95rem; }
 .resume-actions { gap: 1.3rem; flex-wrap: wrap; font-size: .9375rem; }
-.resume-actions button { font-weight: 700; min-height: 44px; }
+.resume-actions button, .resume-actions a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 700; }
 .resume { max-width: 58rem; }
 .resume-preview {
   overflow: auto;
@@ -271,10 +271,10 @@ li::marker, summary::marker { color: var(--accent); }
   border-radius: .75rem;
   background: white;
 }
-.resume-preview button { display: block; width: 100%; cursor: zoom-in; }
+.resume-preview button { display: block; overflow: clip; width: 100%; cursor: zoom-in; }
 .resume-preview button[aria-pressed=true] { width: max(145%, 58rem); cursor: zoom-out; }
 .resume-preview button:focus-visible { outline-offset: -4px; }
-.resume-preview img { width: 100%; height: auto; }
+.resume-preview img { width: 100%; height: auto; transform-origin: top left; }
 @media print {
   @page { margin: 0; }
   html { scrollbar-gutter: auto; }
@@ -309,7 +309,7 @@ li::marker, summary::marker { color: var(--accent); }
     padding: .65rem var(--gutter) 1.25rem;
     border-bottom: 1px solid var(--line);
     box-shadow: 0 1rem 1.5rem rgb(60 30 43 / 6%);
-    max-height: calc(100svh - var(--header)); overflow-y: auto;
+    max-height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain;
   }
   .menu-button[aria-expanded=true] + .nav-links { display: flex; }
   .nav-links a { font-size: 1rem; }
@@ -317,7 +317,7 @@ li::marker, summary::marker { color: var(--accent); }
   .hero { display: block; position: relative; padding-block: clamp(3.2rem, 10vw, 4.25rem) 3rem; }
   .hero h1 { font-size: clamp(2.55rem, 11.8vw, 4.6rem); width: 72%; }
   .hero p { max-width: 33rem; font-size: 1.06rem; margin-block: 1.4rem; }
-  .art { position: absolute; width: 31%; top: clamp(3.2rem, 10vw, 4.25rem); right: -2%; transform: translateY(-34%); }
+  .art { position: absolute; width: 31%; top: clamp(3.2rem, 10vw, 4.25rem); right: 0; transform: translateY(-34%); }
   .art svg { visibility: hidden; }
   .rose { width: 76%; height: auto; inset: 4% 12%; }
   .about { grid-template-columns: 1fr; gap: 1.6rem; }
@@ -327,13 +327,14 @@ li::marker, summary::marker { color: var(--accent); }
   .project-list { gap: 2.25rem 1.25rem; }
   .project p { margin-bottom: .45rem; }
   .card-preview { margin-bottom: 1rem; }
-  .filters { margin-block: 1rem 1.5rem; }
-  .filters button { font-size: .875rem; }
+  .filters { margin-block: 1rem 1.5rem; column-gap: 0; }
+  .filters button { flex: 1 0 auto; font-size: .875rem; padding-inline: .3rem; }
   .project-dialog { max-height: 92svh; width: calc(100% - 1.2rem); }
-  .dialog-header { padding-block: .8rem; }
+  .dialog-header { padding-block: .65rem; }
   .dialog-title-links { row-gap: .2rem; }
   .resume-actions { gap: 1rem; }
   .resume-actions .button { padding-inline: 1rem; }
+  .gallery-page :is(.studio-form, .photo-editor) :is(input, select, textarea) { font-size: 1rem; }
 }
 @media (max-width: 42rem) {
   .project-list { grid-template-columns: minmax(0, 1fr); }
@@ -342,13 +343,22 @@ li::marker, summary::marker { color: var(--accent); }
   .hero-actions { gap: .5rem; }
   .button.primary { padding-inline: 1.15rem; }
   .social-icons { gap: 0; }
-  .social-icon { width: 39px; }
+  .hero-actions .button.primary { padding-inline: .65rem; }
   .section-heading h2 { font-size: 1.65rem; }
   .section-heading > a { font-size: .875rem; }
-  .filters { column-gap: .8rem; }
-  .filters button { font-size: .84rem; }
+  .filters { margin-inline: -.7rem; }
   .resume-actions { gap: .65rem; font-size: .875rem; }
   .resume-actions .button.primary { padding-inline: .8rem; font-size: .875rem; }
+}
+@media (max-width: 22rem) {
+  .filters button { font-size: .8125rem; }
+}
+@media (max-height: 30rem) {
+  .project-dialog { max-height: 94dvh; }
+  .dialog-header { padding-block: .5rem; align-items: center; }
+  .dialog-title-links h2 { width: auto; font-size: 1.3rem; }
+  .dialog-body { padding-top: .8rem; }
+  .dialog-body video { width: min(100%, (94dvh - 6rem) * 16 / 9); margin-inline: auto; }
 }
 
 /* Motion is optional. Content is visible from the first paint. */
@@ -356,19 +366,48 @@ li::marker, summary::marker { color: var(--accent); }
   html { scroll-behavior: smooth; }
   a, button, .project :is(h2,h3) { transition: background-color .18s, color .18s, border-color .18s; }
   .menu-button span::before, .menu-button span::after { transition: transform .18s; }
-  .hero-copy { animation: enter .4s ease-out; }
-  .rose { animation: bloom 1.25s cubic-bezier(.22,.68,.24,1); transition: rotate 1s cubic-bezier(.22,.68,.24,1); }
+  .hero-copy { animation: enter .32s ease-out; }
+  .rose { animation: bloom .85s cubic-bezier(.22,.68,.24,1); transition: rotate .8s cubic-bezier(.22,.68,.24,1); }
   .brand img, .card-preview img { transition: transform .35s ease; }
   .studio-link img { transition: transform .2s ease; }
   .studio-link:is(:hover, :focus-visible) img { transform: rotate(-10deg); }
-  .project-dialog[open], .menu-button[aria-expanded=true] + .nav-links, .experience details[open] ul { animation: enter .2s ease-out; }
-  .project-dialog[open]::backdrop { animation: fade .2s ease; }
+  /* Let the browser handle focus, Escape and quick reversals during dismissal. */
+  @supports (transition-behavior: allow-discrete) {
+    dialog, dialog::backdrop {
+      transition: opacity .16s ease-out, transform .18s ease-out,
+        display .18s allow-discrete, overlay .18s allow-discrete;
+    }
+    dialog:not([open]), dialog:not([open])::backdrop { opacity: 0; pointer-events: none; }
+    dialog:not([open]) { transform: translateY(8px); }
+    @starting-style {
+      dialog[open], dialog[open]::backdrop { opacity: 0; }
+      dialog[open] { transform: translateY(8px); }
+    }
+    @media (max-width: 47rem) {
+      .menu-animated .nav-links { transition: opacity .15s ease-out, transform .17s ease-out, display .17s allow-discrete; }
+      .menu-button[aria-expanded=false] + .nav-links { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+      @starting-style {
+        .menu-button[aria-expanded=true] + .nav-links { opacity: 0; transform: translateY(-6px); }
+      }
+    }
+  }
+  @supports not (transition-behavior: allow-discrete) {
+    dialog[open], .menu-button[aria-expanded=true] + .nav-links { animation: enter .18s ease-out; }
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .experience details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size .22s ease, content-visibility .22s allow-discrete;
+    }
+    .experience details[open]::details-content { block-size: auto; }
+  }
   @media (hover: hover) {
     .brand:hover img { transform: rotate(45deg); }
     .project:has(button:hover) .card-preview img { transform: scale(1.035); }
     .art:hover .rose { rotate: 12deg; }
   }
 }
-@keyframes fade { from { opacity: 0; } }
 @keyframes enter { from { opacity: .35; transform: translateY(7px); } }
-@keyframes bloom { from { transform: scale(.91) rotate(-24deg); opacity: .2; } }
+@keyframes bloom { from { transform: scale(.94) rotate(-16deg); opacity: .5; } }

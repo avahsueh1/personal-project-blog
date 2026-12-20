@@ -67,6 +67,7 @@
         ><a href="/emergency-landing.html">Landing</a><a href="/touchdown-spin.html">Spin</a
         ><a href="/spin-braking.html" aria-current="page">Yaw brake</a
         ><a href="/rotors-only.html">Sliding frame</a><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
       </nav>
 
       <h1>Could a yaw brake slow the drone before landing?</h1>
@@ -243,7 +244,7 @@ function draw(){
  $('caption').textContent='Rotor '+(i+1)+' lost · set 1, trial 0. The traces align at the last 10 Hz sample at or before each touchdown. The rotor selector changes only this chart. Scores use 100 Hz data.'
  el.setAttribute('aria-label','Original final sample '+a.at(-1)+' degrees per second. Comparison '+b.at(-1)+' degrees per second.')
 }
-$('mode').onchange=update;$('rotor').onchange=draw;window.onresize=draw;update()
+$('mode').onchange=update;$('rotor').onchange=draw;new ResizeObserver(draw).observe($('plot'));update()
 </script>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>

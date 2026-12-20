@@ -69,6 +69,7 @@
         ><a href="/emergency-landing.html" aria-current="page">Landing</a
         ><a href="/touchdown-spin.html">Spin</a><a href="/spin-braking.html">Yaw brake</a
         ><a href="/rotors-only.html">Sliding frame</a><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
       </nav>
 
       <h1>Can a quadcopter land on three rotors?</h1>
@@ -224,7 +225,7 @@ function draw(){
  el.setAttribute('aria-label',$('signal').selectedOptions[0].textContent+' at last sample. '+ends)
 }
 $('motor').onchange=update;$('strategy').onchange=update;$('signal').onchange=draw
-window.onresize=draw;update()
+new ResizeObserver(draw).observe($('chart'));update()
 </script>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>

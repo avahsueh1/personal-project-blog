@@ -17,6 +17,8 @@ function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
 }
 menu.addEventListener('click', () => {
+  // Only animate a menu the visitor opened, not a change of orientation.
+  navigation.classList.add('menu-animated');
   menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
 });
 document.addEventListener('click', event => {
@@ -31,7 +33,10 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(max-width: 47rem)').addEventListener('change', closeMenu);
+matchMedia('(max-width: 47rem)').addEventListener('change', () => {
+  navigation.classList.remove('menu-animated');
+  closeMenu();
+});
 window.addEventListener('pageshow', closeMenu);
 
 const filters = document.querySelector('.filters');
@@ -90,6 +95,9 @@ document.querySelectorAll('.project-dialog').forEach(dialog => {
 
 const preview = document.querySelector('.resume-preview button');
 if (preview) {
+  const image = preview.querySelector('img');
+  const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let zoom;
   const print = document.querySelector('#resume-print');
   print.hidden = false;
   print.addEventListener('click', () => window.print());
@@ -97,6 +105,8 @@ if (preview) {
   // Keep the same spot in view when zooming into the single-page résumé.
   preview.addEventListener('click', event => {
     const frame = preview.parentElement;
+    const visible = image.getBoundingClientRect();
+    zoom?.cancel();
     const before = preview.getBoundingClientRect();
     const x = event.detail ? event.clientX : frame.getBoundingClientRect().left;
     const y = event.detail ? event.clientY : before.top;
@@ -105,5 +115,14 @@ if (preview) {
     const scale = preview.offsetWidth / before.width;
     frame.scrollLeft += (x - before.left) * (scale - 1);
     window.scrollBy({ top: (y - before.top) * (scale - 1), behavior: 'instant' });
+
+    // Animate from the previous screen position without resizing the page on every frame.
+    if (allowMotion.matches && image.animate) {
+      const after = image.getBoundingClientRect();
+      const start = `translate(${visible.left - after.left}px, ${visible.top - after.top}px) scale(${visible.width / after.width})`;
+      zoom = image.animate([{ transform: start }, { transform: 'none' }], {
+        duration: 200, easing: 'cubic-bezier(.2,.7,.3,1)'
+      });
+    }
   });
 }

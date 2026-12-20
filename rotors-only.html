@@ -68,6 +68,7 @@
         ><a href="/spin-braking.html">Yaw brake</a
         ><a href="/rotors-only.html" aria-current="page">Sliding frame</a
         ><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
       </nav>
 
       <h1>Three rotors, no yaw brake</h1>
@@ -277,7 +278,7 @@ function draw(){
  $('caption').textContent='Rotor '+(i+1)+' lost · set 1, trial 0. Seconds since failure, sampled at 10 Hz. '+(other==='fixed'?'The shorter line ends at a tilt stop. ':'')+'The tables include all rotors and use 100 Hz scores.'
  el.setAttribute('aria-label','Original final sample '+a.at(-1)+' degrees per second. Comparison '+b.at(-1)+' degrees per second.')
 }
-$('mode').onchange=update;$('rotor').onchange=draw;window.onresize=draw;update()
+$('mode').onchange=update;$('rotor').onchange=draw;new ResizeObserver(draw).observe($('plot'));update()
 </script>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>

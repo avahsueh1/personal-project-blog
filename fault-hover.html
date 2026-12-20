@@ -68,6 +68,7 @@
         ><a href="/emergency-landing.html">Landing</a><a href="/touchdown-spin.html">Spin</a
         ><a href="/spin-braking.html">Yaw brake</a><a href="/rotors-only.html">Sliding frame</a
         ><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
       </nav>
 
       <h1>Can a drone hover with one weak rotor?</h1>
@@ -176,7 +177,7 @@ function render(){
  c.strokeStyle='#836579';c.setLineDash([2,3]);c.strokeRect(x(19),y(.75),x(24)-x(19),y(0)-y(.75))
  for(const d of [b,a]){c.setLineDash(d===a?[5,4]:[]);c.strokeStyle=d===a?'#a43764':'#116859';c.lineWidth=d===a?2:3;c.beginPath();d.trial0.forEach((v,i)=>c.lineTo(x(.1*(i+1)),y(v)));c.stroke()}
 }
-pick.onchange=render;window.onresize=render;render()
+pick.onchange=render;new ResizeObserver(render).observe(document.getElementById('plot'));render()
 </script>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>

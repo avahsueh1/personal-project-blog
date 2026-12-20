@@ -9,7 +9,7 @@
 }
 .study-meta { font-size: .92rem; }
 .study-meta a, .study-nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.study-nav { justify-content: start; gap: clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--line); margin: .5rem 0 2.2rem; }
+.study-nav { gap: .6rem; border-bottom: 1px solid var(--line); margin: .5rem 0 2.2rem; }
 .study-nav a { text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .study-nav a[aria-current], .study-nav a:hover { color: var(--accent); border-color: currentColor; }
 .study h1 { font-size: clamp(2.35rem, 4.8vw, 3.7rem); max-width: 24ch; }
@@ -46,7 +46,8 @@
 .key span + span, .legend span + span { color: #116859; }
 .legend span:nth-child(3) { color: var(--muted); }
 #trace, .resources { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.6rem; }
-.resources { font-size: .92rem; }
+.resources { font-size: .92rem; row-gap: .2rem; }
+.resources a { display: inline-flex; align-items: center; min-height: 44px; }
 .table-wrap { overflow-x: auto; }
 .study table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .study td, .study th { text-align: right; padding: .6rem .25rem; border-bottom: 1px solid var(--line); }
@@ -56,7 +57,6 @@
 @media (max-width: 42rem) {
   .study { padding-block: 1rem 3rem; }
   .study-meta, .study-nav { font-size: .875rem; }
-  .study-nav { gap: 1.3rem; margin-bottom: 1.6rem; }
   .study section:not(.details) { margin-inline: -.625rem; padding: .9rem; }
   .study select, .study label { width: 100%; }
   .stats { flex-direction: column; gap: .4rem; }
@@ -69,7 +69,6 @@
 @media (max-width: 24rem) {
   .study select { padding-inline: .5rem 1.65rem; background-position: right .4rem center; }
   .study table { font-size: .78rem; }
-  .study-nav { gap: .95rem; }
 }
 
 .study section h2:first-child { margin-top: 0; }
@@ -94,7 +93,7 @@
 @media (max-width: 47rem) {
   .figures { grid-template-columns: 1fr; }
   .bar { font-size: .875rem; grid-template-columns: auto 1fr 4.5rem; gap: .4rem; }
-  .study-nav { gap: 0 1rem; }
-  .study-nav a { font-size: .875rem; }
+  .study-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 1.35rem; }
+  .study-nav a { justify-content: center; text-align: center; padding: .2rem; font-size: .875rem; line-height: 1.35; text-wrap: balance; }
   #matrix :is(td,th) { padding-inline: .1rem; }
 }

@@ -67,6 +67,7 @@
         ><a href="/emergency-landing.html">Landing</a
         ><a href="/touchdown-spin.html" aria-current="page">Spin</a><a href="/spin-braking.html">Yaw brake</a
         ><a href="/rotors-only.html">Sliding frame</a><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
       </nav>
 
       <h1>Less time to spin</h1>
@@ -225,7 +226,7 @@ function draw(){
  $('caption').textContent='Seconds since failure · rotor '+(i+1)+', trial 0. Each dot marks the last 10 Hz sample before or at contact. The original trace ends at '+a.at(-1).toFixed(1)+'°/s and the selected trace at '+b.at(-1).toFixed(1)+'°/s. The rotor selector changes only this chart.'
  el.setAttribute('aria-label',$('caption').textContent)
 }
-$('comparison').onchange=update;$('rotor').onchange=draw;window.onresize=draw;update()
+$('comparison').onchange=update;$('rotor').onchange=draw;new ResizeObserver(draw).observe($('plot'));update()
 </script>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
