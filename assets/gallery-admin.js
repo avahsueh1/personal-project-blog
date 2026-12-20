@@ -5,6 +5,11 @@ const workspace=document.getElementById('studio-workspace');
 const upload=document.getElementById('studio-upload');
 const photos=document.getElementById('studio-photos');
 let client, previewUrl;
+// Back/forward navigation can restore the whole page, including its in-memory session.
+window.addEventListener('pagehide', () => { workspace.hidden = true; });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) location.reload();
+});
 function message(text){status.textContent=text;}
 function busy(form, state){form.querySelectorAll('button,input,textarea,select').forEach(el=>el.disabled=state);}
 async function authorize(){

@@ -5,7 +5,8 @@ export async function connect(admin = false) {
   if (!configured) return null;
   const { createClient } = await import('./vendor/supabase.js');
   return createClient(galleryConfig.url, galleryConfig.publishableKey, {
-    auth: { persistSession: admin, autoRefreshToken: admin, detectSessionInUrl: false, storageKey: 'ava-gallery-studio' }
+    // Keep the owner signed in only while this studio page is open.
+    auth: { persistSession: false, autoRefreshToken: admin, detectSessionInUrl: false, storageKey: 'ava-gallery-studio' }
   });
 }
 export function unwrap(result) { if (result.error) throw result.error; return result.data; }
