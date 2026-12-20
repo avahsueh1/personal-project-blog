@@ -15,7 +15,7 @@ function busy(form, state){form.querySelectorAll('button,input,textarea,select')
 async function authorize(){
   workspace.hidden=true; photos.replaceChildren(); login.hidden=false;
   const { data, error }=await client.auth.getUser();
-  if(error || !data.user){message('Sign in to manage your photos.'); return;}
+  if(error || !data.user){message(''); return;}
   const owner=unwrap(await client.from('gallery_owners').select('owner_id').eq('owner_id',data.user.id).maybeSingle());
   if(!owner){await client.auth.signOut(); message('This account does not have access to the photo studio.');return;}
   login.hidden=true; workspace.hidden=false; message('You’re signed in. Only published photos appear in your gallery.');

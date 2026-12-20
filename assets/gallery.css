@@ -2,3 +2,42 @@
 @media(max-width:800px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-card img{height:280px}}
 @media(max-width:600px){.gallery-page{padding-top:30px}.photo-grid,.studio-photos{grid-template-columns:1fr}.photo-card img{height:auto;max-height:520px}.gallery-invitation{grid-template-columns:1fr 115px;gap:16px}.gallery-invitation-photo img{height:180px}.studio-form{padding:20px}}
 @media(prefers-reduced-motion:reduce){.photo-card img{transition:none}}
+
+/* Only the sign-in form is visible until the owner's workspace opens. */
+html:has(#studio-workspace[hidden]) { scrollbar-gutter: auto; }
+body:has(#studio-workspace[hidden]) :is(.site-header, .site-footer, .skip-link, .studio-intro) {
+  display: none;
+}
+.gallery-page:has(#studio-workspace[hidden]) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-block: 2rem;
+  display: grid;
+  place-content: center;
+  grid-template-columns: min(100%, 22rem);
+}
+#studio-login {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  gap: 1.125rem;
+}
+#login-title {
+  color: var(--accent);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  text-align: center;
+  margin-bottom: .625rem;
+}
+#studio-login input {
+  background: white;
+  font-size: 1rem;
+  font-weight: 500;
+  border-color: #d9c8ce;
+}
+#studio-login .button { justify-self: stretch; margin-top: .375rem; }
+#studio-login:not([hidden]) ~ #studio-status:not(:empty) {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--deep);
+}

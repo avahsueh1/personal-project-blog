@@ -3,11 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My photo studio | Ava Hsueh</title>
-    <meta
-      name="description"
-      content="Ava’s photo journal: family, dogs, little adventures, and everyday moments."
-    />
+    <title>Admin access | Ava Hsueh</title>
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,18 +54,20 @@
       </nav>
     </header>
     <main id="main" class="wrap page gallery-page">
-      <p class="section-kicker">Just for Ava</p>
-      <h1 class="gallery-title">My photo studio.</h1>
-      <p class="gallery-intro">Little moments, ready to share.</p>
-      <p id="studio-status" role="status" aria-live="polite">Connecting…</p>
-      <form id="studio-login" class="studio-form" hidden>
-        <h2>Sign in</h2>
+      <form id="studio-login" class="studio-form" aria-labelledby="login-title" hidden>
+        <h1 id="login-title">Admin access</h1>
         <label>Email<input type="email" name="email" autocomplete="username" required /></label>
         <label
           >Password<input type="password" name="password" autocomplete="current-password" required
         /></label>
         <button class="button primary" type="submit">Sign in</button>
       </form>
+      <div class="studio-intro">
+        <p class="section-kicker">Just for Ava</p>
+        <h1 class="gallery-title">My photo studio.</h1>
+        <p class="gallery-intro">Little moments, ready to share.</p>
+      </div>
+      <p id="studio-status" role="status" aria-live="polite">Connecting…</p>
       <section id="studio-workspace" hidden>
         <div class="studio-toolbar">
           <a href="/gallery.html">View gallery →</a
