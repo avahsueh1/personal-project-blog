@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Brighter Robots — Rivet">
+  <title>Brighter Robots — Rivet</title>
+  <desc>A factory robot with eyes above its gripper.</desc>
+  <path id="arm" fill="#B1452E" d="M8.5 82.5 24 20C27 6 42 1 54 8L85.971 26.071L83.357 25.515C72.553 23.219 61.933 30.115 59.636 40.92L58.557 45.997L52 43L38 92Z"/>
+  <g id="hinge">
+    <circle fill="#FFFFFF" cx="43" cy="24" r="12"/>
+    <circle fill="#151618" cx="43" cy="24" r="6"/>
+  </g>
+  <path id="base" fill="#151618" d="M3 122v-7a9 9 0 0 1 9-9h34a9 9 0 0 1 9 9v7zM8 100V87a21 21 0 0 1 42 0v13Z"/>
+  <circle cx="29" cy="87" r="8" fill="#FFFFFF"/>
+  <g transform="rotate(12 92 57)">
+    <path id="gripper" fill="#B1452E" d="M75.3 82 66 93l13 16 9-7-8-9 9.3-11zm33.4 0 9.3 11-13 16-9-7 8-9-9.3-11z"/>
+    <rect id="head" fill="#151618" x="63" y="34" width="58" height="42" rx="14"/>
+    <g id="eyes" fill="#FFFFFF">
+      <rect x="78" y="46" width="9" height="18" rx="4.5"/>
+      <rect x="97" y="46" width="9" height="18" rx="4.5"/>
+    </g>
+  </g>
+
+</svg>

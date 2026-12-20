@@ -19,3 +19,7 @@ Existing Brighter Finance and NourishMe screenshots and the Elodin video are ret
 - Source: https://github.com/avahsueh1/citadel-comp/blob/main/docs/figures/06-predictive-weather.svg
 - Original SVG copied without alteration; source blob 4e75acfcc6e7f1f5cb75cee010cdcf0db10ba798.
 - Forecast dated September 30, 2026; seasonal NOAA event-count outlook, not a revenue forecast. Method: docs/predictive-weather-methodology.md in source repo.
+
+## Brighter Robots
+- Logo from https://brighterrobots.com/icon.svg.
+- Screenshot of the local SiteFit aisle clearance prototype. The warehouse and robot specifications are illustrative.
