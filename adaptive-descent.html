@@ -80,6 +80,7 @@
         ><a href="/spin-braking.html">Yaw brake</a><a href="/rotors-only.html">Sliding frame</a
         ><a href="/fixed-frame.html">Fixed frame</a>
         <a href="/adaptive-descent.html" aria-current="page">Motor 1</a>
+        <a href="/continuous-descent.html">Replanning</a>
       </nav>
 
       <h1>What if the drone planned its descent after the failure?</h1>
@@ -162,6 +163,10 @@
       <p>
         The planner also assumes the simulator’s exact wind model, motor speeds and ideal vertical
         measurements. This is an offline simulation result. It doesn’t establish a safe landing on hardware.
+      </p>
+      <p>
+        In a follow-up study, I updated the remaining descent every 150 milliseconds.
+        <a href="/continuous-descent.html">See how replanning and hover heading affected the results</a>.
       </p>
       <footer class="resources">
         <a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/adaptive-motor-1/docs/adaptive-motor-1.md">Methods and results</a>

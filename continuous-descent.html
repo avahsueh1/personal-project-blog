@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Continuous replanning after motor 1 failure | Ava Hsueh</title>
+    <meta
+      name="description"
+      content="A four-way simulation of a quadcopter losing motor 1. I tested a new hover heading and repeated descent corrections against five landing limits."
+    />
+    <link rel="canonical" href="https://personal-project-blog-nine.vercel.app/continuous-descent.html" />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script src="/assets/site.js" defer></script>
+    <link rel="stylesheet" href="/assets/study.css" />
+    <style>
+      .study section h2:first-child {margin-top:0}
+      .study .row h2 {margin:0}
+      .study h3 {font-size:1rem;margin:1.5rem 0 .4rem}
+      .study .bar {grid-template-columns:7.6rem 1fr 5.9rem}
+      .study .bar b {font-weight:700}
+      .study .bar.once .path i {background:#b06382}
+      .study .path i {border-radius:4px}
+      .study .path {height:16px}
+      #compare {margin-top:1.3rem}
+      #comparison small {margin-top:1rem}
+      #delta {border-left:3px solid var(--accent);padding-left:1rem}
+      #matrix {font-size:.9rem}
+      #matrix td {padding:.55rem .3rem}
+      @media(max-width:490px){
+        .study .bar {grid-template-columns:5.8rem 1fr 4.6rem;font-size:.81rem;gap:.4rem}
+        #matrix {font-size:.76rem}
+        #matrix td {padding:.4rem .1rem}
+        #metrics {font-size:.77rem}
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Ava Hsueh, home"
+          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        >
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu<span aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/projects.html">Projects</a></li>
+          <li><a href="/experience.html">Experience</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/gallery.html">Gallery</a></li>
+          <li>
+            <a href="/resume.html" class="resume-link"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="17"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
+              >Résumé</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="wrap study" id="main">
+      <div class="study-meta">
+        <a href="/projects.html#elodin">Elodin drone planner</a
+        ><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/continuous-motor-1"
+          >View code</a
+        >
+      </div>
+      <nav aria-label="Elodin studies" class="study-nav">
+        <a href="/elodin.html">Demo</a><a href="/fault-hover.html">Hover</a
+        ><a href="/emergency-landing.html">Landing</a><a href="/touchdown-spin.html">Spin</a
+        ><a href="/spin-braking.html">Yaw brake</a><a href="/rotors-only.html">Sliding frame</a
+        ><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/adaptive-descent.html">Motor 1</a>
+        <a href="/continuous-descent.html" aria-current="page">Replanning</a>
+      </nav>
+
+      <h1>Can a drone land on three motors 95% of the time?</h1>
+      <p class="intro">
+        I tested what happens when motor 1 fails during a 10 m hover. With the original hover,
+        updating the descent every 150 milliseconds met all five targets in <strong>465 of 768</strong>
+        simulations. With a 145° hover heading and a plan tuned for that heading, the count reached
+        <strong>765 of 768 (99.6%)</strong>.
+      </p>
+      <p id="delta">
+        The 145° setup reached the goal in all six batches. With that setup, planning once at the alarm passed 763 of 768 trials. The main gain came from the hover heading and the retuned plan. With the original hover, both methods passed 465 flights.
+      </p>
+      <section id="comparison">
+        <div class="row">
+          <h2>What made the difference?</h2>
+          <label>Flight group
+            <select id="batch">
+              <option value="all">All 768 flights</option>
+              <optgroup label="Original seeds">
+                <option value="18433">Batch A · 18433</option>
+                <option value="56113">Batch B · 56113</option>
+                <option value="97003">Batch C · 97003</option>
+              </optgroup>
+              <optgroup label="Repeat seeds">
+                <option value="31691">Batch D · 31691</option>
+                <option value="64123">Batch E · 64123</option>
+                <option value="82009">Batch F · 82009</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
+        <p>
+          Each bar counts flights meeting all five limits at first ground contact.
+          The dashed line marks 95%. I used the same starting conditions and sensor noise for each
+          comparison.
+        </p>
+        <div id="compare" aria-live="polite"></div>
+        <small>“Once” means a single plan at the alarm. “Repeated” means the planner also revisited the
+          remaining motor commands every 0.15 seconds.</small>
+        <h3>Did every batch reach the goal?</h3>
+        <p>Each batch needs at least 122 passes out of 128. Green cells reached that cutoff.</p>
+        <table id="matrix">
+          <thead><tr><th rowspan="2" scope="col">Batch</th><th colspan="2" scope="colgroup">Original hover</th>
+            <th colspan="2" scope="colgroup">145° hover</th></tr>
+            <tr><th>Once</th><th>Repeated</th><th>Once</th><th>Repeated</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <h2>How I compared the controllers</h2>
+      <p>
+        In my <a href="/adaptive-descent.html">previous experiment</a>, the drone calculated its
+        commands when the alarm sounded. This time it could also adjust the remaining commands
+        mid-flight. Every 150 milliseconds, it used updated height, vertical speed, motor speeds and
+        position estimates to predict touchdown and try a correction.
+      </p>
+      <p>
+        I also tested a preventive change. Before the failure, the drone used its existing motors to
+        face 145° in the simulation’s coordinate system. That changed the direction of the wind
+        relative to the surviving motors. I tuned a separate initial plan for that heading with
+        more room below the speed, distance and tilt limits. I tested each setup both with and without
+        repeated updates.
+      </p>
+      <p>
+        All four versions used the same fixed frame, motor limits and wind schedule. Motor 1 lost all
+        thrust and reaction torque at eight seconds. There was no yaw brake or extra hardware.
+      </p>
+      <section>
+        <div class="row">
+          <h2>Five targets at contact</h2>
+          <label>All 768 flights per setup
+            <select id="setup">
+              <option value="3">145° · repeated</option>
+              <option value="2">145° · once</option>
+              <option value="1">Original · repeated</option>
+              <option value="0">Original · once</option>
+            </select>
+          </label>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div><b id="rate"></b>Pass rate</div>
+          <div><b id="groups"></b>Batches at 95%</div>
+          <div><b id="stops"></b>Flights without contact</div>
+        </div>
+        <table id="metrics">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Limit</th><th scope="col">Median</th><th scope="col">Misses</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <small id="caption"></small>
+        <small>A single contact can miss more than one target. Stops count as failures in the totals.</small>
+      </section>
+      <h2>Where the three flights fell short</h2>
+      <p>
+        With the 145° heading and repeated updates, every flight that reached the ground spun below
+        90°/s. One flight reached contact at 10.44° of tilt. Another moved sideways at 0.5014 m/s,
+        just over the 0.50 m/s limit. On the third, the planner rejected the state estimate and
+        the fallback controller exceeded the 75° tilt cutoff during descent.
+      </p>
+      <h2>What I still need to check</h2>
+      <p>
+        This result is specific to motor 1, a fixed failure time and one wind pattern. The 145° setup
+        changes how the drone flies before anything goes wrong. I haven’t tested whether it helps
+        if a different motor fails or the wind changes.
+      </p>
+      <p>
+        The solver runs while the simulator waits. It assumes exact motor speeds, a known wind model
+        and ideal vertical measurements. The median combined roll and pitch rate at contact was
+        157.2°/s with the 145° heading and repeated updates. The simulation ends at first contact,
+        before it could show whether the drone tips over. I haven’t tested this on hardware.
+      </p>
+      <footer class="resources">
+        <a href="https://github.com/avahsueh1/elodin-drone-sweep/blob/research/continuous-motor-1/docs/continuous-motor-1.md">Methods and results</a>
+        <a href="https://github.com/avahsueh1/elodin-drone-sweep/actions/runs/50695736627">Elodin trials</a>
+        <a href="/adaptive-descent.html">Earlier motor 1 test</a>
+      </footer>
+    </main>
+    <script>
+      const data = {"18433":[{"n":128,"contact":128,"five":89,"four":123,"median":[0.465,0.47991,0.65822,9.77012,89.59716,228.77083],"peak":74.6112,"miss":[0,0,5,0,37],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":90,"four":124,"median":[0.465,0.475,0.65923,9.69455,89.59914,228.65365],"peak":74.659,"miss":[0,0,4,0,37],"fallback":0,"updates":23,"changed":128},{"n":128,"contact":127,"five":127,"four":127,"median":[0.38,0.3986,0.11445,8.93213,82.07909,154.53319],"peak":73.2631,"miss":[0,0,0,0,0],"fallback":1,"updates":0,"changed":0},{"n":128,"contact":127,"five":127,"four":127,"median":[0.36,0.39902,0.11956,8.93527,82.09371,155.41605],"peak":73.436,"miss":[0,0,0,0,0],"fallback":1,"updates":22,"changed":127}],"31691":[{"n":128,"contact":128,"five":76,"four":121,"median":[0.465,0.47995,0.71618,9.80257,89.59957,230.09002],"peak":74.613,"miss":[1,1,6,0,50],"fallback":1,"updates":0,"changed":0},{"n":128,"contact":128,"five":75,"four":119,"median":[0.465,0.475,0.71289,9.69455,89.60978,229.83285],"peak":74.6731,"miss":[0,1,8,1,51],"fallback":1,"updates":23,"changed":127},{"n":128,"contact":128,"five":128,"four":128,"median":[0.38,0.39863,0.11839,8.93246,81.56878,156.99992],"peak":73.2661,"miss":[0,0,0,0,0],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":128,"four":128,"median":[0.36,0.39905,0.12493,8.93553,81.57827,157.87594],"peak":73.4404,"miss":[0,0,0,0,0],"fallback":0,"updates":22,"changed":128}],"56113":[{"n":128,"contact":128,"five":78,"four":117,"median":[0.465,0.47995,0.72363,9.79185,89.59961,226.49274],"peak":74.6166,"miss":[2,2,8,1,46],"fallback":2,"updates":0,"changed":0},{"n":128,"contact":128,"five":79,"four":117,"median":[0.465,0.475,0.72076,9.69455,89.6127,226.33909],"peak":74.6662,"miss":[0,2,9,1,47],"fallback":2,"updates":23,"changed":126},{"n":128,"contact":128,"five":128,"four":128,"median":[0.38,0.39842,0.1252,8.93092,81.77768,156.10097],"peak":73.2674,"miss":[0,0,0,0,0],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":128,"four":128,"median":[0.36,0.39877,0.13477,8.93393,81.79135,156.94004],"peak":73.4425,"miss":[0,0,0,0,0],"fallback":0,"updates":22,"changed":128}],"64123":[{"n":128,"contact":128,"five":74,"four":115,"median":[0.465,0.47995,0.73087,9.7916,89.5997,230.30576],"peak":74.6171,"miss":[2,2,10,1,51],"fallback":4,"updates":0,"changed":0},{"n":128,"contact":128,"five":73,"four":118,"median":[0.465,0.475,0.72957,9.69455,89.6113,230.03742],"peak":74.6784,"miss":[1,2,8,2,52],"fallback":4,"updates":23,"changed":124},{"n":128,"contact":128,"five":127,"four":127,"median":[0.38,0.39915,0.12516,8.93503,81.66468,156.43112],"peak":73.2688,"miss":[1,0,0,0,0],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":128,"four":128,"median":[0.36,0.39943,0.13093,8.94234,81.67605,157.29302],"peak":73.4432,"miss":[0,0,0,0,0],"fallback":0,"updates":22,"changed":128}],"82009":[{"n":128,"contact":128,"five":73,"four":121,"median":[0.465,0.47996,0.75872,9.80038,89.59971,229.3559],"peak":74.6141,"miss":[1,0,6,0,54],"fallback":1,"updates":0,"changed":0},{"n":128,"contact":128,"five":73,"four":117,"median":[0.465,0.475,0.75521,9.69455,89.61307,229.15473],"peak":74.6777,"miss":[1,0,10,0,54],"fallback":1,"updates":23,"changed":127},{"n":128,"contact":127,"five":125,"four":125,"median":[0.38,0.39938,0.11113,8.94416,81.46222,156.66708],"peak":73.2698,"miss":[2,0,0,0,0],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":126,"four":126,"median":[0.36,0.39972,0.12298,8.9471,81.43881,158.28448],"peak":73.4461,"miss":[0,1,0,1,0],"fallback":0,"updates":22,"changed":128}],"97003":[{"n":128,"contact":128,"five":75,"four":119,"median":[0.465,0.47995,0.73299,9.79747,89.5997,228.72245],"peak":74.6131,"miss":[1,0,8,0,52],"fallback":2,"updates":0,"changed":0},{"n":128,"contact":128,"five":75,"four":115,"median":[0.465,0.475,0.74181,9.69455,89.61243,228.98149],"peak":74.6845,"miss":[1,0,12,0,52],"fallback":2,"updates":23,"changed":126},{"n":128,"contact":128,"five":128,"four":128,"median":[0.38,0.39893,0.1238,8.93492,81.47777,157.33243],"peak":73.2703,"miss":[0,0,0,0,0],"fallback":0,"updates":0,"changed":0},{"n":128,"contact":128,"five":128,"four":128,"median":[0.36,0.39942,0.12859,8.93796,81.48849,158.19721],"peak":73.4517,"miss":[0,0,0,0,0],"fallback":0,"updates":22,"changed":128}],"all":[{"n":768,"contact":768,"five":465,"four":716,"median":[0.465,0.47995,0.72387,9.79523,89.5996,228.7758],"peak":74.6139,"miss":[7,5,43,2,290],"fallback":10,"updates":0,"changed":0},{"n":768,"contact":768,"five":465,"four":710,"median":[0.465,0.475,0.72076,9.69455,89.61086,228.73672],"peak":74.6736,"miss":[3,5,51,4,293],"fallback":10,"updates":23,"changed":758},{"n":768,"contact":766,"five":763,"four":763,"median":[0.38,0.39879,0.1197,8.93348,81.69008,156.1615],"peak":73.2678,"miss":[3,0,0,0,0],"fallback":1,"updates":0,"changed":0},{"n":768,"contact":767,"five":765,"four":765,"median":[0.36,0.39925,0.12609,8.9368,81.69396,157.15176],"peak":73.4425,"miss":[0,1,0,1,0],"fallback":1,"updates":22,"changed":767}]};
+      const seeds = ['18433','56113','97003','31691','64123','82009'];
+      const byId = id => document.getElementById(id);
+      const pct = r => (100*r.five/r.n).toFixed(1);
+      function compare() {
+        const rows = data[byId('batch').value];
+        byId('compare').innerHTML = rows.map((r,i) =>
+          (i%2 ? '' : '<h3>'+(i===0?'Original hover':'145° hover and retuned plan')+'</h3>')+
+          '<div class="bar '+(i%2?'rolling':'once')+'"><span>'+(i%2?'Repeated':'Once')+
+          '</span><div class="path"><i style="width:'+pct(r)+'%"></i></div><b>'+r.five+' / '+r.n+'</b></div>').join('');
+      }
+      byId('matrix').tBodies[0].innerHTML = seeds.map((s,i) =>
+        '<tr><th scope="row">'+String.fromCharCode(65+i)+'</th>'+data[s].map(r =>
+        '<td class="'+(r.five>=122?'ok':'miss')+'">'+r.five+'</td>').join('')+'</tr>').join('');
+      function metrics() {
+        const i = Number(byId('setup').value), r = data.all[i];
+        byId('rate').textContent = pct(r)+'%';
+        byId('groups').textContent = seeds.filter(s=>data[s][i].five>=122).length+' / 6';
+        byId('stops').textContent = r.n-r.contact;
+        const names = ['Descent','Lateral speed','Distance','Tilt','Spin'];
+        const units = [' m/s',' m/s',' m','°','°/s'];
+        const limits = ['≤ 0.5','≤ 0.5','≤ 1','≤ 10','&lt; 90'];
+        byId('metrics').tBodies[0].innerHTML = names.map((label,k) =>
+          '<tr><th scope="row">'+label+'</th><td>'+limits[k]+units[k]+'</td><td>'+
+          r.median[k].toFixed(k<3?3:1)+units[k]+'</td><td>'+r.miss[k]+'</td></tr>').join('');
+        byId('caption').textContent = 'Medians and misses cover '+r.contact+' contacts. '+r.five+
+          ' flights met all five targets.';
+      }
+      byId('batch').addEventListener('change',compare);
+      byId('setup').addEventListener('change',metrics);
+      compare();
+      metrics();
+    </script>
+    <footer class="site-footer wrap">
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>
+    </footer>
+  </body>
+</html>

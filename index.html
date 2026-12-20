@@ -142,8 +142,8 @@
             </button>
             <h3>Elodin Drone Maneuver Planner</h3>
             <p>
-              I replanned a simulated drone’s descent after motor 1 failed. It met all five landing
-              targets in 242 of 384 trials, up from zero.
+              I replanned a simulated drone’s descent after motor 1 failed. With a 145° hover heading, it met all five
+              landing targets in 765 of 768 simulations.
             </p>
             <div class="card-footer">
               <button type="button" data-project-dialog="details-elodin" aria-haspopup="dialog">
@@ -152,7 +152,7 @@
               <a
                 aria-label="Landing results · Elodin Drone Maneuver Planner"
                 class="project-link demo-link"
-                href="/adaptive-descent.html"
+                href="/continuous-descent.html"
                 >Landing results</a
               >
             </div>
@@ -326,6 +326,12 @@
             each flight. Median spin fell from 99.6°/s to 89.6°/s. In the same 384 simulations, 242 met all
             five landing targets. The planner assumes ideal vertical measurements and takes time to solve
             offline. <a href="/adaptive-descent.html">See the motor 1 experiment</a>
+          </p>
+          <p>
+            I then tried updating the descent every 150 milliseconds. That passed 465 of 768 simulations
+            with the original hover and 765 with a 145° heading and a retuned plan. The 145° setup
+            also passed 763 trials with a single plan.
+            <a href="/continuous-descent.html">Compare all four landing tests</a>
           </p>
         <section class="project-features">
           <h3>Experiments, results, and limitations</h3>
