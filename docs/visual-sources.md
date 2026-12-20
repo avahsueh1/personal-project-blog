@@ -22,7 +22,7 @@ Existing Brighter Finance and NourishMe screenshots and the Elodin video are ret
 
 ## Brighter Robots
 - Logo from https://brighterrobots.com/icon.svg.
-- Screenshot of the local SiteFit aisle clearance prototype. The warehouse and robot specifications are illustrative.
+- Screenshot of the 3D route simulation at https://brighterrobots.com/try-sitefit after moving Rack 04. The workshop and robots are illustrative.
 
 ## Portfolio artwork and résumé
 
