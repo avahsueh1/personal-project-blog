@@ -23,6 +23,7 @@ footer{margin-top:32px;border-top:1px solid #e8cbd6;padding-top:18px}
 <p class="tag">AVA HSUEH &nbsp; / &nbsp; FLIGHT CONTROL &nbsp; / &nbsp; ELODIN</p>
 <h1>Can a quadcopter land<br>on three rotors?</h1>
 <p class="intro">I simulated 4,096 emergency descents after one rotor lost all thrust. Slowing near the ground reduced median downward speed from 1.37 to 0.37 m/s, but the drone still spun almost once per second. <strong>No flight met all five touchdown targets.</strong></p>
+<p><b>Follow-up study</b> · I reduced median touchdown spin by 21% with a shorter descent. <a href="/touchdown-spin.html">Explore the spin comparison →</a></p>
 <section aria-label="Compare the landing tests">
 <div class="row"><label>Descent strategy<select id="strategy"><option value="flare">Slow near the ground</option><option value="constant">Steady descent</option><option value="early">Start descending earlier</option><option value="late">Delay recovery by 50 ms</option></select></label>
 <label>Lost rotor<select id="motor"><option value="0">All four positions</option><option value="1">Rotor 1</option><option value="2">Rotor 2</option><option value="3">Rotor 3</option><option value="4">Rotor 4</option></select></label></div>
