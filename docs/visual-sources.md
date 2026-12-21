@@ -1,5 +1,9 @@
 # Portfolio visual sources
 
+## Travel gallery
+
+The local map in `assets/gallery/atlas.svg` uses simplified public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) country boundaries from [world-atlas 2.0.2](https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json). It uses an equirectangular projection with the equator at mid-height. The [Leaflet](https://leafletjs.com/) 1.9.4 distribution and BSD license are in `assets/vendor/leaflet/`. The map uses no remote tiles or geolocation service.
+
 Added December 1, 2026.
 
 - Elodin altitude comparison: elodin-drone-sweep/results/rpm-age/comparison.png. Original simulation figure.

@@ -13,7 +13,7 @@ const server=http.createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-// Simulate the configured site without logging in to production or using personal photos.
+// Simulate studio results without logging in to production.
 async function mockGallery(page) {
   const user = { id: '11111111-1111-4111-8111-111111111111', email: 'owner@example.test' };
   const photo = { path: 'example.jpg', caption: 'On the trail', alt_text: 'A trail', category: 'Little adventures', published: true };
@@ -42,13 +42,143 @@ for(const width of [390,1280]){
       const dog = page.getByRole('link', { name: 'Sign in to photo studio' });
       await page.goto(base+'/index.html');
       assert.equal(await dog.getAttribute('href'), '/gallery-admin.html');
-      await page.goto(base+'/gallery.html');await page.waitForSelector('.photo-card');
-      assert.equal(await page.locator('.photo-card').count(),1);
+      await page.goto(base+'/gallery.html');
+      await page.getByRole('button',{name:'Open On the trail'}).waitFor();
+      assert.equal(await page.locator('input,select,textarea,.studio-link,[contenteditable]').count(),0);
+      assert.equal(await page.locator('.intro p, #pick, #edit-caption').count(),0);
+      const pinboard = [
+        'The best matcha in LA!', 'Doggies sunbathing', 'Goodnight, sunshine!',
+        'Hoodie hitchhiker', 'A sunbeam for teddy', 'Two cooks, one mess',
+        'Will pose for snacks', 'Camera in tow', 'Boop to snooze',
+        'Castle crew', 'A handful of trouble', 'My weighted blanket',
+        'Table for six, please!', 'Five more minutes…', 'Saving you a spot',
+        'My little movie date', 'Three under the trees', 'My café plus-one',
+        'Seeing double', 'Found the good lighting', 'All dressed up for a nap',
+        'Best photobomb ever', 'One water bottle tall', 'When the lights come on',
+        'Did someone say treats?', 'One more song!', 'Just a trim, please!',
+        'On the trail'
+      ];
+      assert.deepEqual(await page.locator('.print span').allTextContents(), pinboard);
+      await page.click('[data-view=filmstrip]');
+      assert.deepEqual(await page.locator('#strip button').evaluateAll(items => items.map(b => b.getAttribute('aria-label'))), pinboard.map(c => 'Show ' + c));
+      await page.click('[data-view=grid]');
+      assert.deepEqual(await page.locator('.print span').allTextContents(), pinboard);
+      await page.click('[data-view=pinboard]');
+      await page.setViewportSize({width, height: 665});
+      await page.getByRole('tab',{name:'Travel'}).click();
+      assert.equal(await page.locator('.map-pin').count(), 7);
+      const mapLayout = await page.evaluate(() => {
+        const frame = document.querySelector('.atlas').getBoundingClientRect();
+        const prints = [...document.querySelectorAll('.map-print')];
+        return {
+          fits: frame.top >= 0 && frame.bottom + scrollY <= innerHeight,
+          visible: prints.every(el => {
+            const r = el.getBoundingClientRect();
+            return r.left >= frame.left && r.right <= frame.right && r.top >= frame.top && r.bottom <= frame.bottom;
+          }),
+          sizes: new Set(prints.map(el => el.offsetWidth)).size
+        };
+      });
+      assert.ok(mapLayout.fits && mapLayout.visible && mapLayout.sizes >= 3, JSON.stringify(mapLayout));
+      assert.equal(await page.locator('.central-america').getAttribute('aria-label'), 'Costa Rica, View 3 photos');
+      assert.equal(await page.locator('.south').getAttribute('aria-label'), 'Africa, View 3 photos');
+      assert.equal(await page.locator('.east').getAttribute('aria-label'), 'The Philippines, View 2 photos');
+      assert.equal(await page.locator('.middle').getAttribute('aria-label'), 'Nairobi, Kenya, Play video');
+      assert.equal(await page.locator('.west').getAttribute('aria-label'), 'West Coast, Explore Seattle, WA, San Francisco, Point Lobos');
+      assert.equal(await page.locator('.map-print small, #capture-details').count(), 0);
+      assert.equal(await page.locator('#pinboard-panel').isVisible(),false);
+      const newPhotos = new Set();
+      for (const [region, stops] of [
+        ['europe', { Iceland: 11, London: 6, Paris: 4 }],
+        ['middle-east', { Egypt: 10, Jordan: 8, Galilee: 6 }],
+        ['west', { 'San Francisco': 5, 'Point Lobos': 5 }]
+      ]) {
+        await page.locator('.map-pin.' + region + ' .map-print').click();
+        assert.equal(await page.locator('.map-pin').count(), 3);
+        for (const [name, total] of Object.entries(stops)) {
+          await page.locator('.map-pin[aria-label^="' + name + ',"] .map-print').click();
+          const image = page.locator('#photo-viewer img');
+          const counter = page.locator('#photo-viewer .caption small');
+          for (let i = 1; i <= total; i++) {
+            await image.evaluate(img => img.decode());
+            assert.equal(await counter.textContent(), i + ' / ' + total);
+            assert.ok(await image.getAttribute('alt'));
+            newPhotos.add(await image.getAttribute('src'));
+            await page.keyboard.press('ArrowRight');
+          }
+          assert.equal(await counter.textContent(), '1 / ' + total);
+          await page.keyboard.press('Escape');
+        }
+        await page.click('#map-back');
+        assert.equal(await page.locator('.map-pin').count(), 7);
+      }
+      assert.equal(newPhotos.size, 55);
+      await page.locator('.map-pin.east .map-print').click();
+      const tripCaption = page.locator('#photo-viewer .caption');
+      assert.match(await tripCaption.textContent(), /The Philippines · Clouds over the bay.*1 \/ 2/);
+      await page.keyboard.press('ArrowRight');
+      assert.match(await tripCaption.textContent(), /The Philippines · Beach day.*2 \/ 2/);
+      await page.keyboard.press('ArrowRight');
+      assert.match(await tripCaption.textContent(), /Clouds over the bay/);
+      await page.keyboard.press('Escape');
+      for (const [place, folder, names] of [
+        ['Costa Rica', 'costa-rica', ['sunset', 'forest', 'road']],
+        ['Africa', 'africa', ['valley', 'giraffe', 'elephants']]
+      ]) {
+        await page.locator('.map-pin[aria-label^="' + place + ',"] .map-print').click();
+        for (const [i, name] of names.entries()) {
+          assert.ok((await tripCaption.textContent()).startsWith(place + ' · '));
+          assert.equal(await tripCaption.locator('small').textContent(), (i + 1) + ' / ' + names.length);
+          const image = page.locator('#photo-viewer img');
+          assert.equal(await image.getAttribute('src'), 'assets/gallery/' + folder + '/' + name + '.jpg');
+          await image.evaluate(img => img.decode());
+          await page.keyboard.press('ArrowRight');
+        }
+        assert.equal(await tripCaption.locator('small').textContent(), '1 / ' + names.length);
+        await page.keyboard.press('Escape');
+      }
+      await page.locator('.map-pin.west .map-print').click();
+      await page.locator('.map-pin[aria-label="Seattle, WA, View 12 photos"] .map-print').click();
+      const seen = new Set();
+      for (let index = 1; index <= 12; index++) {
+        assert.match(await tripCaption.textContent(), /^Seattle, WA · /);
+        assert.equal(await tripCaption.locator('small').textContent(), index + ' / 12');
+        const image = page.locator('#photo-viewer img');
+        await image.evaluate(img => img.decode());
+        seen.add(await image.getAttribute('src'));
+        assert.equal(await page.locator('#play-live').isVisible(), index === 11);
+        await page.keyboard.press('ArrowRight');
+      }
+      assert.equal(seen.size, 12);
+      assert.equal(await tripCaption.locator('small').textContent(), '1 / 12');
+      await page.keyboard.press('Escape');
+      await page.getByRole('tab',{name:'Pinboard'}).click();
+      await page.setViewportSize({width, height: 900});
+      assert.deepEqual(await page.locator('.print span').allTextContents(), pinboard);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-      await page.locator('.photo-card button').click();assert.equal(await page.locator('#photo-viewer').evaluate(x=>x.open),true);
+      const matcha = page.getByRole('button',{name:'Open The best matcha in LA!'});
+      await matcha.click();
+      assert.equal(await page.locator('#photo-viewer').evaluate(x=>x.open),true);
+      assert.match(await page.locator('#photo-viewer .caption').textContent(),/The best matcha in LA!/);
+      await page.keyboard.press('ArrowRight');
+      assert.match(await page.locator('#photo-viewer .caption').textContent(),/Doggies sunbathing/);
+      const livePins = new Set(['hoodie', 'baking', 'castle', 'stripes', 'lake', 'beach', 'concert']);
+      for (const caption of pinboard.slice(2)) {
+        await page.keyboard.press('ArrowRight');
+        const image = page.locator('#photo-viewer img');
+        await image.evaluate(img => img.decode());
+        const name = (await image.getAttribute('src')).split('/').pop().split('.')[0];
+        assert.equal(await page.locator('#play-live').isVisible(), livePins.delete(name), caption);
+        assert.ok((await page.locator('#photo-viewer .caption').textContent()).startsWith(caption));
+      }
+      assert.equal(livePins.size, 0);
       await page.keyboard.press('Escape');assert.equal(await page.locator('#photo-viewer').evaluate(x=>x.open),false);
-      assert.equal(await page.locator('.photo-card button').evaluate(x=>x===document.activeElement),true);
-      await page.getByRole('button',{name:'Little adventures',exact:true}).click();assert.equal(await page.locator('.photo-card').count(),1);
+      assert.equal(await matcha.evaluate(x=>x===document.activeElement),true);
+      await page.getByRole('button',{name:'Little adventures',exact:true}).click();
+      assert.deepEqual(await page.locator('.print span').allTextContents(), ['On the trail']);
+      await page.getByRole('button',{name:'All',exact:true}).click();
+      assert.deepEqual(await page.locator('.print span').allTextContents(), pinboard);
+      await page.goto(base+'/index.html');
       await dog.scrollIntoViewIfNeeded();
       const email = await page.locator('footer a[href^="mailto:"]').boundingBox();
       const icon = await dog.boundingBox();
@@ -61,6 +191,8 @@ for(const width of [390,1280]){
       await page.getByRole('button', {name:'Sign in', exact:true}).click();
       await page.getByRole('button', {name:'Save draft'}).waitFor();
       await page.getByRole('link', {name:/View gallery/}).click();
+      await page.waitForSelector('.print');
+      await page.goto(base+'/index.html');
       await dog.focus();
       await page.keyboard.press('Enter');
       await page.locator('#studio-login').waitFor();

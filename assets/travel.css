@@ -1,0 +1,192 @@
+.toolbar { position: relative; padding-bottom: 0; }
+.gallery-tabs, .gallery-tabs button { display: flex; align-items: center; justify-content: center; }
+.gallery-tabs { gap: clamp(1.3rem, 3vw, 2.5rem); }
+.gallery-tabs button {
+  color: var(--muted); gap: .55rem; padding: .7rem .35rem 1.05rem;
+  font: 700 1.05rem/1.6 Manrope, "Segoe UI", sans-serif;
+  border-bottom: 3px solid transparent;
+}
+.gallery-tabs .icon { width: 21px; height: 21px; }
+.gallery-tabs button:hover, .gallery-tabs [aria-selected=true] { color: var(--accent); }
+.gallery-tabs [aria-selected=true] { border-color: currentColor; }
+.toolbar .switch { position: absolute; right: 0; bottom: .65rem; padding: 3px; }
+.toolbar .switch button { font-size: 0; gap: 0; padding: 0; width: 42px; min-height: 38px; }
+.toolbar .switch .icon { display: block; }
+#gallery-filters { padding-block: .75rem; }
+
+/* Let the map take the space left after the actual title and tab heights. */
+main:has(#travel-panel:not([hidden])) {
+  display: grid; grid-template-rows: auto auto minmax(15rem, 1fr);
+  height: min(calc(100svh - var(--header) - 1px), 59rem);
+}
+main:has(#travel-panel:not([hidden])) .intro {
+  padding-block: clamp(.6rem, 2.8svh, 2rem) clamp(.6rem, 2svh, 1.5rem);
+}
+main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.7rem); }
+main:has(#travel-panel:not([hidden])) .intro em { display: inline; }
+main:has(#travel-panel:not([hidden])) .sketch { top: .05em; }
+.toolbar:has(#travel-tab[aria-selected=true]) .gallery-tabs button {
+  padding-block: .45rem .65rem; min-height: 44px;
+}
+#travel-panel {
+  background: radial-gradient(#d8c7c388 1px, transparent 1.15px) center top / 19px 19px, #fbf5f0;
+  border-top: 1px solid var(--line); padding-block: clamp(.6rem, 2.1svh, 1.5rem);
+}
+#travel-panel .wrap, .atlas { height: 100%; }
+.atlas {
+  position: relative; isolation: isolate; container-type: size;
+  border: 8px solid white; border-radius: 13px; overflow: hidden;
+  box-shadow: 0 1px 4px #58373126, 2px 8px 24px -7px #67432e33;
+}
+#travel-map {
+  height: 100%; background-color: #c4e3e7;
+  background-image: linear-gradient(#f8ffff4d 1px, transparent 1px),
+    linear-gradient(90deg, #f8ffff4d 1px, transparent 1px),
+    radial-gradient(ellipse at center, #e2f3f2, transparent 82%);
+  background-size: 48px 48px, 48px 48px, cover;
+  font-family: Manrope, "Segoe UI", sans-serif;
+}
+#travel-map:focus-visible { outline-offset: -3px; }
+.atlas-label { text-align: center; pointer-events: none; line-height: 28px; }
+.atlas-label.sea { font: italic 1.25rem/28px Georgia, serif; letter-spacing: .055em; color: #417780; }
+.atlas-label.land { text-transform: uppercase; font-size: .78rem; font-weight: 750; letter-spacing: .32em; color: #877860; }
+.zoomed-out .atlas-label { visibility: hidden; }
+.map-actions, .compass, .map-credit { position: absolute; z-index: 1000; }
+.map-actions {
+  top: 52%; transform: translateY(-50%); left: .75rem; display: grid; background: #fffdfa;
+  border-radius: 10px; box-shadow: 0 1px 6px #44383133;
+}
+.map-actions button {
+  display: grid; place-items: center; width: 43px; height: 43px;
+  color: var(--ink); font: 400 1.6rem/1 Arial, sans-serif;
+}
+.map-actions button + button { border-top: 1px solid var(--line); }
+.map-actions button:hover { color: var(--accent); }
+.map-actions button:disabled { opacity: .32; cursor: default; }
+.compass { width: 54px; bottom: 1rem; left: 1rem; color: #406269; pointer-events: none; }
+.map-credit { right: 0; bottom: 0; background: #fffdf8c9; border-top-left-radius: .45rem; padding: 2px 7px; color: #46565a; font-size: .65rem; }
+.map-credit a { font-weight: 600; color: inherit; text-decoration: none; }
+.map-credit a:hover { text-decoration: underline; }
+
+/* Connect each print to its anchor, even when nearby prints fan out. */
+#map-back {
+  position: absolute; z-index: 1000; top: 1rem; left: 1rem;
+  background: #fffdfa; box-shadow: 0 1px 6px #44383133; border-radius: 2rem;
+  color: var(--ink); font: 700 .9rem/1.4 Manrope, sans-serif; padding: .65rem 1rem;
+}
+#map-back:hover { color: var(--accent); }
+.map-pin {
+  --tilt: 4deg; --size: clamp(86px, min(12cqw, 25cqh), 134px);
+  --scale: 1;
+}
+.map-pin.west { --tilt: -6deg; --scale: 1.08; }
+.map-pin.europe { --tilt: -3deg; --scale: .88; }
+.map-pin.middle-east { --tilt: 6deg; --scale: 1.12; }
+.map-pin.central-america { --tilt: 7deg; --scale: .93; }
+.map-pin.south { --tilt: 3deg; --scale: 1.07; }
+.map-pin.middle { --tilt: -7deg; --scale: .9; }
+.map-pin.east { --tilt: 5deg; --scale: 1.04; }
+.regional .map-pin { --size: clamp(96px, min(14cqw, 29cqh), 152px); }
+.map-pin:is(.lower-left, .upper-right) { --tilt: -5deg; --scale: .9; }
+.map-pin.lower-right { --scale: 1.06; }
+.map-pin::before, .map-pin::after { content: ""; position: absolute; }
+.map-pin::before {
+  bottom: 50%; right: 50%; height: hypot(var(--offset), var(--rise));
+  border-left: 2px dashed #a13e61; transform-origin: bottom;
+  rotate: atan2(var(--offset), var(--rise)); pointer-events: none;
+}
+.map-pin::after {
+  inset: 0; border-radius: 50%; background: radial-gradient(circle at 33% 25%, #ffc1c3, #cf4164 38%, #862040 80%);
+  box-shadow: 0 2px 4px #57293765, 0 0 0 5px #a438622e; border: 2px solid white;
+}
+.map-print {
+  display: block; position: absolute; width: calc(var(--size) * var(--scale)); top: calc(50% - var(--rise)); left: calc(50% + var(--offset));
+  transform: translate(-50%, -50%) rotate(var(--tilt)); padding: 6px 6px 7px;
+  color: var(--ink); background: #fffdf9; border-radius: 2px;
+  box-shadow: 0 2px 4px #4231252e, 1px 8px 18px #42312530;
+  text-align: center; font: 400 clamp(.9rem, min(1.8cqw, 3.8cqh), 1.28rem)/1.15 var(--handwriting);
+}
+.stack .map-print::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(-11deg);
+  background: white; box-shadow: 0 2px 5px #44383147;
+}
+:is(.west, .europe, .lower-left, .upper-right).stack .map-print::before { transform: rotate(10deg); }
+#travel-map .map-print img { margin-bottom: 6px; width: 100%; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 25%; }
+.map-count {
+  position: absolute; top: 10px; right: 10px; min-width: 21px; padding-inline: .2rem;
+  background: #38272acc; color: white; border-radius: 2rem; font: 700 .71rem/21px Manrope, sans-serif;
+}
+.map-pin:is(.west, .europe, .middle-east) .map-count { padding-inline: .45rem; background: #92264ce6; }
+.map-pin:focus-visible { outline: none; }
+.map-pin:focus-visible .map-print { outline: 3px solid var(--accent); outline-offset: 4px; }
+.map-pin:is(:hover, :focus-visible) .map-print { color: var(--accent); transform: translate(-50%, -50%) translateY(-4px) rotate(0); }
+@media (prefers-reduced-motion: no-preference) { .map-print { transition: transform .2s ease-out; } }
+@container (aspect-ratio > 11/5) {
+  .map-actions { top: 60%; }
+}
+@container (height < 440px) {
+  .map-actions { left: .5rem; }
+  .map-actions button { width: 36px; height: 36px; }
+  .compass { left: .6rem; bottom: .55rem; width: 40px; }
+  .atlas-label.sea { font-size: 1rem; }
+  .atlas-label.land { font-size: .66rem; }
+  .map-pin .map-print { padding: 4px; }
+  #travel-map .map-print img { margin-bottom: 3px; }
+}
+@container (width < 620px) and (aspect-ratio < 6/5) {
+  .map-pin { --size: min(23.5cqw, 22cqh, 128px); }
+  .map-pin:is(.middle, .south, .central-america, .east) { --size: min(19.5cqw, 19cqh, 110px); }
+  .regional .map-pin { --size: min(29cqw, 25cqh, 124px); }
+  .map-pin::after { inset: 2px; box-shadow: 0 0 0 2px #a438622e; }
+  .map-pin .map-print { padding: 3px 3px 5px; font-size: clamp(.84rem, 4cqw, 1.1rem); }
+  .map-count { top: 6px; right: 6px; min-width: 18px; font: 700 .66rem/18px Manrope, sans-serif; }
+  #travel-map .map-print img { aspect-ratio: 1.65; }
+  .compass { display: none; }
+  .map-actions { top: auto; left: 50%; transform: translateX(-50%); bottom: 1.7rem; grid-auto-flow: column; }
+  .map-actions button + button { border-top: none; border-left: 1px solid var(--line); }
+  .atlas-label { display: none; }
+  #map-back { top: .6rem; left: .6rem; }
+  .atlas:has(.upper-right) #map-back { left: auto; right: .6rem; }
+}
+@container (width < 620px) and (aspect-ratio < 6/5) and (height < 445px) {
+  .map-actions { bottom: 1.45rem; }
+  .map-pin::after { inset: 3px; }
+}
+@container (height < 340px), (width < 620px) and (aspect-ratio >= 6/5) {
+  .map-pin { --size: min(12.5cqw, 24cqh); }
+  .regional .map-pin { --size: min(16cqw, 28cqh); }
+  .map-pin .map-print { padding: 3px; font-size: clamp(.72rem, 4cqh, .9rem); }
+  #travel-map .map-print img { aspect-ratio: 1.7; }
+  .map-count { top: 5px; right: 5px; min-width: 16px; font: 700 .6rem/16px Manrope, sans-serif; }
+  .map-pin:is(.west, .europe, .middle-east) .map-count { padding-inline: .2rem; }
+  .compass { display: none; }
+  .map-actions { top: 65%; }
+  .map-actions button { width: 32px; height: 32px; }
+  #map-back { top: .4rem; left: .4rem; padding: .4rem .6rem; }
+}
+@media (max-width: 47rem) {
+  .toolbar { justify-content: space-between; }
+  .toolbar .switch { position: static; margin-bottom: .5rem; }
+  .toolbar:has(.switch[hidden]) { justify-content: center; }
+  .atlas { border-width: 5px; }
+}
+@media (max-width: 36rem) {
+  .toolbar { flex-wrap: wrap; justify-content: center; }
+  .gallery-tabs { width: 100%; }
+  .gallery-tabs button { font-size: 1rem; padding: .5rem .25rem .8rem; }
+  .toolbar .switch { position: absolute; bottom: -3.85rem; right: 50%; transform: translateX(50%); background: #fffdfb; }
+  #pinboard-panel { padding-top: 4.25rem; border-top: 1px solid var(--line); }
+  #pinboard-panel .surface { border-top: none; }
+  .toolbar .switch button { width: 48px; min-height: 40px; }
+}
+@media (max-height: 32rem) and (min-width: 35rem) {
+  body:has(#travel-panel:not([hidden])) { --header: 3rem; }
+  main:has(#travel-panel:not([hidden])) {
+    grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(12rem, 1fr);
+  }
+  main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(3.4vw, 6svh); }
+  main:has(#travel-panel:not([hidden])) .toolbar { justify-content: center; }
+  .toolbar:has(#travel-tab[aria-selected=true]) .gallery-tabs { gap: .8rem; }
+  #travel-panel { grid-column: 1 / -1; padding-block: .45rem; }
+  .atlas { border-width: 4px; }
+}

@@ -6,37 +6,41 @@
     <title>Life outside the code | Ava Hsueh</title>
     <meta
       name="description"
-      content="Ava’s photo journal: family, dogs, little adventures, and everyday moments."
+      content="Ava’s photo journal of travel, dogs, and everyday moments."
     />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Patrick+Hand&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/site.css" />
-    <script src="/assets/site.js" defer></script>
-    <link rel="stylesheet" href="/assets/gallery.css" />
-    <script type="module" src="/assets/gallery.js"></script>
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="assets/pinboard.css" />
+    <link rel="stylesheet" href="assets/travel.css" />
+    <script defer src="assets/vendor/leaflet/leaflet.js"></script>
+    <script defer src="assets/travel.js"></script>
+    <script defer src="assets/gallery.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="Ava Hsueh, home"
-          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
+        <a class="brand" href="index.html" aria-label="Ava Hsueh, home"
+          ><img src="assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
         >
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           Menu<span aria-hidden="true"></span>
         </button>
         <ul class="nav-links" id="nav-links">
-          <li><a href="/projects.html">Projects</a></li>
-          <li><a href="/experience.html">Experience</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
           <li>
-            <a href="/resume.html" class="resume-link"
+            <a href="resume.html" class="resume-link"
               ><svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -56,30 +60,118 @@
         </ul>
       </nav>
     </header>
-    <main id="main" class="wrap page gallery-page">
-      <p class="section-kicker">A little more me</p>
-      <h1 class="gallery-title">Life outside<br /><em>the code.</em></h1>
-      <p class="gallery-intro">My people, my dogs, and the little things that make life sweet.</p>
-      <div id="gallery-filters" class="gallery-filters" role="group" aria-label="Filter photos" hidden></div>
-      <p id="gallery-status" role="status" aria-live="polite">Loading photos…</p>
-      <div id="gallery-grid" class="photo-grid"></div>
-      <noscript><p>Enable JavaScript to browse the gallery.</p></noscript>
-      <dialog id="photo-viewer" class="photo-viewer" aria-label="Photo viewer">
-        <button class="photo-close" aria-label="Close photo" type="button">×</button>
-        <figure>
-          <img id="viewer-image" alt="" />
-          <figcaption id="viewer-caption"></figcaption>
-        </figure>
+    <main id="main" data-layout="pinboard">
+      <div class="intro wrap">
+        <h1>
+          <svg class="camera sketch" aria-hidden="true" viewBox="0 0 108 93">
+            <g transform="rotate(-13 54 50)">
+              <path fill="#f9dfe6" d="M12 38q0-5 6-5l15-1 6-10 23-.5 7 10 17 1q6 .4 6 6l1 34q0 6-6 6l-67-1q-7 0-7-6Z"/>
+              <path d="M13 46q34-2 79 0M14 68l78 1M21 32v-6h9v6"/>
+              <path fill="var(--paper)" d="M72 55c0 27-40 28-41 1-1-26 40-29 41-1Z"/>
+              <path d="M66 55c0 19-28 21-29 1-1-19 28-21 29-1Zm-23 0q0-7 8-8M44 28h12M75 39h8"/>
+              <circle cx="23" cy="53" r="2.3" fill="currentColor"/>
+            </g>
+            <path d="m77 16 4-12m4 15L96 9m-6 17 13-2M8 42l-5-3"/>
+          </svg>
+          Life outside <em>the code.<svg class="underline" viewBox="0 0 230 16" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="currentColor" d="M1 12Q92-8 226 6Q233 8 227 10Q92 2 6 15Q-1 16 1 12Z"/>
+          </svg></em>
+          <svg class="heart sketch" viewBox="0 0 100 84" aria-hidden="true">
+            <path stroke-dasharray="4 6" stroke-width="2" d="M3 70C20 71 46 52 33 47S21 72 47 60Q62 54 66 39"/>
+            <path d="M66 40C56 34 38 15 50 10Q61 6 65 21C75 1 95 10 83 26Q78 33 66 40Z"/>
+          </svg>
+        </h1>
+      </div>
+      <div class="toolbar wrap">
+        <div class="gallery-tabs" role="tablist" aria-label="Gallery">
+          <button role="tab" id="pinboard-tab" aria-selected="true" aria-controls="pinboard-panel">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="6" y="3" width="15" height="15" rx="2"/>
+              <path d="M3 7v12q0 2 2 2h12M6 15l4-4 3 3 4-5 4 5"/><circle cx="11" cy="7.5" r="1"/>
+            </svg>Pinboard
+          </button>
+          <button role="tab" id="travel-tab" aria-selected="false" aria-controls="travel-panel" tabindex="-1">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 3c-1-1-2.5-.5-4 1l-4 4-9-2-2 2 8 4-4 5-3-.5-1 1 4 2 2 3 1-1-.5-3 5-4 4 8 2-2-2-9 4-4q2-2 0-4Z"/>
+            </svg>Travel
+          </button>
+        </div>
+        <div class="switch" role="group" aria-label="Gallery layout">
+          <button data-view="pinboard" title="Pinboard" aria-pressed="true">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3l7 7-2 2-2-1-4 5v3l-8-8h3l5-4-1-2zM9 15l-6 6"/></svg>
+            Pinboard
+          </button>
+          <button data-view="grid" title="Grid" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Grid
+          </button>
+          <button data-view="filmstrip" title="Filmstrip" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M2 16h20M9 3v5m6-5v5M9 16v5m6-5v5"/></svg>
+            Filmstrip
+          </button>
+        </div>
+      </div>
+      <div id="pinboard-panel" role="tabpanel" aria-labelledby="pinboard-tab">
+        <div id="gallery-filters" class="wrap" role="group" aria-label="Filter photos" hidden></div>
+        <p id="gallery-status" class="wrap" role="status"></p>
+        <section class="surface" aria-label="Photos">
+          <div class="wrap">
+            <div id="prints" class="print-row"></div>
+            <div id="film" hidden>
+              <div class="stage">
+                <button data-step="-1" class="round" aria-label="Previous photo">‹</button>
+                <button id="enlarge" aria-label="Open full photo"><img alt="" /></button>
+                <button data-step="1" class="round" aria-label="Next photo">›</button>
+              </div>
+              <p class="caption" aria-live="polite"></p>
+              <div id="strip"></div>
+            </div>
+            <noscript>Please enable JavaScript to browse the gallery.</noscript>
+          </div>
+        </section>
+      </div>
+      <section id="travel-panel" role="tabpanel" aria-labelledby="travel-tab" hidden>
+        <div class="wrap">
+          <div class="atlas">
+            <div id="travel-map" role="region" aria-label="Travel map" aria-describedby="map-help"></div>
+            <p id="map-help" class="sr-only">Open a photo pin to see a trip or a region’s stops. Use arrow keys to pan and plus or minus to zoom.</p>
+            <button id="map-back" hidden>← All trips</button>
+            <div class="map-actions">
+              <button id="map-in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button id="map-out" aria-label="Zoom out" title="Zoom out">−</button>
+              <button id="map-reset" aria-label="Show all trips" title="Show all trips">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <svg class="compass" viewBox="0 0 64 80" aria-hidden="true">
+              <text x="32" y="12" text-anchor="middle" fill="currentColor" font-family="Georgia" font-size="13">N</text>
+              <g fill="none" stroke="currentColor">
+                <circle cx="32" cy="47" r="23"/><circle cx="32" cy="47" r="20" stroke-dasharray="1 4"/>
+                <path d="m14 29 36 36m0-36L14 65"/>
+                <path fill="#fffaf0" d="M32 17l5 25 24 5-24 5-5 25-5-25-24-5 24-5Z"/>
+                <path fill="currentColor" d="M32 17v30l5-5Zm0 30h29l-24 5Zm0 0v30l-5-25Zm0 0H3l24-5Z"/>
+              </g>
+            </svg>
+            <span class="map-credit"><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://leafletjs.com/">Leaflet</a></span>
+          </div>
+        </div>
+      </section>
+      <dialog id="photo-viewer" aria-label="Gallery viewer">
+        <button id="close" class="round" aria-label="Close photo" autofocus>×</button>
+        <div class="stage">
+          <button data-step="-1" class="round" aria-label="Previous photo">‹</button>
+          <img alt="" />
+          <video controls playsinline hidden preload="none"></video>
+          <button data-step="1" class="round" aria-label="Next photo">›</button>
+        </div>
+        <p class="caption" aria-live="polite"></p>
+        <p id="story" hidden></p>
+        <button id="play-live" hidden>▶ Play Live Photo</button>
       </dialog>
     </main>
     <footer class="site-footer wrap">
-      <span class="footer-contact">
-        <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a>
-        <a href="/gallery-admin.html" class="studio-link" aria-label="Sign in to photo studio">
-          <img src="/assets/studio-dog.svg" alt="" width="25" height="25" />
-        </a>
-      </span>
-      <a href="#main">Back to top</a>
+      <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a>
+      <a href="#main">Back to top ↑</a>
     </footer>
   </body>
 </html>
