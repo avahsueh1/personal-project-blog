@@ -47,14 +47,16 @@ for(const width of [390,1280]){
       assert.equal(await page.locator('input,select,textarea,.studio-link,[contenteditable]').count(),0);
       assert.equal(await page.locator('.intro p, #pick, #edit-caption').count(),0);
       const pinboard = [
-        'The best matcha in LA!', 'Doggies sunbathing', 'Goodnight, sunshine!',
-        'Hoodie hitchhiker', 'A sunbeam for teddy', 'Two cooks, one mess',
-        'Will pose for snacks', 'Camera in tow', 'Boop to snooze',
-        'Castle crew', 'A handful of trouble', 'My weighted blanket',
-        'Table for six, please!', 'Five more minutes…', 'Saving you a spot',
-        'My little movie date', 'Three under the trees', 'My café plus-one',
-        'Seeing double', 'Found the good lighting', 'All dressed up for a nap',
-        'Best photobomb ever', 'One water bottle tall', 'When the lights come on',
+        'The best matcha in LA!', 'Doggies sunbathing', 'A pop of pink',
+        'Five more minutes…', 'Camera in tow', 'A sunbeam for teddy',
+        'Hoodie hitchhiker', 'Two cooks, one mess', 'Goodnight, sunshine!',
+        'My ride’s here!', 'My café plus-one', 'Found the good lighting',
+        'My little movie date', 'Seeing double', 'Castle crew',
+        'All dressed up for a nap', 'Table for six, please!', 'Boop to snooze',
+        'Saving you a spot', 'My weighted blanket', 'Extra sprinkles, please',
+        'One more minute before dark', 'One water bottle tall', 'Pancakes, powdered sugar & matcha',
+        'Three under the trees', 'A handful of trouble', 'Will pose for snacks',
+        'When the lights come on', 'Solar powered', 'Best photobomb ever',
         'Did someone say treats?', 'One more song!', 'Just a trim, please!',
         'On the trail'
       ];
@@ -66,7 +68,7 @@ for(const width of [390,1280]){
       await page.click('[data-view=pinboard]');
       await page.setViewportSize({width, height: 665});
       await page.getByRole('tab',{name:'Travel'}).click();
-      assert.equal(await page.locator('.map-pin').count(), 7);
+      assert.equal(await page.locator('.map-pin').count(), 8);
       const mapLayout = await page.evaluate(() => {
         const frame = document.querySelector('.atlas').getBoundingClientRect();
         const prints = [...document.querySelectorAll('.map-print')];
@@ -84,7 +86,8 @@ for(const width of [390,1280]){
       assert.equal(await page.locator('.south').getAttribute('aria-label'), 'Africa, View 3 photos');
       assert.equal(await page.locator('.east').getAttribute('aria-label'), 'The Philippines, View 2 photos');
       assert.equal(await page.locator('.middle').getAttribute('aria-label'), 'Nairobi, Kenya, Play video');
-      assert.equal(await page.locator('.west').getAttribute('aria-label'), 'West Coast, Explore Seattle, WA, San Francisco, Point Lobos');
+      assert.equal(await page.locator('.west').getAttribute('aria-label'), 'Western US, Explore Seattle, WA, San Francisco, Point Lobos, Grand Teton');
+      assert.equal(await page.locator('.bahamas').getAttribute('aria-label'), 'Bahamas, View 4 photos');
       assert.equal(await page.locator('.map-print small, #capture-details').count(), 0);
       assert.equal(await page.locator('#pinboard-panel').isVisible(),false);
       const newPhotos = new Set();
@@ -94,7 +97,7 @@ for(const width of [390,1280]){
         ['west', { 'San Francisco': 5, 'Point Lobos': 5 }]
       ]) {
         await page.locator('.map-pin.' + region + ' .map-print').click();
-        assert.equal(await page.locator('.map-pin').count(), 3);
+        assert.equal(await page.locator('.map-pin').count(), region === 'west' ? 4 : 3);
         for (const [name, total] of Object.entries(stops)) {
           await page.locator('.map-pin[aria-label^="' + name + ',"] .map-print').click();
           const image = page.locator('#photo-viewer img');
@@ -110,7 +113,7 @@ for(const width of [390,1280]){
           await page.keyboard.press('Escape');
         }
         await page.click('#map-back');
-        assert.equal(await page.locator('.map-pin').count(), 7);
+        assert.equal(await page.locator('.map-pin').count(), 8);
       }
       assert.equal(newPhotos.size, 55);
       await page.locator('.map-pin.east .map-print').click();
@@ -122,6 +125,7 @@ for(const width of [390,1280]){
       assert.match(await tripCaption.textContent(), /Clouds over the bay/);
       await page.keyboard.press('Escape');
       for (const [place, folder, names] of [
+        ['Bahamas', 'bahamas', ['market', 'aquarium', 'tabby', 'marina']],
         ['Costa Rica', 'costa-rica', ['sunset', 'forest', 'road']],
         ['Africa', 'africa', ['valley', 'giraffe', 'elephants']]
       ]) {
@@ -138,6 +142,10 @@ for(const width of [390,1280]){
         await page.keyboard.press('Escape');
       }
       await page.locator('.map-pin.west .map-print').click();
+      await page.locator('.map-pin[aria-label="Grand Teton, View photo"] .map-print').click();
+      await page.locator('#photo-viewer img').evaluate(img => img.decode());
+      assert.equal(await tripCaption.textContent(), 'Grand Teton National Park, Wyoming · A skyline with no buildings');
+      await page.keyboard.press('Escape');
       await page.locator('.map-pin[aria-label="Seattle, WA, View 12 photos"] .map-print').click();
       const seen = new Set();
       for (let index = 1; index <= 12; index++) {
@@ -162,7 +170,7 @@ for(const width of [390,1280]){
       assert.match(await page.locator('#photo-viewer .caption').textContent(),/The best matcha in LA!/);
       await page.keyboard.press('ArrowRight');
       assert.match(await page.locator('#photo-viewer .caption').textContent(),/Doggies sunbathing/);
-      const livePins = new Set(['hoodie', 'baking', 'castle', 'stripes', 'lake', 'beach', 'concert']);
+      const livePins = new Set(['hoodie', 'baking', 'castle', 'stripes', 'lake', 'beach', 'concert', 'ride', 'sprinkles']);
       for (const caption of pinboard.slice(2)) {
         await page.keyboard.press('ArrowRight');
         const image = page.locator('#photo-viewer img');

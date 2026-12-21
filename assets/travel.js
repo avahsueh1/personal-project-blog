@@ -24,10 +24,12 @@ function createTravelMap(trips, openTrip) {
   // Resting centers of the paper prints, as fractions of the frame. The pins
   // themselves always use geographic coordinates, including after pan and zoom.
   const positions = {
-    west: [[.27, .265], [.17, .21]], europe: [[.421, .165], [.48, .145]],
-    'middle-east': [[.706, .216], [.81, .235]],
+    west: [[.263, .184], [.145, .165]], europe: [[.423, .16], [.61, .145]],
+    'middle-east': [[.706, .216], [.86, .235]],
+    bahamas: [[.405, .475], [.38, .26]],
     'central-america': [[.19, .685], [.135, .645]], south: [[.412, .803], [.375, .725]],
     middle: [[.65, .74], [.615, .675]], east: [[.895, .615], [.86, .70]],
+    seattle: [[.23, .29], [.19, .21]], tetons: [[.813, .21], [.74, .285]],
     northwest: [[.41, .21], [.72, .24]], 'upper-right': [[.83, .23], [.26, .24]],
     'lower-left': [[.22, .66], [.225, .645]], 'lower-right': [[.78, .78], [.775, .72]]
   };
@@ -51,10 +53,10 @@ function createTravelMap(trips, openTrip) {
       const anchor = map.latLngToContainerPoint(marker.getLatLng());
       const slot = pin.dataset.slot;
       let [left, top] = positions[slot][portrait ? 1 : 0];
-      // The wide layout has open water to the left of Seattle.
-      if (slot === 'west' && x > 2.2 * y) {
+      // The wide layout has open water to the left of the western US.
+      if (slot === 'west' && x > 2.12 * y) {
         left = .115;
-        if (y < 300) top = .2;
+        top = y < 300 ? .2 : .26;
       }
       if (slot === 'middle-east' && x > 2.2 * y) top = .19;
       if (portrait && !region && top > .5 && y < 445) top -= .03;
@@ -121,7 +123,7 @@ function createTravelMap(trips, openTrip) {
     const pin = marker.getElement();
     pin.dataset.slot = place.pin;
     const description = group ? 'Explore ' + [...items.keys()].map(trip => trip.name).join(', ')
-      : items[0].video ? 'Play video' : 'View ' + items.length + ' photos';
+      : items[0].video ? 'Play video' : items.length === 1 ? 'View photo' : 'View ' + items.length + ' photos';
     pin.setAttribute('aria-label', place.name + ', ' + description);
     function open() {
       if (!group) return openTrip(items);

@@ -14,11 +14,11 @@
   const nairobi = { name: 'Nairobi, Kenya', point: [-1.29, 36.82], pin: 'middle' };
   // Regional anchor only. The three stills have no GPS tags.
   const africa = { name: 'Africa', point: [7, 15], pin: 'south' };
-  const westCoast = {
-    name: 'West Coast', pin: 'west', point: [42, -124], center: [42, -122.3],
-    span: 15, latitudeSpan: 15.5, cover: 'assets/gallery/california/pines.jpg'
+  const westernUS = {
+    name: 'Western US', pin: 'west', point: [42, -118], center: [42, -120.6],
+    span: 26, latitudeSpan: 17, cover: 'assets/gallery/california/pines.jpg'
   };
-  const seattle = { name: 'Seattle, WA', point: [47.61, -122.33], pin: 'upper-right', region: westCoast };
+  const seattle = { name: 'Seattle, WA', point: [47.61, -122.33], pin: 'seattle', region: westernUS };
   const seattlePhotos = [
     ['lake', 'Down to the lake', 'Wooden steps lead to blue water framed by golden leaves and hills.'],
     ['dock', 'End of the dock', 'A wooden dock stretches into a still lake below forested hills.'],
@@ -47,19 +47,28 @@
   const featured = [
     ...seattlePhotos,
     // Confirmed stops for the California trip. The originals had no GPS tags.
-    ...album('california', 'San Francisco', [37.775, -122.42], 'lower-left', westCoast, [
+    ...album('california', 'San Francisco', [37.775, -122.42], 'lower-left', westernUS, [
       ['pastels', 'A whole block of pastels', 'Pink, blue and cream bay windows above a sunny street corner.'],
       ['waterfront', 'Fog rolling in', 'A bank of fog drifts over the hills across the bay from a white pier building.'],
       ['taylor', 'Around the corner', 'A Taylor Street sign beside the curved windows of a green corner building.'],
       ['downtown', 'Down the hill we go', 'A sloping street leads toward a brown brick building framed by downtown towers.'],
       ['skyline', 'Old meets new', 'The rounded glass Salesforce Tower rises behind a white Art Deco skyscraper.']
     ]),
-    ...album('california', 'Point Lobos', [36.52, -121.94], 'lower-right', westCoast, [
+    ...album('california', 'Point Lobos', [36.52, -121.94], 'lower-right', westernUS, [
       ['cove', 'A tiny slice of beach', 'A sandy pocket of shoreline tucked between gray cliffs and turquoise water.'],
       ['kelp', 'Kelp in the current', 'Long strands of kelp drift through deep blue water around a sunlit rock.'],
       ['headlands', 'A blanket of fog', 'Low clouds settle on the forested headlands above the Pacific.'],
       ['arch', 'A window in the rocks', 'A small arch opens onto green water beneath the trees at the edge of the cove.'],
       ['pines', 'Peeking through the pines', 'Pine branches frame the emerald water below the cliff.']
+    ]),
+    ...album('wyoming', 'Grand Teton', [43.76, -110.68], 'tetons', westernUS, [
+      ['tetons', 'A skyline with no buildings', 'A panorama of the jagged Teton Range above a grassy valley and a band of evergreens.', 'Grand Teton National Park, Wyoming']
+    ]),
+    ...album('bahamas', 'Bahamas', [25.06, -77.34], 'bahamas', null, [
+      ['market', 'Meet me at the Straw Market', 'Pedestrians cross toward the colorful entrance of the Nassau Straw Market.'],
+      ['aquarium', 'A window underwater', 'Fish swim in blue light beyond a rock arch in an aquarium.'],
+      ['tabby', 'The marina manager', 'A gray tabby lounges on a table against a pink evening sky.'],
+      ['marina', 'Last light at the marina', 'The sun dips behind waterfront buildings and a boat moored in still water.']
     ]),
     ...album('iceland', 'Iceland', [64.9, -18.6], 'northwest', europe, [
       ['falls', 'Into the mist', 'White water tumbles into a narrow gorge filled with spray.'],
@@ -196,87 +205,11 @@
       position: '50% 87%'
     },
     {
-      src: 'assets/gallery/pinboard/sunset.jpg',
+      src: 'assets/gallery/pinboard/hibiscus.jpg',
       category: 'Everyday',
-      caption: 'Goodnight, sunshine!',
-      alt: 'The setting sun makes an orange path across the waves and wet sand.',
+      caption: 'A pop of pink',
+      alt: 'Sunlight catches the pink center of a white hibiscus.',
       ratio: .8
-    },
-    {
-      src: 'assets/gallery/pinboard/hoodie.jpg',
-      motion: 'assets/gallery/pinboard/hoodie.mp4',
-      category: 'Dogs',
-      caption: 'Hoodie hitchhiker',
-      alt: 'A tiny tan dog peeks out from the back of a gray hoodie.',
-      ratio: 0.85
-    },
-    {
-      src: 'assets/gallery/pinboard/bear.jpg',
-      category: 'Everyday',
-      caption: 'A sunbeam for teddy',
-      alt: 'A blue stuffed bear lies in a sliver of sunlight on the bed.',
-      ratio: 0.83
-    },
-    {
-      src: 'assets/gallery/pinboard/baking.jpg',
-      motion: 'assets/gallery/pinboard/baking.mp4',
-      category: 'Friends',
-      caption: 'Two cooks, one mess',
-      alt: 'Two friends pause behind a kitchen counter covered in baking ingredients.',
-      ratio: 4 / 3
-    },
-    {
-      src: 'assets/gallery/pinboard/bonnets.jpg',
-      category: 'Dogs',
-      caption: 'Will pose for snacks',
-      alt: 'Two little dogs in patterned outfits and bonnets wait for a treat in the kitchen.',
-      ratio: 0.85,
-      position: '50% 90%'
-    },
-    {
-      src: 'assets/gallery/pinboard/camera.jpg',
-      category: 'Everyday',
-      caption: 'Camera in tow',
-      alt: 'A photographer with a camera strap pauses by green water beneath the trees.',
-      ratio: 0.82
-    },
-    {
-      src: 'assets/gallery/pinboard/snooze.jpg',
-      category: 'Dogs',
-      caption: 'Boop to snooze',
-      alt: 'A sleepy white pup rests on a fuzzy blanket, nose close to the camera.',
-      ratio: 1
-    },
-    {
-      src: 'assets/gallery/pinboard/castle.jpg',
-      motion: 'assets/gallery/pinboard/castle.mp4',
-      category: 'Friends',
-      caption: 'Castle crew',
-      alt: 'Four friends in front of a castle with blue spires.',
-      ratio: 0.79
-    },
-    {
-      src: 'assets/gallery/pinboard/kitten.jpg',
-      category: 'Everyday',
-      caption: 'A handful of trouble',
-      alt: 'A person cradles a tiny black and white kitten at night.',
-      ratio: 0.73
-    },
-    {
-      src: 'assets/gallery/pinboard/stripes.jpg',
-      motion: 'assets/gallery/pinboard/stripes.mp4',
-      category: 'Dogs',
-      caption: 'My weighted blanket',
-      alt: 'A tan dog in a striped shirt rests on a person lying on the floor.',
-      ratio: 0.8
-    },
-    {
-      src: 'assets/gallery/pinboard/table.jpg',
-      category: 'Family',
-      caption: 'Table for six, please!',
-      alt: 'Six people gathered around a restaurant table for a group selfie.',
-      ratio: 16 / 9,
-      wide: true
     },
     {
       src: 'assets/gallery/pinboard/blanket.jpg',
@@ -287,26 +220,49 @@
       position: '50% 40%'
     },
     {
-      src: 'assets/gallery/pinboard/lake.jpg',
-      motion: 'assets/gallery/pinboard/lake.mp4',
+      src: 'assets/gallery/pinboard/camera.jpg',
       category: 'Everyday',
-      caption: 'Saving you a spot',
-      alt: 'A visitor sits beside a blue mountain lake framed by evergreen branches.',
+      caption: 'Camera in tow',
+      alt: 'A photographer with a camera strap pauses by green water beneath the trees.',
+      ratio: 0.82
+    },
+    {
+      src: 'assets/gallery/pinboard/bear.jpg',
+      category: 'Everyday',
+      caption: 'A sunbeam for teddy',
+      alt: 'A blue stuffed bear lies in a sliver of sunlight on the bed.',
+      ratio: 0.83
+    },
+    {
+      src: 'assets/gallery/pinboard/hoodie.jpg',
+      motion: 'assets/gallery/pinboard/hoodie.mp4',
+      category: 'Dogs',
+      caption: 'Hoodie hitchhiker',
+      alt: 'A tiny tan dog peeks out from the back of a gray hoodie.',
+      ratio: 0.85
+    },
+    {
+      src: 'assets/gallery/pinboard/baking.jpg',
+      motion: 'assets/gallery/pinboard/baking.mp4',
+      category: 'Friends',
+      caption: 'Two cooks, one mess',
+      alt: 'Two friends pause behind a kitchen counter covered in baking ingredients.',
       ratio: 4 / 3
     },
     {
-      src: 'assets/gallery/pinboard/movie.jpg',
-      category: 'Dogs',
-      caption: 'My little movie date',
-      alt: 'A tan pup sits on a blanket in the glow of a movie playing on TV.',
-      ratio: .85
+      src: 'assets/gallery/pinboard/sunset.jpg',
+      category: 'Everyday',
+      caption: 'Goodnight, sunshine!',
+      alt: 'The setting sun makes an orange path across the waves and wet sand.',
+      ratio: .8
     },
     {
-      src: 'assets/gallery/pinboard/palms.jpg',
-      category: 'Friends',
-      caption: 'Three under the trees',
-      alt: 'Three friends lean in for a selfie under tall palm trees.',
-      ratio: 0.79
+      src: 'assets/gallery/pinboard/ride.jpg',
+      motion: 'assets/gallery/pinboard/ride.mp4',
+      category: 'Dogs',
+      caption: 'My ride’s here!',
+      alt: 'A tiny tan dog sits at the end of a driveway framed by purple flowers.',
+      ratio: .75
     },
     {
       src: 'assets/gallery/pinboard/cafe-cat.jpg',
@@ -316,6 +272,20 @@
       ratio: 0.8
     },
     {
+      src: 'assets/gallery/pinboard/glow.jpg',
+      category: 'Everyday',
+      caption: 'Found the good lighting',
+      alt: 'Warm light falls across a potted plant and a figure by a tall window.',
+      ratio: 0.73
+    },
+    {
+      src: 'assets/gallery/pinboard/movie.jpg',
+      category: 'Dogs',
+      caption: 'My little movie date',
+      alt: 'A tan pup sits on a blanket in the glow of a movie playing on TV.',
+      ratio: .85
+    },
+    {
       src: 'assets/gallery/pinboard/reflection.jpg',
       category: 'Everyday',
       caption: 'Seeing double',
@@ -323,11 +293,12 @@
       ratio: 0.76
     },
     {
-      src: 'assets/gallery/pinboard/glow.jpg',
-      category: 'Everyday',
-      caption: 'Found the good lighting',
-      alt: 'Warm light falls across a potted plant and a figure by a tall window.',
-      ratio: 0.73
+      src: 'assets/gallery/pinboard/castle.jpg',
+      motion: 'assets/gallery/pinboard/castle.mp4',
+      category: 'Friends',
+      caption: 'Castle crew',
+      alt: 'Four friends in front of a castle with blue spires.',
+      ratio: 0.79
     },
     {
       src: 'assets/gallery/pinboard/overalls.jpg',
@@ -337,12 +308,50 @@
       ratio: 0.9
     },
     {
-      src: 'assets/gallery/pinboard/beach.jpg',
-      motion: 'assets/gallery/pinboard/beach.mp4',
-      category: 'Friends',
-      caption: 'Best photobomb ever',
-      alt: 'A beach selfie with a friend in the background and waves at sunset.',
-      ratio: 0.74
+      src: 'assets/gallery/pinboard/table.jpg',
+      category: 'Family',
+      caption: 'Table for six, please!',
+      alt: 'Six people gathered around a restaurant table for a group selfie.',
+      ratio: 16 / 9,
+      wide: true
+    },
+    {
+      src: 'assets/gallery/pinboard/snooze.jpg',
+      category: 'Dogs',
+      caption: 'Boop to snooze',
+      alt: 'A sleepy white pup rests on a fuzzy blanket, nose close to the camera.',
+      ratio: 1
+    },
+    {
+      src: 'assets/gallery/pinboard/lake.jpg',
+      motion: 'assets/gallery/pinboard/lake.mp4',
+      category: 'Everyday',
+      caption: 'Saving you a spot',
+      alt: 'A visitor sits beside a blue mountain lake framed by evergreen branches.',
+      ratio: 4 / 3
+    },
+    {
+      src: 'assets/gallery/pinboard/stripes.jpg',
+      motion: 'assets/gallery/pinboard/stripes.mp4',
+      category: 'Dogs',
+      caption: 'My weighted blanket',
+      alt: 'A tan dog in a striped shirt rests on a person lying on the floor.',
+      ratio: 0.8
+    },
+    {
+      src: 'assets/gallery/pinboard/sprinkles.jpg',
+      motion: 'assets/gallery/pinboard/sprinkles.mp4',
+      category: 'Everyday',
+      caption: 'Extra sprinkles, please',
+      alt: 'A cupcake with rainbow sprinkles on a gingham tablecloth.',
+      ratio: 1
+    },
+    {
+      src: 'assets/gallery/pinboard/twilight.jpg',
+      category: 'Everyday',
+      caption: 'One more minute before dark',
+      alt: 'A tall palm is silhouetted against a blue twilight sky over the ocean.',
+      ratio: .75
     },
     {
       src: 'assets/gallery/pinboard/bottle.jpg',
@@ -352,11 +361,55 @@
       ratio: .82
     },
     {
+      src: 'assets/gallery/pinboard/pancakes.jpg',
+      category: 'Everyday',
+      caption: 'Pancakes, powdered sugar & matcha',
+      alt: 'A green mug of matcha sits beside powdered sugar pancakes on a wooden table.',
+      ratio: .75
+    },
+    {
+      src: 'assets/gallery/pinboard/palms.jpg',
+      category: 'Friends',
+      caption: 'Three under the trees',
+      alt: 'Three friends lean in for a selfie under tall palm trees.',
+      ratio: 0.79
+    },
+    {
+      src: 'assets/gallery/pinboard/kitten.jpg',
+      category: 'Everyday',
+      caption: 'A handful of trouble',
+      alt: 'A person cradles a tiny black and white kitten at night.',
+      ratio: 0.73
+    },
+    {
+      src: 'assets/gallery/pinboard/bonnets.jpg',
+      category: 'Dogs',
+      caption: 'Will pose for snacks',
+      alt: 'Two little dogs in patterned outfits and bonnets wait for a treat in the kitchen.',
+      ratio: 0.85,
+      position: '50% 90%'
+    },
+    {
       src: 'assets/gallery/pinboard/city.jpg',
       category: 'Everyday',
       caption: 'When the lights come on',
       alt: 'A downtown street at dusk with lit windows and a red crossing signal.',
       ratio: 0.75
+    },
+    {
+      src: 'assets/gallery/pinboard/solar.jpg',
+      category: 'Dogs',
+      caption: 'Solar powered',
+      alt: 'A little tan dog closes its eyes and stretches out in the sun.',
+      ratio: .85
+    },
+    {
+      src: 'assets/gallery/pinboard/beach.jpg',
+      motion: 'assets/gallery/pinboard/beach.mp4',
+      category: 'Friends',
+      caption: 'Best photobomb ever',
+      alt: 'A beach selfie with a friend in the background and waves at sunset.',
+      ratio: 0.74
     },
     {
       src: 'assets/gallery/pinboard/snuggles.jpg',
@@ -462,7 +515,8 @@
         movie.play().catch(() => {});
       }
     }
-    const label = inTrip && items.length > 1 ? (photo.location || photo.trip.name) + ' · ' + photo.caption : photo.caption;
+    const place = inTrip && (photo.location || (items.length > 1 && photo.trip.name));
+    const label = place ? place + ' · ' + photo.caption : photo.caption;
     frame.querySelector('.caption').replaceChildren(label, count);
     frame.querySelectorAll('[data-step]').forEach(button => button.disabled = items.length === 1);
     if (frame === film) {

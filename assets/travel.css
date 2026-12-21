@@ -80,6 +80,9 @@ main:has(#travel-panel:not([hidden])) .sketch { top: .05em; }
   --scale: 1;
 }
 .map-pin.west { --tilt: -6deg; --scale: 1.08; }
+.map-pin.bahamas { --tilt: -5deg; --scale: .87; }
+.map-pin.seattle { --tilt: -4deg; --scale: .92; }
+.map-pin.tetons { --tilt: 4deg; --scale: 1.1; }
 .map-pin.europe { --tilt: -3deg; --scale: .88; }
 .map-pin.middle-east { --tilt: 6deg; --scale: 1.12; }
 .map-pin.central-america { --tilt: 7deg; --scale: .93; }
@@ -112,6 +115,7 @@ main:has(#travel-panel:not([hidden])) .sketch { top: .05em; }
 }
 :is(.west, .europe, .lower-left, .upper-right).stack .map-print::before { transform: rotate(10deg); }
 #travel-map .map-print img { margin-bottom: 6px; width: 100%; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 25%; }
+#travel-map .tetons img { aspect-ratio: 2.16; }
 .map-count {
   position: absolute; top: 10px; right: 10px; min-width: 21px; padding-inline: .2rem;
   background: #38272acc; color: white; border-radius: 2rem; font: 700 .71rem/21px Manrope, sans-serif;
@@ -121,7 +125,7 @@ main:has(#travel-panel:not([hidden])) .sketch { top: .05em; }
 .map-pin:focus-visible .map-print { outline: 3px solid var(--accent); outline-offset: 4px; }
 .map-pin:is(:hover, :focus-visible) .map-print { color: var(--accent); transform: translate(-50%, -50%) translateY(-4px) rotate(0); }
 @media (prefers-reduced-motion: no-preference) { .map-print { transition: transform .2s ease-out; } }
-@container (aspect-ratio > 11/5) {
+@container (aspect-ratio > 2.12) {
   .map-actions { top: 60%; }
 }
 @container (height < 440px) {
@@ -134,19 +138,21 @@ main:has(#travel-panel:not([hidden])) .sketch { top: .05em; }
   #travel-map .map-print img { margin-bottom: 3px; }
 }
 @container (width < 620px) and (aspect-ratio < 6/5) {
-  .map-pin { --size: min(23.5cqw, 22cqh, 128px); }
-  .map-pin:is(.middle, .south, .central-america, .east) { --size: min(19.5cqw, 19cqh, 110px); }
+  .map-pin { --size: min(19.5cqw, 19cqh, 110px); }
   .regional .map-pin { --size: min(29cqw, 25cqh, 124px); }
   .map-pin::after { inset: 2px; box-shadow: 0 0 0 2px #a438622e; }
   .map-pin .map-print { padding: 3px 3px 5px; font-size: clamp(.84rem, 4cqw, 1.1rem); }
   .map-count { top: 6px; right: 6px; min-width: 18px; font: 700 .66rem/18px Manrope, sans-serif; }
+  .map-pin:is(.west, .europe, .middle-east) .map-count {
+    padding-inline: .21rem; font-size: min(3.1cqw, .66rem); line-height: 1.6; white-space: nowrap;
+  }
   #travel-map .map-print img { aspect-ratio: 1.65; }
   .compass { display: none; }
   .map-actions { top: auto; left: 50%; transform: translateX(-50%); bottom: 1.7rem; grid-auto-flow: column; }
   .map-actions button + button { border-top: none; border-left: 1px solid var(--line); }
   .atlas-label { display: none; }
   #map-back { top: .6rem; left: .6rem; }
-  .atlas:has(.upper-right) #map-back { left: auto; right: .6rem; }
+  .atlas:has(.upper-right, .seattle) #map-back { left: auto; right: .6rem; }
 }
 @container (width < 620px) and (aspect-ratio < 6/5) and (height < 445px) {
   .map-actions { bottom: 1.45rem; }

@@ -27,7 +27,7 @@ The Philippines and Costa Rica use country-level pins. The Costa Rica trip inclu
 
 The three Africa photos from `Photos-1-001 (1).zip` have no embedded GPS tags. Their shared map marker represents the continent. Keep them separate from the Nairobi clip.
 
-The West Coast cover opens Seattle and two California stops. The ten JPEGs from `Photos-1-001 (8).zip` had capture times but no GPS tags or place names. Ava confirmed San Francisco for the first five and Point Lobos for the last five. The pins represent the city and reserve.
+The Western US cover opens Seattle, two California stops and Grand Teton National Park in Wyoming. The ten JPEGs from `Photos-1-001 (8).zip` had capture times but no GPS tags or place names. Ava confirmed San Francisco for the first five and Point Lobos for the last five. The Wyoming panorama was identified by matching the peaks in adjacent photos. Its marker represents the park. The Bahamas album groups four photos from the same day around Nassau.
 
 The 45 photos from `Photos-1-001 (4).zip` use two regional covers. Europe opens Iceland, London and Paris. The Middle East opens Egypt, Jordan and Galilee. Each stop has its own viewer. The optional fourth field on an album entry gives a more specific place for the caption.
 
