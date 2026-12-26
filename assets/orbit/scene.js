@@ -8,6 +8,8 @@ precision highp int;
 uniform vec2 size, view, center;
 uniform float elapsed, radius, tide, arrival, mirror, ringAngle;
 uniform vec3 camera;
+// Optical center, relative focal length, homepage flag and western moon offset.
+uniform vec4 lens;
 uniform highp sampler2D grainMap;
 float sat(float x) { return clamp(x,0.,1.); }
 float sq(float x) { return x*x; }
@@ -138,16 +140,63 @@ vec3 meteor(vec2 uv){
   return vec3(.72,.85,1.)*(tail*(exp(-sq(across))+.15*exp(-across*.38))+core)
       *smoothstep(0.,.14,u)*(1.-smoothstep(.54,.98,u));
 }
+// A cold, crescent-lit moon beyond the western pass.
+vec3 crescent(vec3 sky,vec2 q){
+  vec2 p=q/.087;
+  float d=length(p);
+  if(d>3.)return sky;
+  vec3 light=normalize(vec3(.68,.35,-.68));
+  float edge=abs(d-1.), glow=sat(dot(p,light.xy)+.12);
+  vec3 ice=vec3(.43,.74,1.);
+  sky+=ice*(.045+.54*glow)*(exp(-edge*4.)*.44+exp(-edge*34.)*.63);
+  if(d>1.05)return sky;
+  vec3 n=vec3(p,sqrt(max(0.,1.-d*d)));
+  float maria=fbm(n.xy*4.8+n.z*1.7);
+  float rock=.44+.77*maria+.26*noise(n.xy*67.);
+  vec3 ground=vec3(.035,.046,.116)+vec3(.82,.91,1.)*sqrt(sat(dot(n,light)+.045))*rock;
+  ground+=ice*pow(1.-n.z,3.)*(.18+glow);
+  float aa=12./(size.y*lens.y);
+  return mix(ground,sky,smoothstep(1.-aa,1.+aa,d));
+}
+// Several folds of light share a slowly drifting curtain of vertical rays.
+vec3 aurora(vec2 p){
+  float t=.071*elapsed;
+  float u=p.x+.09*p.y+.044*sin(8.*p.x-t)+.014*sin(29.*p.x-1.4*t);
+  float fold=.09*sin(3.3*u+t)+.046*sin(7.5*u+1.7*t)+.025*sin(17.*u-t)+.017*noise(vec2(u*32.,t));
+  float edge=.75+fold-.32*smoothstep(.52,1.46,p.x);
+  float y=p.y-edge;
+  if(y<-.14||y>.48)return vec3(0.);
+  float rays=noise(vec2(u*172.+t,t))*.42+noise(vec2(u*46.,t))*.58;
+  float density=noise(vec2(u*5.6,t*.68));
+  float curtain=smoothstep(-.014,.016,y)*exp(-max(0.,y)*10.);
+  float ribbon=exp(-abs(y+.061+.032*sin(11.*u+t))*34.);
+  vec3 light=mix(vec3(.18,.84,.77),vec3(.39,.19,.96),smoothstep(-.035,.165,y));
+  return light*(.68*curtain+.22*ribbon+.12*exp(-7.*abs(y)))
+    *(.24+1.38*rays*rays)*(.23+1.02*density)*smoothstep(-.43,.4,p.x);
+}
 vec3 sky(vec2 st,float height){
   vec2 p=(st*size-center)/radius;
-  vec2 uv=(st-.5)*size/size.y+.012*view+vec2(.003*elapsed,tide-.343);
+  // The sky extends beyond the viewport. Looking around reveals new directions
+  // in the same star field, including in the reflected pass.
+  st.x=.5+(st.x-lens.x)/lens.y;
+  height/=lens.y;
+  st.y=mix(st.y,.343+height,lens.z);
+  vec2 uv=(st-.5)*size/size.y+.012*view+vec2(.003*elapsed,(tide-.343)*(1.-lens.z));
   float band=exp(-3.5*abs(uv.y-uv.x*.38-.025));
   float cloud=fbm(uv*4.5+1.5*fbm(uv*3.4));
   float haze=band*pow(cloud,3.);
   vec3 color=vec3(.009,.014,.034)+dusk*(.028+sq(cloud)*.21)+vec3(.16,.18,.41)*haze;
+  if(lens.z>0.){
+    float high=smoothstep(.52,.84,height);
+    float east=smoothstep(.86,1.17,st.x);
+    if(max(high,east)>0.)color+=aurora(vec2(st.x,height))*max(high,east);
+    float dust=exp(-sq((height-.68-.29*st.x+.18*(cloud-.5))/.125));
+    color+=vec3(.34,.27,.64)*dust*cloud*cloud*high;
+  }
   color+=vec3(.86,.91,1.)*(stars(uv,31.,12.)+stars(turn(.74)*uv,73.,14.)*.50+stars(turn(.47)*uv,129.,13.)*.28);
   float x=st.x*size.x/size.y;
   color+=meteor(vec2(x,height));
+  if(lens.z>0.&&st.x<.18)color=crescent(color,vec2(x+lens.w*size.x/size.y,height-.283));
   float phase=elapsed*.207+.05, z=sin(phase), mx=-1.48*cos(phase);
   vec2 satellite=p-vec2(mx,.55*z+.29+.07*mx);
   if(z<0.)color=moon(color,satellite,z);
@@ -169,8 +218,9 @@ vec3 sky(vec2 st,float height){
 vec3 water(vec2 st,float depth){
   // Project swells onto the sea plane. The reflection comes from a second
   // camera pass, so even the closest cliffs and the moon move with the waves.
-  float z=camera.z/(depth+.005);
-  vec2 surface=camera.xy+z*vec2((st.x-.5)*size.x/size.y,1.);
+  float z=camera.z*lens.y/(depth+.005);
+  float across=(st.x-lens.x)/lens.y;
+  vec2 surface=camera.xy+z*vec2(across*size.x/size.y,1.);
   float t=elapsed;
   float swell=noise(surface*vec2(1.5,7.)+vec2(.27*t,.43*t))-.50;
   float chop=noise(surface*vec2(6.,26.)+vec2(-.49*t,.82*t)+1.8*swell)-.5;
@@ -183,11 +233,20 @@ vec3 water(vec2 st,float depth){
   vec3 reflection=texture(reflectionMap,sampleAt).rgb;
   vec3 sea=mix(vec3(.057,.089,.192),vec3(.009,.019,.048),strength);
   vec3 color=sea+reflection*(.81-.32*strength+.16*wave);
-  float glitter=exp(-sq((st.x-.55+.037*chop)/(.032+.29*depth)));
+  float glitter=exp(-sq((across-.05+.037*chop)/(.032+.29*depth)));
   color+=vec3(1.,.65,.58)*glitter*(.35+strength)*smoothstep(.12,.39,wave+.41*detail);
   color+=vec3(.23,.31,.55)*smoothstep(.24,.50,wave+.36*detail)*(.32+.53*strength);
   color+=vec3(.027,.041,.073)*wave;
-  return color*(1.-.61*smoothstep(.10,.4,depth));
+  color*=1.-.61*smoothstep(.10,.4,depth);
+  // Shallow water lights up on the crests, using the same waves as the reflection.
+  if(lens.z>0.&&depth>.215*lens.y){
+    float nearShore=smoothstep(.215,.48,depth/lens.y);
+    float foam=smoothstep(.095,.34,wave+.35*detail);
+    float shoal=noise(surface*vec2(4.,9.)+.22*swell+.02*t);
+    float glints=smoothstep(.64,.94,noise(surface*vec2(188.,247.)+.14*t));
+    color+=nearShore*(.23+.77*shoal)*(.17+foam+1.45*glints*foam)*vec3(.15,.51,.77);
+  }
+  return color;
 }
 
 void main(){
@@ -212,7 +271,7 @@ void main(){
   faceNormal=normalize(vec3(n.x*1.77778/terrainScale.x,n.y,(1.-abs(n.x)-abs(n.y))/terrainScale.y));
   vec3 delta=world-camera;
   delta.z=world.z*mirror-camera.z;
-  vec2 pos=delta.xz*vec2(size.y/size.x,1.)/delta.y+vec2(.5,tide);
+  vec2 pos=delta.xz*vec2(size.y/size.x,1.)*lens.y/delta.y+vec2(lens.x,tide);
   gl_Position=vec4(pos*2.-1.,1.-.43/delta.y,1.)*delta.y;
 }`;
 const stone = `
@@ -243,6 +302,22 @@ void main(){
   col+=vec3(.21,.12,.10)*warmth*pow(lit,3.)*rim;
   float distanceFade=smoothstep(.80,4.6,world.y);
   col*=mix(.19,1.,distanceFade);
+  if(lens.z>0.){
+    // Cold skylight along the outer mountain ridges.
+    float outer=smoothstep(.40,.72,abs(x-.5));
+    col+=outer*(.08+.92*lit)*vec3(.085,.14,.24)*(.38+.62*frost);
+    // Tiny clusters of warm light on the low slopes, also drawn in the mirror.
+    float shore=1.-smoothstep(.012,.058,h);
+    if(shore>0.&&world.y<5.){
+      vec2 site=world.xy*vec2(6.,13.)+world.z*vec2(3.,9.);
+      float cluster=smoothstep(.49,.76,noise(site*.53));
+      vec2 cells=site*8.;
+      float lamp=smoothstep(.67,.90,noise(floor(cells)));
+      float d=length(fract(cells)-.5);
+      float strength=shore*cluster*lamp*smoothstep(.24,.51,abs(x-.5));
+      col+=vec3(1.,.67,.37)*strength*(1.8*exp(-sq(7.*d))+.22*exp(-sq(2.6*d)));
+    }
+  }
   frag=vec4(col+film(gl_FragCoord.xy)*.012,1.);
 }`;
 
@@ -282,6 +357,59 @@ function unpackTerrain({cols,rows,depths,vertices}) {
     points[5*i+4]=bytes[4*i+3]*2/255-1;
   }
   return points;
+}
+
+// Replace the flat margins beyond the original shot with two mountain passes.
+// The existing grid and its ridged noise continue through the new silhouettes.
+// Each crest stores horizontal position, height, half-width and depth fraction.
+const passes=[
+  [[-.83,.26,.12,.48],[-.62,.14,.08,.41],[.60,.17,.09,.46],[.86,.27,.12,.43]],
+  [[-.87,.29,.09,.61],[-.77,.19,.06,.41],[-.57,.16,.07,.40],
+   [.60,.22,.07,.55],[.654,.32,.065,.48],[.692,.384,.092,.55],
+   [.751,.31,.058,.33],[.82,.21,.072,.56]],
+  [[-.81,.19,.086,.62],[-.577,.19,.08,.53],[.58,.17,.10,.48],[.77,.13,.082,.60]],
+  [[-.83,.10,.06,.38],[-.69,.054,.048,.66],[.71,.068,.041,.44],[.83,.11,.074,.58]]
+];
+function extendTerrain({cols,rows},points){
+  for(let layer=0;layer<passes.length;layer++){
+    const start=layer*cols*rows*5;
+    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+      const i=start+5*(row*cols+col), depth=points[i+1];
+      const u=points[i]/depth;
+      if(Math.abs(u)<=.475)continue;
+      // Redistribute the wide border cells for more detail on the outer peaks.
+      const x=Math.sign(u)*(.475+(Math.abs(u)-.475)*.61);
+      const t=row/(rows-1), rough=points[i+3]*.014+points[i+4]*.009;
+      // Sample the fine ridges from the interior cliffs, removing their
+      // broad profile so the new peaks have their own silhouette.
+      const inner=col<cols/2?col+49:col-49;
+      const j=5*((2*rows+row)*cols+inner);
+      const erosion=(points[j+2]-.5*(points[j-18]+points[j+22]))/points[j+1];
+      const warp=.013*Math.sin(13*t+22*x+layer)+.006*Math.sin(29*t-79*x);
+      let height=0;
+      for(const [peak,h,width,crest] of passes[layer]){
+        const dx=(x-peak+warp+rough*.52+.06*(t-crest))/width;
+        const dz=(t-crest)/.39;
+        height=Math.max(height,h*Math.exp(-1.12*Math.pow(dx*dx+dz*dz,.59)));
+      }
+      const blend=Math.min(1,(Math.abs(x)-.475)/.14);
+      const edge=Math.max(0,Math.abs(t-.5)-.35);
+      const rock=Math.max(-.009,height+Math.min(1,height*9)*(rough+1.3*erosion)-.02-16*edge*edge);
+      points[i]=x*depth;
+      points[i+2]+=(rock*depth-points[i+2])*blend*blend*(3-2*blend);
+    }
+    // Encode the normals of the new slopes just like the original Blender mesh.
+    for(let row=1;row<rows-1;row++)for(let col=1;col<cols-1;col++){
+      const i=start+5*(row*cols+col);
+      if(Math.abs(points[i])<=.475*points[i+1])continue;
+      const near=i-5*cols, far=i+5*cols;
+      const dx=(points[i+7]-points[i-3])/(points[i+5]-points[i-5]);
+      const dy=(points[far+2]-points[near+2]-dx*(points[far]-points[near]))/(points[far+1]-points[near+1]);
+      const norm=1+Math.abs(dx/1.77778)+Math.abs(dy);
+      points[i+3]=-dx/1.77778/norm;
+      points[i+4]=-dy/norm;
+    }
+  }
 }
 
 function connectTerrain({cols,rows,depths},points) {
@@ -327,7 +455,7 @@ function createScene(canvas, destination) {
     gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
     const uniforms={};
-    for(const name of ['view','center','size','elapsed','radius','terrainScale','tide','camera','mirror','arrival','ringAngle']) {
+    for(const name of ['view','center','size','elapsed','radius','terrainScale','tide','camera','lens','mirror','arrival','ringAngle']) {
       uniforms[name]=gl.getUniformLocation(p,name);
     }
     gl.useProgram(p);
@@ -340,6 +468,7 @@ function createScene(canvas, destination) {
   const vao=gl.createVertexArray();
   gl.bindVertexArray(vao);
   const vertices=unpackTerrain(rig);
+  if(!vista)extendTerrain(rig,vertices);
   const indices=connectTerrain(rig,vertices);
   const count=indices.length;
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
@@ -402,32 +531,50 @@ function createScene(canvas, destination) {
     const narrow=viewportWidth/viewportHeight<.95?1:0;
     const [cx,cy,cz]=sampleFlight(rig,time);
     const compress=vista ? vista.relief : (narrow ? .72 : 1);
-    // Restrict the actual camera travel on small screens, never the pins.
+    // Near the center, keep the quick lateral movement. Toward an edge,
+    // open the field of view and shift the frustum toward the pointer.
+    const wide=viewportWidth>=960&&viewportHeight>=640&&viewportWidth>=viewportHeight;
+    const range=wide ? 1.8 : 1;
+    // A resize can leave the last desktop pointer target active on a phone.
+    pan=Math.max(-range,Math.min(range,pan));
+    tilt=Math.max(-range,Math.min(range,tilt));
+    const look=v=>vista ? 0 : v/range;
+    const horizontal=look(pan), vertical=look(tilt);
+    const side=horizontal*horizontal, up=Math.max(0,vertical)**2, down=Math.min(0,vertical)**2;
+    const extent=1-(1-side)*(1-up-down);
+    const focal=1-(wide ? .25 : .18)*extent;
+    const axis=.5-(wide ? .155 : narrow ? .065 : .10)*horizontal*(.2+.8*side);
     const travel=Math.min(1,Math.max(.25,(viewportWidth-210)/360));
-    const x=(cx*Math.min(1,aspect/1.36)+pan*.127*Math.min(1,aspect))*travel
+    const x=(cx*Math.min(1,aspect/1.36)+pan*.127*Math.min(1,aspect)/(1+1.45*side))*travel
       + (vista ? vista.side*Math.min(1,aspect/3) : 0);
-    const z=cz+.039*tilt;
+    const reach=wide?1:Math.min(.76,Math.max(.38,(viewportHeight-250)/380));
+    const z=cz+.039*tilt*(1-Math.abs(vertical))+reach*(.32*down-.125*up);
     // Raise the horizon a little in short windows to clear the bottom controls.
     const lift=.045*smooth(Math.min(1,Math.max(0,(410-viewportHeight)/90)));
-    const tide=(vista ? vista.horizon : .343+.044*intro+lift)+.009*Math.sin(.54*(time-rig.intro))-.015*tilt;
+    const restTide=(vista ? vista.horizon : .343+.044*intro+lift)+.009*Math.sin(.54*(time-rig.intro));
+    const tide=restTide-.015*tilt*(1-Math.abs(vertical))+reach*(.148*down-.146*up);
     // Interpolate the destination composition so the menu and heading stay clear of the rings.
     const blend=vista ? smooth(Math.max(0,Math.min(1,(800-viewportWidth)/340))) : 0;
     const planet=i=>vista.planet[i]*(1-blend)+vista.compact[i]*blend;
     const yScreen=(vista ? planet(1) : .693-.09*narrow-.042*intro)+.009*Math.sin(.31*time);
     const xScreen=(vista ? planet(0) : .716-.176*narrow+.036*intro)-.009*Math.sin(.41*time);
-    const r=(vista ? Math.min(w*.2,h*planet(2)) : Math.min(w*(.174+.121*narrow),h*(.222-.063*narrow)))*(1-.19*intro+.027*Math.sin(.48*time));
+    // The distant planet drifts less than the peaks as it approaches the heading.
+    const planetX=axis+focal*(xScreen-.5)+(wide ? .095 : .073)*Math.max(0,horizontal)**3;
+    const r=focal*(vista ? Math.min(w*.2,h*planet(2)) : Math.min(w*(.174+.121*narrow),h*(.222-.063*narrow)))*(1-.19*intro+.027*Math.sin(.48*time));
     function use({p,uniforms:u},mirror){
       gl.useProgram(p);
       gl.uniform2f(u.size,w,h);
       gl.uniform2f(u.view,pan,tilt);
       gl.uniform3f(u.camera,x,cy,z);
+      gl.uniform4f(u.lens,axis,focal,vista?0:1,wide ? .225 : .095);
       gl.uniform1f(u.tide,tide);
       gl.uniform1f(u.elapsed,time);
       gl.uniform1f(u.radius,r);
       gl.uniform2f(u.terrainScale,aspect,compress);
       gl.uniform1f(u.arrival,intro);
       gl.uniform1f(u.ringAngle,vista ? vista.bank : 0);
-      gl.uniform2f(u.center,w*xScreen-.119*r*pan,h*yScreen-.094*r*tilt);
+      gl.uniform2f(u.center,w*planetX-.119*r*pan,
+        h*(vista ? yScreen : tide+focal*(yScreen-restTide))-.094*r*tilt);
       gl.uniform1f(u.mirror,mirror);
     }
 
@@ -463,7 +610,7 @@ function createScene(canvas, destination) {
     // HTML measures Y from the top. Return fractions independent of GPU scale.
     function project([px,depth,pz]){
       const distance=depth-cy;
-      return [.5+(px-x/aspect)/distance,1-tide-(pz*compress-z)/distance];
+      return [axis+focal*(px-x/aspect)/distance,1-tide-focal*(pz*compress-z)/distance];
     }
     const [fjord,inlet]=narrow?portraitChannel:wideChannel;
     return {summit:project(summit),ridge:project(ridge),fjord:project(fjord),inlet:project(inlet)};
