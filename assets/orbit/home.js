@@ -12,6 +12,7 @@
   let draw, frameCount = 0, interval = 0, resolution = 1;
   let width = 0, height = 0;
   let pressedPin = null;
+  let mouseLook = false;
 
   function setControl(button, active, label) {
     button.classList.toggle('switched', active);
@@ -68,7 +69,7 @@
     }
     if (!paused && pressedPin === null) {
       const step = Math.min(.085, dt);
-      const k = 1 - Math.exp(-step * 5.6);
+      const k = 1 - Math.exp(-step * (mouseLook ? 12 : 5.6));
       time += step;
       x += (targetX - x) * k;
       y += (targetY - y) * k;
@@ -105,11 +106,24 @@
     requestFrame();
   }
 
+  // Magnify small movements near the center. The linear part keeps the camera
+  // moving near the edges without pushing the landmarks out of the frame.
+  function mouseAxis(value, range) {
+    return range * (.7 * value + .3 * Math.tanh(5 * value));
+  }
+
   coast.addEventListener('pointermove', event => {
     if (paused || offscreen) return;
     const bounds = coast.getBoundingClientRect();
     targetX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
     targetY = 1 - (event.clientY - bounds.top) / bounds.height * 2;
+    mouseLook = event.pointerType === 'mouse';
+    if (mouseLook) {
+      // Short and portrait layouts have less room around the four links.
+      const range = bounds.width >= 960 && bounds.height >= 640 && bounds.width >= bounds.height ? 1.8 : 1;
+      targetX = mouseAxis(targetX, range);
+      targetY = mouseAxis(targetY, range);
+    }
   }, { passive: true });
   const center = () => { targetX = targetY = 0; };
   // Keep the scene and the link together during a press, so a moving target

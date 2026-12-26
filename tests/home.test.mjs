@@ -1,5 +1,6 @@
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -24,6 +25,46 @@ const cases = [
   { width: 844, height: 390, art: 'wide' },
   { width: 568, height: 320, art: 'wide' },
 ];
+
+test('Small mouse movements shift the landscape and corner movements keep links visible', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  t.after(() => page.close());
+  await localFiles(page);
+  // Hold the flight at its resting pose to measure only the mouse movement.
+  const scene = await readFile('assets/orbit/scene.js', 'utf8');
+  await page.route('**/assets/orbit/scene.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: scene + `
+      const createScene = window.createOrbitScene;
+      window.createOrbitScene = canvas => {
+        const draw = createScene(canvas);
+        return draw && ((time, ...view) => draw(window.orbitRig.intro, ...view));
+      };`
+  }));
+  await page.goto('https://portfolio.test/');
+  if (!await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+    return t.skip('The still landscape has no camera');
+  }
+  await page.locator('#orbit').waitFor({ state: 'visible', timeout: 5000 });
+  const dot = page.locator('.inlet .landmark-dot');
+  const start = await dot.boundingBox();
+  await page.mouse.move(738, 468);
+  await page.waitForFunction(({ x, y }) => {
+    const rect = document.querySelector('.inlet .landmark-dot').getBoundingClientRect();
+    return x - rect.x > 5 && y - rect.y > 4;
+  }, start, { timeout: 4000 });
+  for (const side of [-1, 1]) {
+    await page.mouse.move(720 + side * 719, 450 + side * 449);
+    await page.waitForFunction(({ x, y, side }) => {
+      const rect = document.querySelector('.inlet .landmark-dot').getBoundingClientRect();
+      return (x - rect.x) * side > 100 && (y - rect.y) * side > 54;
+    }, { ...start, side }, { timeout: 4000 });
+    for (const label of await page.locator('.landmark-sign').all()) {
+      const box = await label.boundingBox();
+      assert.ok(box.x > 0 && box.y > 0 && box.x + box.width < 1440 && box.y + box.height < 900);
+    }
+  }
+});
 
 for (const { width, height, art } of cases) {
   test(`Landscape and menu at ${width}×${height}`, async t => {
