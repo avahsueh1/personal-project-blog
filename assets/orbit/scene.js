@@ -34,7 +34,7 @@ out vec2 coords;
 void main(){
   vec2 p = vec2((gl_VertexID<<1)&2,gl_VertexID&2);
   coords=p;
-  gl_Position = vec4(p*2.-1.,0.,1.);
+  gl_Position = vec4(p*2.-1.,1.,1.);
 }`;
 const night = `
 in vec2 coords;
@@ -60,6 +60,7 @@ float stars(vec2 p, float scale, float rare) {
 // A planet, its atmosphere and the oblique rings share one light direction.
 // Intersect the ring plane on both sides of the sphere for correct occultation.
 vec3 saturn(vec3 sky, vec2 p) {
+  if(dot(p,p)>6.76)return sky;
   float incline=.34+.072*view.x+.069*sin(elapsed*.29)-.17*arrival+ringAngle;
   float tilt=.236+.053*view.y+.056*sin(elapsed*.39)+.105*arrival;
   vec2 q=turn(-incline)*p;
@@ -254,8 +255,7 @@ void main(){
   if(mirror<0.)st.y=2.*tide-st.y;
   float height=st.y-tide;
   vec3 color;
-  if(height>=0.) color=sky(st,height);
-  else if(mirror<0.) discard;
+  if(height>=0.||mirror<0.) color=sky(st,max(0.,height));
   else color=water(st,-height);
   frag=vec4(color+film(gl_FragCoord.xy)*.016,1.);
 }`;
@@ -329,7 +329,9 @@ function sampleFlight({track,rate,intro},time) {
   const frame=raw<first?raw:first+(raw-first)%period;
   const base=Math.floor(frame), f=frame-base;
   const index=n=>n>=track.length?first+n-track.length:Math.max(0,n);
-  const a=track[base===first?track.length-1:index(base-1)], b=track[base];
+  // On the first approach, match the incoming slope of the descent. Only
+  // subsequent laps arrive from the last sample of the figure eight.
+  const a=track[base===first&&raw>=track.length?track.length-1:index(base-1)], b=track[base];
   const c=track[index(base+1)], d=track[index(base+2)];
   return b.map((v,i)=>{
     const v0=(c[i]-a[i])*.5, v1=(d[i]-v)*.5;
@@ -416,7 +418,8 @@ function connectTerrain({cols,rows,depths},points) {
   const indices=new Uint16Array((cols-1)*(rows-1)*6*depths.length);
   let count=0;
   const dry=i=>points[5*i+2]>0;
-  for(let layer=0;layer<depths.length;layer++){
+  // The nearest slopes occlude much of the far shore in both passes.
+  for(let layer=depths.length-1;layer>=0;layer--){
     for(let j=0;j<rows-1;j++){
       for(let i=0;i<cols-1;i++){
         const a=(layer*rows+j)*cols+i,b=a+cols;
@@ -465,6 +468,8 @@ function createScene(canvas, destination) {
   }
   const sky=program(screen,night);
   const land=program(mountains,stone);
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
   const vao=gl.createVertexArray();
   gl.bindVertexArray(vao);
   const vertices=unpackTerrain(rig);
@@ -580,15 +585,13 @@ function createScene(canvas, destination) {
 
     function pass(mirror){
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.disable(gl.DEPTH_TEST);
-      gl.bindVertexArray(null);
-      use(sky,mirror);
-      gl.drawArrays(gl.TRIANGLES,0,3);
-      gl.enable(gl.DEPTH_TEST);
       gl.bindVertexArray(vao);
       use(land,mirror);
       gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
       gl.bindVertexArray(null);
+      // Shade the sky and water only in pixels left open by the terrain.
+      use(sky,mirror);
+      gl.drawArrays(gl.TRIANGLES,0,3);
     }
     // Ripples soften small details, so only render the area of the reflection
     // visible below the horizon and use a smaller texture for that pass.
