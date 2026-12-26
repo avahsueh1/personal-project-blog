@@ -73,6 +73,7 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
   translate: 0 -50%;
   white-space: nowrap;
   color: white;
+  text-shadow: 0 1px 5px #050617b0, 0 0 24px #0506178c;
 }
 .coast-title h1 {
   font: 500 min(7.45vw, 13.2dvh)/1.1 Manrope, sans-serif;

@@ -53,6 +53,18 @@ test('Small mouse movements shift the landscape and corner movements keep links 
     const rect = document.querySelector('.inlet .landmark-dot').getBoundingClientRect();
     return x - rect.x > 5 && y - rect.y > 4;
   }, start, { timeout: 4000 });
+  // The two channel lights are at the same depth. Their midpoint measures
+  // camera travel, while their separation measures the widened field of view.
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+    await page.mouse.move(720 + dx * 719, 450 + dy * 449);
+    await page.waitForFunction(({ dx, dy }) => {
+      const point = selector => document.querySelector(selector + ' .landmark-dot').getBoundingClientRect();
+      const left = point('.fjord'), right = point('.inlet');
+      const center = (left.x + right.x) / 2 + left.width / 2;
+      const moved = dx ? dx * (720 - center) > 200 : dy * (537 - point('.summit').y) > 40;
+      return moved && right.x - left.x < 1440 * .25;
+    }, { dx, dy }, { timeout: 5000 });
+  }
   for (const side of [-1, 1]) {
     await page.mouse.move(720 + side * 719, 450 + side * 449);
     await page.waitForFunction(({ x, y, side }) => {
