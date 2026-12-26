@@ -26,6 +26,45 @@ const cases = [
   { width: 568, height: 320, art: 'wide' },
 ];
 
+test('Camera eases through a reversal and clears momentum on replay', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  t.after(() => page.close());
+  await localFiles(page);
+  // Use a fixed clock and record the real camera inputs independently of GPU speed.
+  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
+  await page.route('**/assets/orbit/scene.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `
+      window.samples = [];
+      window.createOrbitScene = () => (time, x, y) => {
+        samples.push({ time, x, y });
+        return { summit: [.25,.6], ridge: [.75,.6], fjord: [.35,.8], inlet: [.65,.8] };
+      };`
+  }));
+  await page.goto('https://portfolio.test/');
+  await page.clock.runFor(64);
+  await page.mouse.move(1430, 450);
+  await page.clock.runFor(800);
+  const right = await page.evaluate(() => samples.at(-1).x);
+  assert.ok(right > 1.75);
+  await page.evaluate(() => { samples.length = 0; });
+  await page.mouse.move(10, 450);
+  await page.clock.runFor(800);
+  const path = await page.evaluate(() => samples.map(s => s.x));
+  const steps = path.map((x, i) => (i ? path[i - 1] : right) - x);
+  assert.ok(steps[0] < .1 && steps[2] > steps[0], 'accelerate gradually');
+  assert.ok(steps.every(d => d >= -1e-6 && d < .3), 'no snap or bounce');
+  assert.ok(Math.abs(path.at(-1) + right) < .001, 'retain full travel');
+  await page.mouse.move(980, 90);
+  await page.clock.runFor(48);
+  await page.getByRole('button', { name: 'Replay flight' }).dispatchEvent('click');
+  await page.clock.runFor(80);
+  const last = await page.evaluate(() => samples.at(-1));
+  assert.deepEqual([last.x, last.y], [0, 0]);
+  assert.ok(last.time < .1);
+});
+
 test('Small mouse movements shift the landscape and corner movements keep links visible', async t => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   t.after(() => page.close());

@@ -8,8 +8,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduce.matches;
   let offscreen = false, resized = true, frame = 0, last = 0;
-  let x = 0, y = 0, targetX = 0, targetY = 0, time = paused ? window.orbitRig?.intro ?? 4 : 0;
-  let draw, frameCount = 0, interval = 0, resolution = 1;
+  let x = 0, y = 0, vx = 0, vy = 0, targetX = 0, targetY = 0;
+  let time = paused ? window.orbitRig?.intro ?? 4 : 0;
+  let draw, frameCount = 0, missedFrames = 0, interval = 0, resolution = 1;
   let width = 0, height = 0;
   let pressedPin = null;
   let mouseLook = false;
@@ -37,42 +38,58 @@
     if (!frame && draw && !document.hidden && !offscreen) frame = requestAnimationFrame(render);
   }
 
+  function moveCamera(dt) {
+    // A critically damped spring carries velocity through a change of direction.
+    // Ease into long sweeps, but keep small corrections close to the cursor.
+    const dx = x - targetX, dy = y - targetY;
+    const rate = mouseLook ? 11 + 12 / (1 + 2 * (dx * dx + dy * dy)) : 14;
+    const decay = Math.exp(-rate * dt);
+    const sx = (vx + rate * dx) * dt, sy = (vy + rate * dy) * dt;
+    x = targetX + (dx + sx) * decay;
+    y = targetY + (dy + sy) * decay;
+    vx = (vx - rate * sx) * decay;
+    vy = (vy - rate * sy) * decay;
+  }
+
+  function adaptResolution(dt) {
+    // Count repeated misses, not a single long shader compile or browser stall.
+    interval += Math.min(dt, .05);
+    frameCount++;
+    if (dt > .020) missedFrames++;
+    if (interval < .5) return;
+    const mean = interval / frameCount;
+    // Drop detail quickly under load, then require sustained headroom to
+    // reallocate both the scene and reflection buffers at higher resolution.
+    const overloaded = mean > .020 && missedFrames >= 4;
+    if (!overloaded && interval < 3) return;
+    let next = resolution;
+    if (overloaded) next = Math.max(.5, resolution * (mean > .04 ? .75 : .9));
+    if (mean < .0175) next = Math.min(1, resolution + .05);
+    resized = next !== resolution;
+    resolution = next;
+    frameCount = missedFrames = interval = 0;
+  }
+
   function render(now) {
     frame = 0;
     if (!draw || document.hidden || offscreen) return;
     const dt = last ? (now - last) / 1000 : 0;
     last = now;
-    // Measure a window of actual refresh intervals. A single slow frame during
-    // startup shouldn't lower resolution, and faster displays can use every tick.
-    if (dt > 0 && !paused && !resized && dt < .5) {
-      interval += dt;
-      frameCount++;
-      if (interval > 1.1 && frameCount >= 8) {
-        const mean = interval / frameCount;
-        let next = resolution;
-        if (mean > .025) next = Math.max(.5, resolution * (mean > .05 ? .71 : .87));
-        if (mean < .0175) next = Math.min(1, resolution + .045);
-        if (next !== resolution) {
-          resolution = next;
-          resized = true;
-        }
-        frameCount = interval = 0;
-      }
-    }
+    if (dt > 0 && !paused && !resized) adaptResolution(dt);
     if (resized) {
       width = coast.clientWidth;
       height = coast.clientHeight;
       const scale = Math.min(devicePixelRatio, 2, Math.sqrt(1850000 / (width * height))) * resolution;
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
+      const w = Math.round(width * scale), h = Math.round(height * scale);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
       resized = false;
     }
     if (!paused && pressedPin === null) {
-      const step = Math.min(.085, dt);
-      const k = 1 - Math.exp(-step * (mouseLook ? 12 : 5.6));
+      // Don't jump ahead after shader compilation or a long browser stall.
+      const step = Math.min(.05, dt);
       time += step;
-      x += (targetX - x) * k;
-      y += (targetY - y) * k;
+      moveCamera(step);
     }
     try {
       const positions = draw(time, x, y, width, height);
@@ -138,8 +155,11 @@
   }
   window.addEventListener('pointerup', releasePin);
   window.addEventListener('pointercancel', releasePin);
-  window.addEventListener('blur', () => { pressedPin = null; });
-  coast.addEventListener('pointerleave', center);
+  window.addEventListener('blur', () => { pressedPin = null; center(); });
+  coast.addEventListener('pointerleave', event => {
+    // The fixed header is a sibling layered over the sky, still inside the view.
+    if (!event.relatedTarget?.closest?.('.coast-header')) center();
+  });
   coast.addEventListener('pointercancel', center);
   coast.addEventListener('pointerup', event => {
     if (event.pointerType === 'touch') center();
@@ -155,7 +175,7 @@
   canvas.addEventListener('webglcontextrestored', start);
 
   replayButton.addEventListener('click', () => {
-    x = y = time = 0;
+    x = y = vx = vy = time = 0;
     center();
     setPaused(false);
   });
