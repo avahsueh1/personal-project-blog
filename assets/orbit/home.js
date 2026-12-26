@@ -1,0 +1,176 @@
+(() => {
+  const coast = document.querySelector('#home');
+  const canvas = coast.querySelector('#orbit');
+  const pins = ['summit', 'ridge', 'fjord', 'inlet'].map(name => [name, coast.querySelector('.' + name)]);
+  const replayButton = coast.querySelector('#coast-replay');
+  const motionButton = coast.querySelector('#coast-motion');
+  const viewButton = coast.querySelector('#coast-view');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduce.matches;
+  let offscreen = false, resized = true, frame = 0, last = 0;
+  let x = 0, y = 0, targetX = 0, targetY = 0, time = paused ? window.orbitRig?.intro ?? 4 : 0;
+  let draw, frameCount = 0, interval = 0, resolution = 1;
+  let width = 0, height = 0;
+  let pressedPin = null;
+
+  function setControl(button, active, label) {
+    button.classList.toggle('switched', active);
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    coast.classList.toggle('paused', value);
+    setControl(motionButton, value, value ? 'Play motion' : 'Pause motion');
+    last = 0;
+    requestFrame();
+  }
+
+  function showArtOnly(value) {
+    document.body.classList.toggle('no-labels', value);
+    setControl(viewButton, value, value ? 'Show labels' : 'Hide labels');
+  }
+
+  function requestFrame() {
+    if (!frame && draw && !document.hidden && !offscreen) frame = requestAnimationFrame(render);
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!draw || document.hidden || offscreen) return;
+    const dt = last ? (now - last) / 1000 : 0;
+    last = now;
+    // Measure a window of actual refresh intervals. A single slow frame during
+    // startup shouldn't lower resolution, and faster displays can use every tick.
+    if (dt > 0 && !paused && !resized && dt < .5) {
+      interval += dt;
+      frameCount++;
+      if (interval > 1.1 && frameCount >= 8) {
+        const mean = interval / frameCount;
+        let next = resolution;
+        if (mean > .025) next = Math.max(.5, resolution * (mean > .05 ? .71 : .87));
+        if (mean < .0175) next = Math.min(1, resolution + .045);
+        if (next !== resolution) {
+          resolution = next;
+          resized = true;
+        }
+        frameCount = interval = 0;
+      }
+    }
+    if (resized) {
+      width = coast.clientWidth;
+      height = coast.clientHeight;
+      const scale = Math.min(devicePixelRatio, 2, Math.sqrt(1850000 / (width * height))) * resolution;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      resized = false;
+    }
+    if (!paused && pressedPin === null) {
+      const step = Math.min(.085, dt);
+      const k = 1 - Math.exp(-step * 5.6);
+      time += step;
+      x += (targetX - x) * k;
+      y += (targetY - y) * k;
+    }
+    try {
+      const positions = draw(time, x, y, width, height);
+      for (const [name, pin] of pins) {
+        const [u, v] = positions[name];
+        pin.style.setProperty('--pin', `translate3d(${u * width}px, ${v * height}px, 0)`);
+      }
+    } catch (error) {
+      console.warn('Using the still landscape.', error);
+      draw = null;
+      replayButton.hidden = true;
+      coast.classList.remove('rendering');
+      return;
+    }
+    coast.classList.add('rendering');
+    if (!paused) requestFrame();
+  }
+
+  function start() {
+    // The picture underneath is a still frame from these same shaders.
+    // It also keeps navigation usable through WebGL loss or initialization failure.
+    try {
+      draw = window.createOrbitScene?.(canvas);
+    } catch (error) {
+      console.warn('Using the still landscape.', error);
+      draw = null;
+    }
+    replayButton.hidden = !draw;
+    resized = true;
+    last = 0;
+    requestFrame();
+  }
+
+  coast.addEventListener('pointermove', event => {
+    if (paused || offscreen) return;
+    const bounds = coast.getBoundingClientRect();
+    targetX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    targetY = 1 - (event.clientY - bounds.top) / bounds.height * 2;
+  }, { passive: true });
+  const center = () => { targetX = targetY = 0; };
+  // Keep the scene and the link together during a press, so a moving target
+  // cannot slide out from under a fingertip between pointerdown and click.
+  coast.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0 && event.target.closest('.landmark')) {
+      pressedPin = event.pointerId;
+    }
+  });
+  function releasePin(event) {
+    if (pressedPin === event.pointerId) pressedPin = null;
+  }
+  window.addEventListener('pointerup', releasePin);
+  window.addEventListener('pointercancel', releasePin);
+  window.addEventListener('blur', () => { pressedPin = null; });
+  coast.addEventListener('pointerleave', center);
+  coast.addEventListener('pointercancel', center);
+  coast.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') center();
+  });
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    draw = null;
+    replayButton.hidden = true;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    coast.classList.remove('rendering');
+  });
+  canvas.addEventListener('webglcontextrestored', start);
+
+  replayButton.addEventListener('click', () => {
+    x = y = time = 0;
+    center();
+    setPaused(false);
+  });
+  motionButton.addEventListener('click', () => setPaused(!paused));
+  viewButton.addEventListener('click', () => showArtOnly(!document.body.classList.contains('no-labels')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') showArtOnly(false);
+  });
+  reduce.addEventListener('change', () => setPaused(reduce.matches));
+  document.addEventListener('visibilitychange', () => {
+    last = 0;
+    if (!paused) requestFrame();
+  });
+  new ResizeObserver(() => {
+    resized = true;
+    requestFrame();
+  }).observe(coast);
+  new IntersectionObserver(([entry]) => {
+    offscreen = !entry.isIntersecting;
+    coast.classList.toggle('out-of-view', offscreen);
+    const past = entry.intersectionRatio < .75;
+    document.body.classList.toggle('past-coast', past);
+    if (past) showArtOnly(false);
+    if (!offscreen) {
+      last = 0;
+      requestFrame();
+    }
+  }, { threshold: [0, .75] }).observe(coast);
+  setPaused(paused);
+  coast.querySelector('.scene-tools').hidden = false;
+  start();
+})();

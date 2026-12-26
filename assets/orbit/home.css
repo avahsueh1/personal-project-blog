@@ -1,0 +1,253 @@
+html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
+.scenic-home .selected { border: 0; padding-block: clamp(3.5rem, 6vw, 6rem); }
+.scenic-home .gallery-invitation {
+  display: block;
+  position: relative;
+  padding-block: clamp(3rem, 8vw, 7rem);
+  padding-right: min(40%, 28rem);
+}
+.gallery-invitation > a { display: inline-block; }
+.gallery-stack {
+  position: absolute;
+  inset: 50% 2% auto auto;
+  translate: 0 -50%;
+  display: flex;
+  width: min(36%, 24rem);
+  justify-content: center;
+}
+.gallery-stack img {
+  width: 38%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 6px solid #212640;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #adbeff42, 0 14px 23px #0103108c;
+  transform: translateY(4%) rotate(-10deg);
+}
+.gallery-stack img + img { margin-left: -8%; }
+.gallery-stack img:nth-child(2) { z-index: 1; transform: translateY(-4%) rotate(2deg); }
+.gallery-stack img:last-child { transform: translateY(5%) rotate(11deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-stack img { transition: translate .25s ease; }
+  .gallery-invitation a:is(:hover,:focus-visible) img:first-child { translate: -5% 0; }
+  .gallery-invitation a:is(:hover,:focus-visible) img:nth-child(2) { translate: 0 -5%; }
+  .gallery-invitation a:is(:hover,:focus-visible) img:last-child { translate: 5% 0; }
+}
+@media (max-width: 47rem) {
+  .scenic-home .gallery-invitation { padding-right: 0; }
+  .gallery-invitation > a { display: block; }
+  .gallery-stack { position: static; translate: none; width: min(90%, 22rem); margin: 1.8rem auto .6rem; }
+}
+
+.coast {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 20rem;
+  overflow: hidden;
+  background: #060711;
+  touch-action: pan-y pinch-zoom;
+}
+.panorama, .panorama canvas, .panorama img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.panorama canvas { visibility: hidden; }
+.rendering .panorama canvas { visibility: visible; }
+.panorama::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 77%, #05061257 91%, var(--paper)),
+              radial-gradient(ellipse at center, transparent 53%, #02030c33 100%);
+}
+.coast-title {
+  position: absolute;
+  top: 28%;
+  left: 8.4%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  color: white;
+}
+.coast-title h1 {
+  font: 500 min(7.45vw, 13.2dvh)/1.1 Manrope, sans-serif;
+  letter-spacing: -.061em;
+  word-spacing: .072em;
+  margin-left: -.035em;
+  text-wrap: nowrap;
+}
+.coast-title p {
+  margin-top: clamp(.65rem, 2.2dvh, 1.6rem);
+  font-size: clamp(.91rem, 1.36vw, 1.6rem);
+  letter-spacing: .018em;
+  font-weight: 500;
+  color: #c4c8da;
+}
+.coast-title p span { margin-inline: .42em; color: #8389a2; }
+
+/* Each light is a link with a hit area spanning the lettering, pin and its base. */
+.landmark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  /* Center the 8px light on the projected point, allowing for bottom padding. */
+  translate: -50% calc(-100% + .5rem + 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  min-width: 6.75rem;
+  --beam: clamp(1.65rem, 5.8dvh, 4rem);
+  padding: .5rem;
+  border-radius: .4rem;
+  text-decoration: none;
+  color: white;
+  font-size: clamp(.95rem, 1.26vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.rendering .landmark {
+  left: 0;
+  top: 0;
+  transform: var(--pin);
+  will-change: transform;
+}
+/* Rest pose of the still landscape when WebGL is unavailable. */
+.summit { --x: 23.55%; --y: 59.7%; }
+.fjord { --x: 34.5%; --y: 79.52%; }
+.inlet { --x: 65.5%; --y: 79.52%; }
+.ridge { --x: 76.45%; --y: 59.08%; }
+.landmark-sign {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  padding: .25em;
+  position: relative;
+  text-shadow: 0 1px 4px #010319, 0 0 12px #010318, 0 0 24px #010318;
+}
+.landmark-sign::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -65% -40%;
+  background: radial-gradient(ellipse at center, #03051b96 10%, transparent 70%);
+}
+.landmark-sign .line-icon { width: .98em; height: .98em; stroke-width: 1.8; filter: drop-shadow(0 1px 3px #060717); }
+.landmark::before {
+  content: "";
+  order: 1;
+  margin-top: .25rem;
+  height: var(--beam);
+  width: 1px;
+  background: linear-gradient(#e5edff52, #fff);
+  box-shadow: 0 0 5px #9cadff;
+}
+.landmark-dot {
+  order: 2;
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px 2px #e2eaff, 0 0 14px 6px #888eff, 0 0 26px 10px #486bff75;
+}
+.landmark-dot::before, .landmark-dot::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 2.3rem;
+  height: .72rem;
+  border: 1px solid #c7d4ffbb;
+  box-shadow: 0 0 6px #8598ff69;
+}
+.landmark-dot::after { scale: 1.55; opacity: .4; }
+.landmark::after { content: ""; position: absolute; inset: 85% calc(50% - 1.5rem) -.75rem; }
+.landmark:is(:hover,:focus-visible) { color: #fff; }
+.landmark:is(:hover,:focus-visible) .landmark-dot {
+  box-shadow: 0 0 8px 4px #fff, 0 0 20px 10px #91b6ff, 0 0 40px 17px #839bff80;
+}
+.landmark:is(:hover,:focus-visible) .landmark-sign { transform: translateY(-3px) scale(1.07); }
+.landmark:is(:hover,:focus-visible) .line-icon { transform: translate(2px,-2px); }
+.coast-base { position: absolute; bottom: clamp(.95rem, 3.8dvh, 2.85rem); pointer-events: none; }
+.coast-base a, .scene-tools button {
+  pointer-events: auto;
+  color: #e3e6fa;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.coast-base svg { width: 1.3rem; height: 1.3rem; }
+.coast-base :is(a,button):is(:hover,:focus-visible) { color: #fff; background: #ffffff1a; }
+.social-icons, .scene-tools { display: flex; gap: clamp(.15rem, .58vw, .8rem); }
+.social-icons { margin-left: -.65rem; }
+.scene-tools { margin-right: -.65rem; }
+.coast-down { position: absolute; left: 50%; translate: -50%; }
+.coast-down svg { width: 1.7rem; height: 1.7rem; }
+.scene-tools button:not(.switched) svg + svg, .scene-tools button.switched svg:first-child { display: none; }
+.rendering .panorama img { visibility: hidden; }
+.no-labels :is(.coast-header,.coast-title,.landmarks,.social-icons,.coast-down) { visibility: hidden; opacity: 0; }
+
+@media (aspect-ratio < 19/20) {
+  .coast-title { top: 15.5%; left: 50%; translate: -50% -50%; text-align: center; }
+  .coast-title h1 { font-size: min(14.2vw, 8.7dvh); }
+  .coast-title p { font-size: clamp(.78rem, min(3.4vw, 2.15dvh), 1.14rem); margin-top: .65rem; }
+  .summit { --y: 63.7%; }
+  .ridge { --y: 63.27%; }
+  .fjord { --x: 29%; }
+  .inlet { --x: 71%; }
+  .landmark { --beam: clamp(1.5rem, 4.7dvh, 3.1rem); }
+}
+@media (max-width: 44rem), (max-height: 32rem) {
+  .coast-header { top: .65rem; }
+  .coast-mark { width: 2.35rem; }
+  .coast-header .menu-button { font-size: .92rem; gap: .65rem; }
+  .coast-header .menu-button span::before,.coast-header .menu-button span::after { width: 1.35rem; }
+  .coast-base { bottom: max(.65rem, env(safe-area-inset-bottom)); }
+  .coast-base svg { width: 1.15rem; height: 1.15rem; }
+  .social-icons, .scene-tools { gap: 0; }
+  .landmark { font-size: .93rem; }
+}
+@media (19/20 <= aspect-ratio) and (max-width: 48rem) {
+  .coast-title { left: 6%; }
+  .coast-title h1 { font-size: 8.4vw; }
+  .coast-title p { font-size: clamp(.71rem, 2.2vw, .94rem); }
+}
+@media (aspect-ratio < 19/20) and (max-height: 45rem) {
+  .coast-title { top: 18%; }
+  .coast-title h1 { font-size: 7.5dvh; }
+}
+@media (max-height: 32rem) {
+  .coast-header { top: 0; }
+  .coast-title p { font-size: .72rem; margin-top: .3rem; }
+  .coast-title h1 { font-size: min(8.5vw, 12.6dvh); }
+  .landmark { font-size: .83rem; min-width: 5.5rem; --beam: 1.05rem; }
+  .coast-base { bottom: .15rem; }
+}
+@media (max-height: 24rem) {
+  .landmark { --beam: .64rem; padding-top: 0; }
+  .landmark::after { bottom: -.3rem; }
+  .landmark-sign { padding-block: .08em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coast-menu { animation: enter .16s ease-out; }
+  .landmark-sign, .landmark-dot, .landmark-sign svg { transition: transform .22s, box-shadow .22s; }
+  .coast-title, .coast-header, .landmarks, .coast-base > :not(.scene-tools) { transition: opacity .22s, visibility .22s; }
+}
+@keyframes echo {
+  from { opacity: .75; scale: .85; }
+  70%, to { opacity: 0; scale: 2.1; }
+}
+.coast:not(.paused, .out-of-view) .landmark-dot::after { animation: echo 3.2s ease-out infinite; }
+.fjord .landmark-dot::after { animation-delay: -.7s; }
+.ridge .landmark-dot::after { animation-delay: -1.5s; }
+.inlet .landmark-dot::after { animation-delay: -2.3s; }

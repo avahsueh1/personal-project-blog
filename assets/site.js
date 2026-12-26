@@ -13,6 +13,12 @@ if (['/', '/index.html', '/projects.html'].includes(location.pathname) && ['orgo
 
 const menu = document.querySelector('.menu-button');
 const navigation = menu.closest('nav');
+const header = document.querySelector('.site-header');
+if (header) {
+  const updateHeader = () => header.classList.toggle('scrolled', scrollY > 12);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
 }

@@ -302,13 +302,27 @@ li::marker, summary::marker { color: var(--accent); }
   .experience article { grid-template-columns: 1fr; gap: 1.4rem; }
 }
 @media (width > 47rem) {
-  .nav-links a:not(.resume-link) { position: relative; }
-  .nav-links a:not(.resume-link)::after {
-    content: "";
-    position: absolute; inset: auto 0 .25rem; height: 2px;
-    background: var(--accent); transform: scaleX(0);
+  .nav { position: relative; }
+  .nav .menu-button { display: flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% - .25rem);
+    right: 0;
+    width: 14rem;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .2rem;
+    padding: .65rem;
+    border-radius: 1.1rem;
+    background: var(--paper);
+    box-shadow: 0 10px 45px #20353b30, 0 2px 8px #223a4b10;
   }
-  .nav-links a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  .menu-button[aria-expanded=true] + .nav-links { display: flex; }
+  .nav-links a:not(.resume-link) { padding-inline: 1rem; border-radius: .65rem; }
+  .nav-links a:hover { background: var(--tint); }
   .hero { padding-block: clamp(2.1rem, 10svh - 2rem, 3.8rem); }
   .art { max-width: clamp(24rem, 56svh, 30rem); }
 
@@ -403,7 +417,6 @@ li::marker, summary::marker { color: var(--accent); }
   .menu-button span::before, .menu-button span::after { transition: transform .18s; }
   .hero-copy { animation: enter .32s ease-out; }
   .rose { animation: bloom .85s cubic-bezier(.22,.68,.24,1); transition: rotate .8s cubic-bezier(.22,.68,.24,1); }
-  .nav-links a::after { transition: transform .18s ease-out; }
   .brand img, .card-preview img, .mini-workflow { transition: transform .3s ease-out; }
   #work .project { transition: opacity .16s ease-out, transform .18s ease-out; }
   @starting-style {
@@ -423,12 +436,10 @@ li::marker, summary::marker { color: var(--accent); }
       dialog[open], dialog[open]::backdrop { opacity: 0; }
       dialog[open] { transform: translateY(8px); }
     }
-    @media (max-width: 47rem) {
-      .menu-animated .nav-links { transition: opacity .15s ease-out, transform .17s ease-out, display .17s allow-discrete; }
-      .menu-button[aria-expanded=false] + .nav-links { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-      @starting-style {
-        .menu-button[aria-expanded=true] + .nav-links { opacity: 0; transform: translateY(-6px); }
-      }
+    .menu-animated .nav-links { transition: opacity .15s ease-out, transform .17s ease-out, display .17s allow-discrete; }
+    .menu-button[aria-expanded=false] + .nav-links { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+    @starting-style {
+      .menu-button[aria-expanded=true] + .nav-links { opacity: 0; transform: translateY(-6px); }
     }
   }
   @supports not (transition-behavior: allow-discrete) {
