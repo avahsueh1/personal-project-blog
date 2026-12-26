@@ -1,0 +1,179 @@
+import { after, test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+after(() => browser.close());
+
+// Exercise the real files without requesting live analytics, fonts or gallery storage.
+async function localFiles(page) {
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== 'https://portfolio.test') return route.abort();
+    const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    return route.fulfill({ path: path.resolve(file) });
+  });
+}
+
+const cases = [
+  { width: 390, height: 844, art: 'portrait' },
+  { width: 820, height: 1024, art: 'tablet' },
+  { width: 620, height: 556, art: 'square' },
+  { width: 1440, height: 900, art: 'wide' },
+  { width: 844, height: 390, art: 'wide' },
+  { width: 568, height: 320, art: 'wide' },
+];
+
+for (const { width, height, art } of cases) {
+  test(`Landscape and menu at ${width}×${height}`, async t => {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: true });
+    t.after(() => page.close());
+    page.setDefaultTimeout(5000);
+    if (width === 820) {
+      // Verify the entire navigation path with WebGL unavailable.
+      await page.addInitScript(() => {
+        const get = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type, ...opts) {
+          return type === 'webgl2' ? null : get.call(this, type, ...opts);
+        };
+      });
+    }
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await localFiles(page);
+    await page.goto('https://portfolio.test/');
+    await page.evaluate(() => document.fonts.ready);
+    const scene = page.locator('.coast');
+    const supports3D = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')));
+    if (supports3D) {
+      await page.locator('#orbit').waitFor({ state: 'visible' });
+      assert.ok(await page.locator('#orbit').evaluate(canvas => canvas.width >= 320 && canvas.height >= 320));
+    } else {
+      assert.equal(await page.locator('#orbit').isVisible(), false);
+    }
+    t.diagnostic(supports3D ? 'Rendered with WebGL 2' : 'Rendered with still frame');
+    assert.equal((await scene.boundingBox()).height, height);
+    assert.ok(await scene.locator('picture img').evaluate((img, file) =>
+      img.naturalWidth > 0 && img.currentSrc.endsWith(file + '.webp'), art));
+    assert.equal(await page.locator('.landmark').count(), 4);
+    for (const sign of await page.locator('.landmark-sign').all()) {
+      const box = await sign.boundingBox();
+      assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height);
+      assert.ok((await sign.locator('svg').boundingBox()).width > 12);
+    }
+
+    const button = page.getByRole('button', { name: 'Menu' });
+    const links = page.locator('#nav-links');
+    assert.equal(await links.isVisible(), false);
+    await button.tap();
+    assert.equal(await links.getByRole('link').count(), 5);
+    assert.equal(await links.isVisible(), true);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    assert.equal(await button.getAttribute('aria-expanded'), 'false');
+    assert.ok(await button.evaluate(el => el === document.activeElement));
+    await button.tap();
+    await page.touchscreen.tap(width * .5, height * .48);
+    assert.equal(await links.isVisible(), false);
+
+    const summit = page.locator('.summit .landmark-dot');
+    const start = await summit.boundingBox();
+    await page.getByRole('button', { name: 'Play motion' }).tap();
+    if (supports3D && width === 620) {
+      await page.mouse.move(598, 200);
+      await page.waitForFunction(x => document.querySelector('.summit .landmark-dot').getBoundingClientRect().x < x - 5, start.x);
+    }
+    await page.getByRole('button', { name: 'Pause motion' }).tap();
+    if (supports3D && [390, 568, 1440].includes(width)) {
+      const dots = page.locator('.landmark-dot');
+      const rest = await dots.evaluateAll(nodes => nodes.map(node => {
+        const { x, y } = node.getBoundingClientRect();
+        return [x, y];
+      }));
+      // The opening flight alone must move every link, without any pointer input.
+      await page.getByRole('button', { name: 'Replay flight' }).tap();
+      await page.waitForFunction(previous => [...document.querySelectorAll('.landmark-dot')].every((dot, i) => {
+        const rect = dot.getBoundingClientRect();
+        return Math.hypot(rect.x - previous[i][0], rect.y - previous[i][1]) > 3;
+      }), rest);
+      assert.ok(await dots.evaluateAll(nodes => nodes.every(dot => {
+        const link = dot.closest('a');
+        const label = link.querySelector('.landmark-sign');
+        return [dot, label].every(part => {
+          const box = part.getBoundingClientRect();
+          return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        });
+      })));
+      await page.getByRole('button', { name: 'Pause motion' }).tap();
+    }
+    await page.getByRole('button', { name: 'Hide labels' }).tap();
+    assert.equal(await page.locator('.summit').isVisible(), false);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.summit').isVisible(), true);
+
+    // Taps on the glowing markers should work just like taps on the labels.
+    await page.locator('.ridge .landmark-dot').tap();
+    await page.waitForURL('**/#about');
+    await page.waitForSelector('body.past-coast');
+    assert.ok((await page.locator('#about').boundingBox()).y < height);
+    await page.locator('.coast-mark').tap();
+    await page.waitForURL('**/#home');
+    await page.locator('.inlet .landmark-dot').tap();
+    await page.waitForURL('**/gallery.html');
+
+    for (const [selector, pageName] of [['.summit', 'projects'], ['.fjord', 'experience'], ['#nav-links a[href="/resume.html"]', 'resume']]) {
+      await page.goto('https://portfolio.test/');
+      if (pageName === 'resume') await button.tap();
+      await page.locator(selector).tap();
+      await page.waitForURL('**/' + pageName + '.html');
+      assert.equal(await links.isVisible(), false);
+      await button.tap();
+      await links.locator('a[aria-current="page"]').waitFor();
+    }
+    assert.deepEqual(errors, []);
+  });
+}
+
+for (const width of [390, 1360]) {
+  test(`Destination views, project dialogs and résumé printing at ${width}px`, async t => {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+    t.after(() => page.close());
+    await localFiles(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const destination of ['projects', 'experience', 'gallery', 'resume']) {
+      await page.goto(`https://portfolio.test/${destination}.html`);
+      await page.evaluate(() => document.fonts.ready);
+      const still = await page.locator('.vista').evaluate(async element => {
+        const image = new Image();
+        image.src = getComputedStyle(element).backgroundImage.slice(5, -2);
+        await image.decode();
+        return image.src;
+      });
+      assert.ok(still.endsWith(destination + (width === 390 ? '-mobile' : '') + '.webp'));
+      assert.equal(await page.locator('.vista canvas.ready').count(), 0);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.locator('.menu-button').click();
+      assert.equal(await page.locator('.coast-menu [aria-current]').getAttribute('href'), '/' + destination + '.html');
+      await page.keyboard.press('Escape');
+      if (destination === 'projects') {
+        await page.getByRole('button', { name: 'Robotics', exact: true }).click();
+        assert.equal(await page.locator('.project:visible:not([data-category="Robotics"])').count(), 0);
+        await page.locator('#elodin .card-footer button').click();
+        assert.ok(await page.locator('#details-elodin').isVisible());
+        await page.keyboard.press('Escape');
+        assert.ok(await page.locator('#details-elodin').isHidden());
+      } else if (destination === 'experience') {
+        await page.locator('summary').first().click();
+        assert.ok(await page.locator('details[open] ul').isVisible());
+      }
+    }
+    await page.locator('.resume-preview button').click();
+    assert.equal(await page.locator('.resume-preview button').getAttribute('aria-pressed'), 'true');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator(':is(.site-header,.vista,.section-heading,.site-footer):visible').count(), 0);
+    assert.ok(await page.locator('.resume-preview img').isVisible());
+    assert.deepEqual(errors, []);
+  });
+}

@@ -11,49 +11,33 @@
     <link rel="canonical" href="https://personal-project-blog-nine.vercel.app/rotors-only.html" />
 
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/assets/coast/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/site.css" />
     <script src="/assets/site.js" defer></script>
     <link rel="stylesheet" href="/assets/study.css" />
+    <link rel="stylesheet" href="/assets/orbit/theme.css" />
   </head>
-  <body>
+  <body class="orbit" data-page="study">
+    <div class="vista" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="Ava Hsueh, home"
-          ><img src="/assets/favicon.svg" alt="" width="35" height="35" />Ava Hsueh</a
-        >
+    <header class="site-header coast-header">
+      <a class="coast-mark" href="/" aria-label="Ava Hsueh, home">
+        <svg aria-hidden="true" viewBox="0 0 68 40" fill="currentColor">
+          <path d="M1 36 22 4h6l5 32h-6l-1-7H13l3.4-5h8.8l-2-13L8 36z"/>
+          <path d="M35 36 43 4h6l-3.3 13h12.2L61 4h6l-8 32h-6l3.6-14H44.4L41 36z"/>
+        </svg>
+      </a>
+      <nav aria-label="Main navigation">
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
           Menu<span aria-hidden="true"></span>
         </button>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/projects.html">Projects</a></li>
-          <li><a href="/experience.html">Experience</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/gallery.html">Gallery</a></li>
-          <li>
-            <a href="/resume.html" class="resume-link"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                width="17"
-                height="17"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <path d="M14 2v6h6M8 13h8m-8 4h6" /></svg
-              >Résumé</a
-            >
-          </li>
+        <ul class="coast-menu" id="nav-links">
+          <li><a href="/"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-home" /></svg>Home</a></li>
+          <li><a href="/projects.html" aria-current="location"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-projects" /></svg>Projects</a></li>
+          <li><a href="/experience.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-experience" /></svg>Experience</a></li>
+          <li><a href="/#about"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-about" /></svg>About me</a></li>
+          <li><a href="/gallery.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-gallery" /></svg>Gallery</a></li>
+          <li><a href="/resume.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-resume" /></svg>Résumé</a></li>
         </ul>
       </nav>
     </header>
@@ -63,12 +47,15 @@
         ><a href="https://github.com/avahsueh1/elodin-drone-sweep/tree/research/rotors-only">View code</a>
       </div>
       <nav aria-label="Elodin studies" class="study-nav">
-        <a href="/elodin.html">Demo</a><a href="/fault-hover.html">Hover</a
-        ><a href="/emergency-landing.html">Landing</a><a href="/touchdown-spin.html">Spin</a
-        ><a href="/spin-braking.html">Yaw brake</a
-        ><a href="/rotors-only.html" aria-current="page">Sliding frame</a
-        ><a href="/fixed-frame.html">Fixed frame</a>
+        <a href="/elodin.html">Demo</a>
+        <a href="/fault-hover.html">Hover</a>
+        <a href="/emergency-landing.html">Landing</a>
+        <a href="/touchdown-spin.html">Spin</a>
+        <a href="/spin-braking.html">Yaw brake</a>
+        <a href="/rotors-only.html" aria-current="page">Sliding frame</a>
+        <a href="/fixed-frame.html">Fixed frame</a>
         <a href="/adaptive-descent.html">Motor 1</a>
+        <a href="/continuous-descent.html">Replanning</a>
       </nav>
 
       <h1>Three rotors, no yaw brake</h1>
@@ -242,8 +229,8 @@ function layout(i,d){
  const arms=[[1,-1],[-1,1],[-1,-1],[1,1]],r=24*4/Math.sqrt(2)
  const tx=arms[i][0]*r*d.shift_cm/24,ty=arms[i][1]*r*d.shift_cm/24
  const outline=arms.map(([x,y])=>'<circle cx="'+x*r+'" cy="'+y*r+'" r="22"/>').join('')
- const motors=arms.map(([x,y],j)=>'<g transform="translate('+x*r+' '+y*r+')"><circle r="21" stroke-width="2" stroke="'+(j===i?'#ad3557':'#127363')+'" fill="'+(j===i?'#fee0e7':'#d5f3ea')+'"/><text y="5" fill="'+(j===i?'#962044':'#155947')+'">'+(j+1)+'</text></g>').join('')
- $('layout').innerHTML='<g fill="none" stroke="#b999a4" stroke-dasharray="4 3">'+outline+'</g><g transform="translate('+tx+' '+ty+')"><path d="M-68 -68L68 68M-68 68L68 -68" stroke="#736370" stroke-width="6"/>'+motors+'</g><circle r="8" fill="#472c42" stroke="#fff" stroke-width="3"/>'
+ const motors=arms.map(([x,y],j)=>'<g transform="translate('+x*r+' '+y*r+')"><circle r="21" stroke-width="2" stroke="'+(j===i?'#fda9c9':'#77dfd0')+'" fill="'+(j===i?'#42223c':'#12322f')+'"/><text y="5" fill="'+(j===i?'#fda9c9':'#77dfd0')+'">'+(j+1)+'</text></g>').join('')
+ $('layout').innerHTML='<g fill="none" stroke="#4d5678" stroke-dasharray="4 3">'+outline+'</g><g transform="translate('+tx+' '+ty+')"><path d="M-68 -68L68 68M-68 68L68 -68" stroke="#c0c8e2" stroke-width="6"/>'+motors+'</g><circle r="8" fill="#070919" stroke="#dde4ff" stroke-width="3"/>'
  $('layoutText').textContent='Pink marks the failed motor. The dark dot is the center of mass. '+(d.shift_cm?'Dashed circles mark the original mounts.':'The mounts stay fixed.')
  $('layout').setAttribute('aria-label','Rotor '+(i+1)+' failed. Frame travel '+d.shift_cm+' cm.')
 }
@@ -267,11 +254,11 @@ function draw(){
  const a=data.original.examples[i][1],b=data[other].examples[i][1]
  el.width=2*w;el.height=2*h
  const c=el.getContext('2d'),x=t=>36+t*(w-57)/15,y=v=>h-30-v*(h-46)/400
- c.scale(2,2);c.font='12px system-ui';c.fillStyle='#66525c'
- for(let v of [0,90,200,300,400]){c.fillText(v,2,y(v)+4);c.strokeStyle=v===90?'#6d5d65':'#eee3e7';c.setLineDash(v===90?[2,3]:[]);c.beginPath();c.moveTo(36,y(v));c.lineTo(w-21,y(v));c.stroke()}
+ c.scale(2,2);c.font='12px system-ui';c.fillStyle='#c0c8e2'
+ for(let v of [0,90,200,300,400]){c.fillText(v,2,y(v)+4);c.strokeStyle=v===90?'#c0c8e2':'#303853';c.setLineDash(v===90?[2,3]:[]);c.beginPath();c.moveTo(36,y(v));c.lineTo(w-21,y(v));c.stroke()}
  for(let t=0;t<=15;t+=3)c.fillText(t+' s',x(t)-13,h-7)
  for(const seq of [b,a]){
- const color=seq===a?'#a23866':'#11685a'
+ const color=seq===a?'#b9b6ff':'#77dfd0'
  c.strokeStyle=color;c.lineWidth=seq===a?2:3;c.setLineDash(seq===a?[5,6]:[]);c.beginPath()
  seq.forEach((v,j)=>c.lineTo(x(j/10),y(v)));c.stroke();c.fillStyle=color;c.beginPath();c.arc(x((seq.length-1)/10),y(seq.at(-1)),4,0,Math.PI*2);c.fill()
  }

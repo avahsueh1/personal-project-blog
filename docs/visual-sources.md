@@ -1,5 +1,17 @@
 # Portfolio visual sources
 
+## Night scene
+
+The four terrain meshes and camera animation come from `tools/build_orbit.py` in Blender 4.5. Run `blender --background --factory-startup --python-exit-code 1 --python tools/build_orbit.py` from the repository root to regenerate `assets/orbit/fjord.js`. Append `-- path/to/Fjord.blend` to save an editable copy. The browser decodes 63,536 vertices and interpolates the 224 samples of the flight path. It renders a second mirrored view for the reflections.
+
+The current homepage is drawn in code. `assets/orbit/scene.js` shades a sphere, inclined rings, a moon, stars and ocean waves, and projects four terrain meshes with depth testing. Four aspect ratios of the homepage are saved as WebP stills for initial loading and browsers without WebGL 2. The AH monogram is an inline SVG. The site reuses the locally licensed Manrope font from the daytime study.
+
+Projects, Experience, Gallery and Résumé each use a separate camera view of the same Blender terrain. Run `node tools/render-vistas.mjs` after changing the scene to refresh the eight desktop and mobile stills. The script uses Playwright and honors `CHROMIUM_PATH`. The homepage gallery link uses three existing travel photos from Iceland, Africa and California. The OrgOrg logo in `assets/orgorg.png` is a local copy of the [existing company logo](https://bookface-images.s3.amazonaws.com/small_logos/3fb29e15efef66c7b44bb861d2b14c2d4cc13ca4.png).
+
+## Earlier coastal homepage
+
+The earlier coastal prototype stays local. The night theme uses its Manrope font from Google Fonts, with the SIL Open Font License in `assets/coast/manrope-OFL.txt`.
+
 ## Travel gallery
 
 The local map in `assets/gallery/atlas.svg` uses simplified public-domain [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) country boundaries from [world-atlas 2.0.2](https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json). It uses an equirectangular projection with the equator at mid-height. The [Leaflet](https://leafletjs.com/) 1.9.4 distribution and BSD license are in `assets/vendor/leaflet/`. The map uses no remote tiles or geolocation service.
@@ -21,7 +33,7 @@ Existing Brighter Finance and NourishMe screenshots and the Elodin video are ret
 
 ## Copart forecasting preview
 - Source: https://github.com/avahsueh1/citadel-comp/blob/main/docs/figures/06-predictive-weather.svg
-- Original SVG copied without alteration; source blob 4e75acfcc6e7f1f5cb75cee010cdcf0db10ba798.
+- The chart uses the night theme colors. The original SVG is source blob 4e75acfcc6e7f1f5cb75cee010cdcf0db10ba798.
 - Forecast dated September 30, 2026; seasonal NOAA event-count outlook, not a revenue forecast. Method: docs/predictive-weather-methodology.md in source repo.
 
 ## Brighter Robots
@@ -30,7 +42,7 @@ Existing Brighter Finance and NourishMe screenshots and the Elodin video are ret
 
 ## Portfolio artwork and résumé
 
-- `assets/rose.svg` and `assets/favicon.svg` are original geometric curves. The homepage animates the rose only when motion is enabled.
+- `assets/rose.svg` and `assets/favicon.svg` are original geometric curves. The earlier homepage comparison uses the rose.
 - `assets/resume-preview.png` is a 216 dpi rendering of the single-page résumé. The download and “Open PDF” links use the original PDF. After replacing the PDF, refresh the preview from the repository root with Poppler.
 
 ```sh

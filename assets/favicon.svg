@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 40 40">
-  <g fill="none" stroke="#ac3e69" stroke-width="1.95">
-    <ellipse id="loop" rx="5.5" ry="18.5" />
-    <use href="#loop" transform="rotate(45)" />
-    <use href="#loop" transform="rotate(90)" />
-    <use href="#loop" transform="rotate(135)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <rect width="80" height="80" rx="17" fill="#080917"/>
+  <g fill="#f0f2ff" transform="translate(6 20)">
+    <path d="M1 36 22 4h6l5 32h-6l-1-7H13l3.4-5h8.8l-2-13L8 36z"/>
+    <path d="M35 36 43 4h6l-3.3 13h12.2L61 4h6l-8 32h-6l3.6-14H44.4L41 36z"/>
   </g>
 </svg>
