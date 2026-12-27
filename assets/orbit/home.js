@@ -1,5 +1,8 @@
 (() => {
-  const coast = document.querySelector('#home');
+  const home = document.querySelector('#home');
+  const coast = home.querySelector('.coast');
+  const landmarks = coast.querySelector('.landmarks');
+  const controls = coast.querySelector('.coast-base');
   const canvas = coast.querySelector('#orbit');
   const pins = ['summit', 'ridge', 'fjord', 'inlet'].map(name => [name, coast.querySelector('.' + name)]);
   const replayButton = coast.querySelector('#coast-replay');
@@ -8,12 +11,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduce.matches;
   let offscreen = false, resized = true, frame = 0, last = 0;
-  let x = 0, y = 0, vx = 0, vy = 0, targetX = 0, targetY = 0;
+  let progress = 0, velocity = 0, target = 0;
   let time = paused ? window.orbitRig?.intro ?? 4 : 0;
   let draw, frameCount = 0, missedFrames = 0, interval = 0, resolution = 1;
   let width = 0, height = 0;
   let pressedPin = null;
-  let mouseLook = false;
 
   function setControl(button, active, label) {
     button.classList.toggle('switched', active);
@@ -25,6 +27,7 @@
     paused = value;
     coast.classList.toggle('paused', value);
     setControl(motionButton, value, value ? 'Play motion' : 'Pause motion');
+    updateFlight();
     last = 0;
     requestFrame();
   }
@@ -38,17 +41,55 @@
     if (!frame && draw && !document.hidden && !offscreen) frame = requestAnimationFrame(render);
   }
 
+  function updateOverlay(value) {
+    coast.style.setProperty('--scroll', value);
+    // On a fast scroll the next section can arrive before the fade finishes.
+    // Stop the outgoing links catching taps, and wait for them to reappear on return.
+    const leaving = Math.max(target, value);
+    controls.toggleAttribute('inert', leaving >= .16);
+    landmarks.toggleAttribute('inert', leaving >= 1 / 3);
+  }
+
+  // Native scrolling drives both the camera and the transition. Never intercept
+  // wheel, touch or keyboard input, including jumps to an anchor.
+  function syncScroll() {
+    const fraction = Math.max(0, window.scrollY) / (height || coast.clientHeight);
+    const flying = home.classList.contains('flight');
+    const past = fraction >= (flying ? .94 : .25);
+    document.body.classList.toggle('past-coast', past);
+    if (past && document.body.classList.contains('no-labels')) showArtOnly(false);
+    const next = flying ? Math.min(1, fraction / 1.25) : 0;
+    if (next === target && (flying || progress === 0)) return;
+    const resume = target === 1;
+    target = next;
+    if (!flying || target === 1 || resume) {
+      // Don't animate through stale positions when returning from a deep link.
+      progress = target;
+      velocity = last = 0;
+      updateOverlay(progress);
+    }
+    if (target < 1) requestFrame();
+  }
+
+  function updateFlight() {
+    home.classList.toggle('flight', Boolean(draw && !paused && !reduce.matches));
+    syncScroll();
+  }
+
   function moveCamera(dt) {
-    // A critically damped spring carries velocity through a change of direction.
-    // Ease into long sweeps, but keep small corrections close to the cursor.
-    const dx = x - targetX, dy = y - targetY;
-    const rate = mouseLook ? 11 + 12 / (1 + 2 * (dx * dx + dy * dy)) : 14;
+    if (target === progress && !velocity) return;
+    // Critically damp wheel steps and preserve velocity on a reversal.
+    const rate = 19;
+    const offset = progress - target;
     const decay = Math.exp(-rate * dt);
-    const sx = (vx + rate * dx) * dt, sy = (vy + rate * dy) * dt;
-    x = targetX + (dx + sx) * decay;
-    y = targetY + (dy + sy) * decay;
-    vx = (vx - rate * sx) * decay;
-    vy = (vy - rate * sy) * decay;
+    const step = (velocity + rate * offset) * dt;
+    progress = target + (offset + step) * decay;
+    velocity = (velocity - rate * step) * decay;
+    if (Math.abs(progress - target) < .00001 && Math.abs(velocity) < .0001) {
+      progress = target;
+      velocity = 0;
+    }
+    updateOverlay(progress);
   }
 
   function adaptResolution(dt) {
@@ -85,6 +126,7 @@
       if (canvas.height !== h) canvas.height = h;
       resized = false;
     }
+    if (target === 1) return;
     if (!paused && pressedPin === null) {
       // Don't jump ahead after shader compilation or a long browser stall.
       const step = Math.min(.05, dt);
@@ -92,7 +134,7 @@
       moveCamera(step);
     }
     try {
-      const positions = draw(time, x, y, width, height);
+      const positions = draw(time, 0, 0, width, height, progress);
       for (const [name, pin] of pins) {
         const [u, v] = positions[name];
         pin.style.setProperty('--pin', `translate3d(${u * width}px, ${v * height}px, 0)`);
@@ -102,6 +144,7 @@
       draw = null;
       replayButton.hidden = true;
       coast.classList.remove('rendering');
+      updateFlight();
       return;
     }
     coast.classList.add('rendering');
@@ -118,31 +161,13 @@
       draw = null;
     }
     replayButton.hidden = !draw;
+    updateFlight();
     resized = true;
     last = 0;
     requestFrame();
   }
 
-  // Magnify small movements near the center. The linear part keeps the camera
-  // moving near the edges without pushing the landmarks out of the frame.
-  function mouseAxis(value, range) {
-    return range * (.7 * value + .3 * Math.tanh(5 * value));
-  }
-
-  coast.addEventListener('pointermove', event => {
-    if (paused || offscreen) return;
-    const bounds = coast.getBoundingClientRect();
-    targetX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
-    targetY = 1 - (event.clientY - bounds.top) / bounds.height * 2;
-    mouseLook = event.pointerType === 'mouse';
-    if (mouseLook) {
-      // Short and portrait layouts have less room around the four links.
-      const range = bounds.width >= 960 && bounds.height >= 640 && bounds.width >= bounds.height ? 1.8 : 1;
-      targetX = mouseAxis(targetX, range);
-      targetY = mouseAxis(targetY, range);
-    }
-  }, { passive: true });
-  const center = () => { targetX = targetY = 0; };
+  window.addEventListener('scroll', syncScroll, { passive: true });
   // Keep the scene and the link together during a press, so a moving target
   // cannot slide out from under a fingertip between pointerdown and click.
   coast.addEventListener('pointerdown', event => {
@@ -155,15 +180,7 @@
   }
   window.addEventListener('pointerup', releasePin);
   window.addEventListener('pointercancel', releasePin);
-  window.addEventListener('blur', () => { pressedPin = null; center(); });
-  coast.addEventListener('pointerleave', event => {
-    // The fixed header is a sibling layered over the sky, still inside the view.
-    if (!event.relatedTarget?.closest?.('.coast-header')) center();
-  });
-  coast.addEventListener('pointercancel', center);
-  coast.addEventListener('pointerup', event => {
-    if (event.pointerType === 'touch') center();
-  });
+  window.addEventListener('blur', () => { pressedPin = null; });
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     draw = null;
@@ -171,12 +188,14 @@
     cancelAnimationFrame(frame);
     frame = 0;
     coast.classList.remove('rendering');
+    updateFlight();
   });
   canvas.addEventListener('webglcontextrestored', start);
 
   replayButton.addEventListener('click', () => {
-    x = y = vx = vy = time = 0;
-    center();
+    progress = velocity = time = 0;
+    updateOverlay(0);
+    home.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth' });
     setPaused(false);
   });
   motionButton.addEventListener('click', () => setPaused(!paused));
@@ -190,20 +209,19 @@
     if (!paused) requestFrame();
   });
   new ResizeObserver(() => {
+    height = coast.clientHeight;
+    syncScroll();
     resized = true;
     requestFrame();
   }).observe(coast);
   new IntersectionObserver(([entry]) => {
     offscreen = !entry.isIntersecting;
     coast.classList.toggle('out-of-view', offscreen);
-    const past = entry.intersectionRatio < .75;
-    document.body.classList.toggle('past-coast', past);
-    if (past) showArtOnly(false);
     if (!offscreen) {
       last = 0;
       requestFrame();
     }
-  }, { threshold: [0, .75] }).observe(coast);
+  }).observe(coast);
   setPaused(paused);
   coast.querySelector('.scene-tools').hidden = false;
   start();

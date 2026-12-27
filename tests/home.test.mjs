@@ -26,19 +26,18 @@ const cases = [
   { width: 568, height: 320, art: 'wide' },
 ];
 
-test('Camera eases through a reversal and clears momentum on replay', async t => {
+test('Scrolling drives a reversible flight while the animation clock stays independent', async t => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   t.after(() => page.close());
   await localFiles(page);
-  // Use a fixed clock and record the real camera inputs independently of GPU speed.
   await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
   await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
   await page.route('**/assets/orbit/scene.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
       window.samples = [];
-      window.createOrbitScene = () => (time, x, y) => {
-        samples.push({ time, x, y });
+      window.createOrbitScene = () => (time, x, y, w, h, progress) => {
+        samples.push({ time, x, y, progress });
         return { summit: [.25,.6], ridge: [.75,.6], fjord: [.35,.8], inlet: [.65,.8] };
       };`
   }));
@@ -46,76 +45,82 @@ test('Camera eases through a reversal and clears momentum on replay', async t =>
   await page.clock.runFor(64);
   await page.mouse.move(1430, 450);
   await page.clock.runFor(800);
-  const right = await page.evaluate(() => samples.at(-1).x);
-  assert.ok(right > 1.75);
-  await page.evaluate(() => { samples.length = 0; });
-  await page.mouse.move(10, 450);
-  await page.clock.runFor(800);
-  const path = await page.evaluate(() => samples.map(s => s.x));
-  const steps = path.map((x, i) => (i ? path[i - 1] : right) - x);
-  assert.ok(steps[0] < .1 && steps[2] > steps[0], 'accelerate gradually');
-  assert.ok(steps.every(d => d >= -1e-6 && d < .3), 'no snap or bounce');
-  assert.ok(Math.abs(path.at(-1) + right) < .001, 'retain full travel');
-  await page.mouse.move(980, 90);
-  await page.clock.runFor(48);
+  assert.ok(await page.evaluate(() => samples.every(s => !s.x && !s.y && s.progress === 0)));
+
+  const scroll = async top => {
+    await page.evaluate(top => {
+      samples.length = 0;
+      window.scrollTo({ top, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+    }, top);
+    await page.clock.runFor(800);
+    return page.evaluate(() => samples.map(s => s.progress));
+  };
+  const down = await scroll(450);
+  assert.ok(down[0] < .04 && down[2] - down[1] > down[0], 'accelerate gradually');
+  assert.ok(down.every((p, i) => p <= .4 && (!i || p >= down[i-1])));
+  assert.ok(Math.abs(down.at(-1) - .4) < .001);
+  const time = await page.evaluate(() => samples.at(-1).time);
+  await page.clock.runFor(600);
+  assert.ok(await page.evaluate(time => samples.at(-1).time > time + .5, time));
+  const up = await scroll(0);
+  assert.ok(up.every((p, i) => p >= 0 && (!i || p <= up[i-1])));
+  assert.ok(up.at(-1) < .001);
   await page.getByRole('button', { name: 'Replay flight' }).dispatchEvent('click');
   await page.clock.runFor(80);
   const last = await page.evaluate(() => samples.at(-1));
-  assert.deepEqual([last.x, last.y], [0, 0]);
+  assert.equal(last.progress, 0);
   assert.ok(last.time < .1);
 });
 
-test('Small mouse movements shift the landscape and corner movements keep links visible', async t => {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
-  t.after(() => page.close());
-  await localFiles(page);
-  // Hold the flight at its resting pose to measure only the mouse movement.
-  const scene = await readFile('assets/orbit/scene.js', 'utf8');
-  await page.route('**/assets/orbit/scene.js', route => route.fulfill({
-    contentType: 'application/javascript',
-    body: scene + `
-      const createScene = window.createOrbitScene;
-      window.createOrbitScene = canvas => {
-        const draw = createScene(canvas);
-        return draw && ((time, ...view) => draw(window.orbitRig.intro, ...view));
-      };`
-  }));
-  await page.goto('https://portfolio.test/');
-  if (!await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
-    return t.skip('The still landscape has no camera');
-  }
-  await page.locator('#orbit').waitFor({ state: 'visible', timeout: 5000 });
-  const dot = page.locator('.inlet .landmark-dot');
-  const start = await dot.boundingBox();
-  await page.mouse.move(738, 468);
-  await page.waitForFunction(({ x, y }) => {
-    const rect = document.querySelector('.inlet .landmark-dot').getBoundingClientRect();
-    return x - rect.x > 5 && y - rect.y > 4;
-  }, start, { timeout: 4000 });
-  // The two channel lights are at the same depth. Their midpoint measures
-  // camera travel, while their separation measures the widened field of view.
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-    await page.mouse.move(720 + dx * 719, 450 + dy * 449);
-    await page.waitForFunction(({ dx, dy }) => {
-      const point = selector => document.querySelector(selector + ' .landmark-dot').getBoundingClientRect();
-      const left = point('.fjord'), right = point('.inlet');
-      const center = (left.x + right.x) / 2 + left.width / 2;
-      const moved = dx ? dx * (720 - center) > 200 : dy * (537 - point('.summit').y) > 40;
-      return moved && right.x - left.x < 1440 * .25;
-    }, { dx, dy }, { timeout: 5000 });
-  }
-  for (const side of [-1, 1]) {
-    await page.mouse.move(720 + side * 719, 450 + side * 449);
-    await page.waitForFunction(({ x, y, side }) => {
-      const rect = document.querySelector('.inlet .landmark-dot').getBoundingClientRect();
-      return (x - rect.x) * side > 100 && (y - rect.y) * side > 54;
-    }, { ...start, side }, { timeout: 4000 });
-    for (const label of await page.locator('.landmark-sign').all()) {
-      const box = await label.boundingBox();
-      assert.ok(box.x > 0 && box.y > 0 && box.x + box.width < 1440 && box.y + box.height < 900);
+for (const width of [390, 1440]) {
+  test(`Scroll through the live landscape to projects and back at ${width}px`, async t => {
+    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'no-preference' });
+    t.after(() => page.close());
+    page.setDefaultTimeout(6000);
+    await localFiles(page);
+    // Skip the intro so any movement of the projected links must come from scrolling.
+    const scene = await readFile('assets/orbit/scene.js', 'utf8');
+    await page.route('**/assets/orbit/scene.js', route => route.fulfill({
+      contentType: 'application/javascript',
+      body: scene + `
+        const createScene = window.createOrbitScene;
+        window.createOrbitScene = canvas => {
+          const draw = createScene(canvas);
+          return draw && ((time, ...view) => draw(window.orbitRig.intro + time, ...view));
+        };`
+    }));
+    await page.goto('https://portfolio.test/');
+    if (!await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+      return t.skip('The still landscape has no camera');
     }
-  }
-});
+    await page.locator('#orbit').waitFor({ state: 'visible' });
+    const dot = page.locator('.inlet .landmark-dot');
+    const start = await dot.boundingBox();
+    await page.mouse.wheel(0, 212);
+    await page.waitForFunction(y => {
+      const dot = document.querySelector('.inlet .landmark-dot');
+      const title = document.querySelector('.coast-title');
+      return dot.getBoundingClientRect().y < y - 25 && getComputedStyle(title).opacity < .3;
+    }, start.y);
+    assert.equal((await page.locator('.coast').boundingBox()).y, 0);
+    await page.keyboard.press('PageDown');
+    await page.waitForFunction(() => document.querySelector('#selected-heading').getBoundingClientRect().y < innerHeight * .65);
+    assert.ok(await page.locator('.landmarks').evaluate(n => n.inert));
+    await page.getByRole('link', { name: 'Ava Hsueh, home' }).click();
+    await page.waitForFunction(y => {
+      const dot = document.querySelector('.inlet .landmark-dot');
+      return scrollY === 0 && Math.abs(dot.getBoundingClientRect().y - y) < 1;
+    }, start.y);
+    await page.getByRole('link', { name: 'Scroll to selected projects' }).click();
+    await page.waitForFunction(() => {
+      const y = document.querySelector('#selected').getBoundingClientRect().y;
+      return Math.abs(y - document.querySelector('header').getBoundingClientRect().height) < 2;
+    });
+    await page.locator('#elodin .card-footer button').click();
+    assert.ok(await page.locator('#details-elodin').isVisible());
+  });
+}
 
 for (const { width, height, art } of cases) {
   test(`Landscape and menu at ${width}×${height}`, async t => {
@@ -169,13 +174,8 @@ for (const { width, height, art } of cases) {
     await page.touchscreen.tap(width * .5, height * .48);
     assert.equal(await links.isVisible(), false);
 
-    const summit = page.locator('.summit .landmark-dot');
-    const start = await summit.boundingBox();
+    assert.equal(await page.locator('#home').evaluate(home => home.offsetHeight), height);
     await page.getByRole('button', { name: 'Play motion' }).tap();
-    if (supports3D && width === 620) {
-      await page.mouse.move(598, 200);
-      await page.waitForFunction(x => document.querySelector('.summit .landmark-dot').getBoundingClientRect().x < x - 5, start.x);
-    }
     await page.getByRole('button', { name: 'Pause motion' }).tap();
     if (supports3D && [390, 568, 1440].includes(width)) {
       const dots = page.locator('.landmark-dot');
