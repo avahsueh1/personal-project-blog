@@ -1,4 +1,5 @@
 html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
+.scenic-home main > section { position: relative; }
 .scenic-home .selected { border: 0; padding-block: clamp(3.5rem, 6vw, 6rem); }
 .scenic-home .gallery-invitation {
   display: block;
@@ -66,6 +67,32 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
   background: linear-gradient(transparent 77%, #05061257 91%, var(--paper)),
               radial-gradient(ellipse at center, transparent 53%, #02030c33 100%);
 }
+/* The gradient scrolls up over the pinned scene. The projects start where
+   it becomes opaque, so the handoff takes just over one normal page scroll. */
+.flight {
+  --fade: 36svh;
+  --title-lift: -37vh;
+  margin-bottom: calc(-1 * var(--fade));
+}
+@supports not (height: 1svh) {
+  .flight { --fade: 36vh; }
+}
+.flight .coast { position: sticky; top: 0; }
+.flight::after {
+  content: "";
+  display: block;
+  position: relative;
+  height: calc(2 * var(--fade));
+  background: linear-gradient(transparent, var(--paper) 50%);
+  pointer-events: none;
+}
+.flight .coast-title {
+  transform: translateY(calc(var(--title-lift) * var(--scroll, 0)));
+  opacity: clamp(0, 1.08 - 4.75 * var(--scroll, 0), 1);
+}
+.flight .landmarks { opacity: clamp(0, 1.25 - 3.75 * var(--scroll, 0), 1); }
+.flight .coast-base { opacity: clamp(0, 1 - 6.25 * var(--scroll, 0), 1); }
+.flight .panorama { opacity: clamp(0, 2.35 - 2.35 * var(--scroll, 0), 1); }
 .coast-title {
   position: absolute;
   top: 28%;
@@ -199,6 +226,7 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
 .no-labels :is(.coast-header,.coast-title,.landmarks,.social-icons,.coast-down) { visibility: hidden; opacity: 0; }
 
 @media (aspect-ratio < 19/20) {
+  .flight { --title-lift: -9vh; }
   .coast-title { top: 15.5%; left: 50%; translate: -50% -50%; text-align: center; }
   .coast-title h1 { font-size: min(14.2vw, 8.7dvh); }
   .coast-title p { font-size: clamp(.78rem, min(3.4vw, 2.15dvh), 1.14rem); margin-top: .65rem; }
@@ -209,7 +237,7 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
   .landmark { --beam: clamp(1.5rem, 4.7dvh, 3.1rem); }
 }
 @media (max-width: 44rem), (max-height: 32rem) {
-  .coast-header { top: .65rem; }
+  .coast-header { --home-top: .65rem; top: var(--home-top); }
   .coast-mark { width: 2.35rem; }
   .coast-header .menu-button { font-size: .92rem; gap: .65rem; }
   .coast-header .menu-button span::before,.coast-header .menu-button span::after { width: 1.35rem; }
@@ -228,7 +256,7 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
   .coast-title h1 { font-size: 7.5dvh; }
 }
 @media (max-height: 32rem) {
-  .coast-header { top: 0; }
+  .coast-header { --home-top: 0px; }
   .coast-title p { font-size: .72rem; margin-top: .3rem; }
   .coast-title h1 { font-size: min(8.5vw, 12.6dvh); }
   .landmark { font-size: .83rem; min-width: 5.5rem; --beam: 1.05rem; }
@@ -242,7 +270,15 @@ html { scroll-padding-top: var(--header); scrollbar-gutter: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .coast-menu { animation: enter .16s ease-out; }
   .landmark-sign, .landmark-dot, .landmark-sign svg { transition: transform .22s, box-shadow .22s; }
-  .coast-title, .coast-header, .landmarks, .coast-base > :not(.scene-tools) { transition: opacity .22s, visibility .22s; }
+  .coast-header {
+    height: var(--header);
+    transition: top .35s ease, background-color .35s, border-color .35s, opacity .22s, visibility .22s;
+  }
+  .scenic-home:not(.past-coast) .coast-header {
+    top: calc(var(--home-top, clamp(.85rem, 3.6dvh, 2.85rem)) - (var(--header) - 44px) / 2);
+    border-bottom: 1px solid transparent;
+  }
+  .coast-base > :not(.scene-tools) { transition: opacity .22s, visibility .22s; }
 }
 @keyframes echo {
   from { opacity: .75; scale: .85; }

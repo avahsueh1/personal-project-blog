@@ -528,49 +528,46 @@ function createScene(canvas, destination) {
   const channel=(span)=>[[-span*waterDepth,waterDepth,0],[span*waterDepth,waterDepth,0]];
   const wideChannel=channel(.155), portraitChannel=channel(.21);
 
-  return function render(time,pan,tilt,viewportWidth=canvas.width,viewportHeight=canvas.height) {
+  return function render(time,pan,tilt,viewportWidth=canvas.width,viewportHeight=canvas.height,progress=0) {
     const w=canvas.width,h=canvas.height,aspect=w/h;
     const smooth=t=>t*t*(3-2*t);
     if(vista)time+=vista.start;
     const intro=1-smooth(Math.min(1,time/rig.intro));
     const narrow=viewportWidth/viewportHeight<.95?1:0;
-    const [cx,cy,cz]=sampleFlight(rig,time);
+    // Hold the homepage camera at the end of its approach. The clock keeps
+    // running for the planet, satellites, stars, meteors and water.
+    const flightTime=vista ? time : Math.min(time,rig.intro);
+    const [cx,cy,cz]=sampleFlight(rig,flightTime);
     const compress=vista ? vista.relief : (narrow ? .72 : 1);
-    // Near the center, keep the quick lateral movement. Toward an edge,
-    // open the field of view and shift the frustum toward the pointer.
+    // Follow the channel forward and down, banking gently around the first
+    // ridge. Keep the camera behind the closest terrain and its near plane.
+    const dive=progress*.65+smooth(progress)*.35;
+    const bend=Math.sin(Math.PI*dive);
+    const depth=cy+.43*dive;
     const wide=viewportWidth>=960&&viewportHeight>=640&&viewportWidth>=viewportHeight;
-    const range=wide ? 1.8 : 1;
-    // A resize can leave the last desktop pointer target active on a phone.
-    pan=Math.max(-range,Math.min(range,pan));
-    tilt=Math.max(-range,Math.min(range,tilt));
-    const look=v=>vista ? 0 : v/range;
-    const horizontal=look(pan), vertical=look(tilt);
-    const side=horizontal*horizontal, up=Math.max(0,vertical)**2, down=Math.min(0,vertical)**2;
-    const extent=1-(1-side)*(1-up-down);
-    const focal=1-(wide ? .25 : .18)*extent;
-    const axis=.5-(wide ? .155 : narrow ? .065 : .10)*horizontal*(.2+.8*side);
+    const focal=1+.18*dive;
+    const axis=.5-.032*bend;
     const travel=Math.min(1,Math.max(.25,(viewportWidth-210)/360));
-    const x=(cx*Math.min(1,aspect/1.36)+pan*.127*Math.min(1,aspect)/(1+1.45*side))*travel
+    const x=(cx*Math.min(1,aspect/1.36)+(pan*.127+.105*bend)*Math.min(1,aspect))*travel
       + (vista ? vista.side*Math.min(1,aspect/3) : 0);
-    const reach=wide?1:Math.min(.76,Math.max(.38,(viewportHeight-250)/380));
-    const z=cz+.039*tilt*(1-Math.abs(vertical))+reach*(.32*down-.125*up);
+    const z=cz+.039*tilt-.14*dive;
     // Raise the horizon a little in short windows to clear the bottom controls.
     const lift=.045*smooth(Math.min(1,Math.max(0,(410-viewportHeight)/90)));
-    const restTide=(vista ? vista.horizon : .343+.044*intro+lift)+.009*Math.sin(.54*(time-rig.intro));
-    const tide=restTide-.015*tilt*(1-Math.abs(vertical))+reach*(.148*down-.146*up);
+    const restTide=(vista ? vista.horizon : .343+.044*intro+lift)+.009*Math.sin(.54*(flightTime-rig.intro));
+    const tide=restTide-.015*tilt+.19*dive;
     // Interpolate the destination composition so the menu and heading stay clear of the rings.
     const blend=vista ? smooth(Math.max(0,Math.min(1,(800-viewportWidth)/340))) : 0;
     const planet=i=>vista.planet[i]*(1-blend)+vista.compact[i]*blend;
     const yScreen=(vista ? planet(1) : .693-.09*narrow-.042*intro)+.009*Math.sin(.31*time);
     const xScreen=(vista ? planet(0) : .716-.176*narrow+.036*intro)-.009*Math.sin(.41*time);
     // The distant planet drifts less than the peaks as it approaches the heading.
-    const planetX=axis+focal*(xScreen-.5)+(wide ? .095 : .073)*Math.max(0,horizontal)**3;
+    const planetX=axis+focal*(xScreen-.5)-(narrow ? 0 : .145)*dive;
     const r=focal*(vista ? Math.min(w*.2,h*planet(2)) : Math.min(w*(.174+.121*narrow),h*(.222-.063*narrow)))*(1-.19*intro+.027*Math.sin(.48*time));
     function use({p,uniforms:u},mirror){
       gl.useProgram(p);
       gl.uniform2f(u.size,w,h);
       gl.uniform2f(u.view,pan,tilt);
-      gl.uniform3f(u.camera,x,cy,z);
+      gl.uniform3f(u.camera,x,depth,z);
       gl.uniform4f(u.lens,axis,focal,vista?0:1,wide ? .225 : .095);
       gl.uniform1f(u.tide,tide);
       gl.uniform1f(u.elapsed,time);
@@ -611,8 +608,8 @@ function createScene(canvas, destination) {
 
     // Same perspective divide as the main (non-mirrored) mountain pass.
     // HTML measures Y from the top. Return fractions independent of GPU scale.
-    function project([px,depth,pz]){
-      const distance=depth-cy;
+    function project([px,py,pz]){
+      const distance=py-depth;
       return [axis+focal*(px-x/aspect)/distance,1-tide-focal*(pz*compress-z)/distance];
     }
     const [fjord,inlet]=narrow?portraitChannel:wideChannel;
