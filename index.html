@@ -9,6 +9,7 @@
       content="Ava Hsueh: UCLA student building software, exploring AI, and contributing to open-source projects."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preload" href="/assets/orbit/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/coast/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/site.css" />
     <link rel="stylesheet" href="/assets/orbit/theme.css" />
@@ -23,24 +24,18 @@
     <svg class="coast-icons" aria-hidden="true" width="0" height="0">
       <defs>
         <symbol id="icon-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-        <symbol id="icon-projects" viewBox="0 0 24 24"><path d="M3 18.5v-13a1.5 1.5 0 0 1 1.5-1.5h5l2.5 3h7.5A1.5 1.5 0 0 1 21 8.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></symbol>
-        <symbol id="icon-experience" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11q10 5 20 0M12 12v3"/></symbol>
-        <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 20v-1c0-3.4 3.6-5.5 8-5.5s8 2.1 8 5.5v1z"/></symbol>
-        <symbol id="icon-gallery" viewBox="0 0 24 24"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
-        <symbol id="icon-resume" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></symbol>
-        <symbol id="icon-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+        <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
         <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
         <symbol id="icon-pause" viewBox="0 0 24 24"><path stroke-width="2.8" d="M8 5v14M16 5v14"/></symbol>
         <symbol id="icon-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
-        <symbol id="icon-hide" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-        <symbol id="icon-show" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+        <symbol id="icon-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9.5 5.5Q17 3 22 12q-1 2-3 4M6 6.5Q3.5 8 2 12q7 11 15 5M10 10a3 3 0 0 0 4 4"/></symbol>
+        <symbol id="icon-show" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></symbol>
       </defs>
     </svg>
     <header class="coast-header">
       <a class="coast-mark" href="#home" aria-label="Ava Hsueh, home">
         <svg aria-hidden="true" viewBox="0 0 68 40" fill="currentColor">
-          <path d="M1 36 22 4h6l5 32h-6l-1-7H13l3.4-5h8.8l-2-13L8 36z"/>
-          <path d="M35 36 43 4h6l-3.3 13h12.2L61 4h6l-8 32h-6l3.6-14H44.4L41 36z"/>
+          <use href="/assets/orbit/icons.svg#mark" />
         </svg>
       </a>
       <nav aria-label="Main navigation">
@@ -48,11 +43,11 @@
           Menu<span aria-hidden="true"></span>
         </button>
         <ul class="coast-menu" id="nav-links">
-          <li><a href="/projects.html"><svg class="line-icon" aria-hidden="true"><use href="#icon-projects" /></svg>Projects</a></li>
-          <li><a href="/experience.html"><svg class="line-icon" aria-hidden="true"><use href="#icon-experience" /></svg>Experience</a></li>
-          <li><a href="#about"><svg class="line-icon" aria-hidden="true"><use href="#icon-about" /></svg>About me</a></li>
-          <li><a href="/gallery.html"><svg class="line-icon" aria-hidden="true"><use href="#icon-gallery" /></svg>Gallery</a></li>
-          <li><a href="/resume.html"><svg class="line-icon" aria-hidden="true"><use href="#icon-resume" /></svg>Résumé</a></li>
+          <li><a href="/projects.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-projects" /></svg>Projects</a></li>
+          <li><a href="/experience.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-experience" /></svg>Experience</a></li>
+          <li><a href="#about"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-about" /></svg>About me</a></li>
+          <li><a href="/gallery.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-gallery" /></svg>Gallery</a></li>
+          <li><a href="/resume.html"><svg class="line-icon" aria-hidden="true"><use href="/assets/orbit/icons.svg#icon-resume" /></svg>Résumé</a></li>
         </ul>
       </nav>
     </header>
@@ -70,7 +65,7 @@
         </div>
         <div class="coast-title">
           <h1 id="coast-title">Ava Hsueh</h1>
-          <p>Software &amp; AI Engineering <span aria-hidden="true">/</span> UCLA</p>
+          <p>Software &amp; AI Engineering <span aria-hidden="true"></span> UCLA</p>
         </div>
         <nav class="landmarks" aria-label="Explore the landscape">
           <a class="landmark summit" href="/projects.html">
@@ -130,7 +125,7 @@
                 <path d="m3 6 9 7 9-7"></path></svg
             ></a>
           </div>
-          <a class="coast-down" href="#selected" aria-label="Scroll to selected projects"><svg class="line-icon" aria-hidden="true"><use href="#icon-down" /></svg></a>
+          <a class="coast-down" href="#selected" aria-label="Scroll to selected projects"><span>Scroll to explore</span><svg class="line-icon" aria-hidden="true"><use href="#icon-down" /></svg></a>
           <div class="scene-tools" hidden>
             <button type="button" id="coast-replay" aria-label="Replay flight" title="Replay flight">
               <svg class="line-icon" aria-hidden="true"><use href="#icon-replay" /></svg>
@@ -256,10 +251,10 @@
       </section>
       <section class="gallery-invitation wrap" aria-labelledby="gallery-heading">
         <div>
-          <h2 id="gallery-heading">Life outside the code.</h2>
+          <h2 id="gallery-heading">Life outside the code</h2>
           <p>My people, my dogs, and the little things I love.</p>
         </div>
-        <a href="/gallery.html">Visit my gallery
+        <a href="/gallery.html"><span>Visit my gallery</span>
           <span class="gallery-stack" aria-hidden="true">
             <img src="/assets/gallery/iceland/canyon.jpg" loading="lazy" decoding="async" width="176" height="210" alt="" />
             <img src="/assets/gallery/africa/elephants.jpg" loading="lazy" decoding="async" width="176" height="210" alt="" />

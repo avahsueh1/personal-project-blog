@@ -3,14 +3,14 @@
 .gallery-tabs { gap: clamp(1.3rem, 3vw, 2.5rem); }
 .gallery-tabs button {
   color: var(--muted); gap: .55rem; padding: .7rem .35rem 1.05rem;
-  font: 700 1.05rem/1.6 Manrope, "Segoe UI", sans-serif;
-  border-bottom: 3px solid transparent;
+  font: 550 1rem/1.6 Manrope, "Segoe UI", sans-serif;
+  border-bottom: 2px solid transparent;
 }
 .gallery-tabs .icon { width: 21px; height: 21px; }
 .gallery-tabs button:hover, .gallery-tabs [aria-selected=true] { color: var(--accent); }
 .gallery-tabs [aria-selected=true] { border-color: currentColor; }
-.toolbar .switch { position: absolute; right: 0; bottom: .65rem; padding: 3px; }
-.toolbar .switch button { font-size: 0; gap: 0; padding: 0; width: 42px; min-height: 38px; }
+.toolbar .switch { position: absolute; right: 0; bottom: .65rem; padding: 2px; }
+.toolbar .switch button { font-size: 0; gap: 0; padding: 0; width: 44px; min-height: 44px; }
 .toolbar .switch .icon { display: block; }
 #gallery-filters { padding-block: .75rem; }
 
@@ -35,8 +35,7 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 #travel-panel .wrap, .atlas { height: 100%; }
 .atlas {
   position: relative; isolation: isolate; container-type: size;
-  border: 1px solid #3a4367; border-radius: 13px; overflow: hidden;
-  box-shadow: 0 14px 32px -16px #01020bab;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
 }
 #travel-map {
   height: 100%; background-color: #0c1228;
@@ -54,10 +53,10 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 .map-actions, .compass, .map-credit { position: absolute; z-index: 1000; }
 .map-actions {
   top: 52%; transform: translateY(-50%); left: .75rem; display: grid; background: #1d2645;
-  border-radius: 10px; box-shadow: 0 1px 6px #0306167d;
+  border-radius: var(--radius); box-shadow: 0 1px 6px #0306167d;
 }
 .map-actions button {
-  display: grid; place-items: center; width: 43px; height: 43px;
+  display: grid; place-items: center; width: 44px; height: 44px;
   color: var(--ink); font: 400 1.6rem/1 Arial, sans-serif;
 }
 .map-actions button + button { border-top: 1px solid var(--line); }
@@ -71,7 +70,7 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 /* Connect each print to its anchor, even when nearby prints fan out. */
 #map-back {
   position: absolute; z-index: 1000; top: 1rem; left: 1rem;
-  background: #1d2645; box-shadow: 0 1px 6px #0306167d; border-radius: 2rem;
+  background: var(--tint); box-shadow: 0 1px 6px #0306167d; border-radius: var(--radius);
   color: var(--ink); font: 700 .9rem/1.4 Manrope, sans-serif; padding: .65rem 1rem;
 }
 #map-back:hover { color: var(--accent); }
@@ -105,13 +104,13 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 .map-print {
   display: block; position: absolute; width: calc(var(--size) * var(--scale)); top: calc(50% - var(--rise)); left: calc(50% + var(--offset));
   transform: translate(-50%, -50%) rotate(var(--tilt)); padding: 6px 6px 7px;
-  color: var(--ink); background: #242b49; border-radius: 2px;
+  color: var(--ink); background: #1a1e30; border-radius: 2px;
   box-shadow: 0 2px 4px #0000005c, 1px 8px 18px #05091ab0;
   text-align: center; font: 600 clamp(.72rem, min(1.27cqw, 2.65cqh), .94rem)/1.35 Manrope, sans-serif;
 }
 .stack .map-print::before {
   content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(-11deg);
-  background: #303958; box-shadow: 0 2px 5px #0006;
+  background: #282f4c; box-shadow: 0 2px 5px #0006;
 }
 :is(.west, .europe, .lower-left, .upper-right).stack .map-print::before { transform: rotate(10deg); }
 #travel-map .map-print img { margin-bottom: 6px; width: 100%; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 25%; }
@@ -176,13 +175,16 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
   .toolbar:has(.switch[hidden]) { justify-content: center; }
 }
 @media (max-width: 36rem) {
-  .toolbar { flex-wrap: wrap; justify-content: center; }
-  .gallery-tabs { width: 100%; }
-  .gallery-tabs button { font-size: 1rem; padding: .5rem .25rem .8rem; }
-  .toolbar .switch { position: absolute; bottom: -3.85rem; right: 50%; transform: translateX(50%); background: #171c31; }
-  #pinboard-panel { padding-top: 4.25rem; border-top: 1px solid var(--line); }
-  #pinboard-panel .surface { border-top: none; }
-  .toolbar .switch button { width: 48px; min-height: 40px; }
+  .gallery-tabs { gap: clamp(.8rem, 4vw, 1.4rem); }
+  .gallery-tabs button { min-height: 58px; font-size: .94rem; padding: .6rem 0; }
+  .gallery-tabs .icon { display: none; }
+  .toolbar .switch { margin-bottom: .4rem; }
+  .toolbar:has(.switch[hidden]) { justify-content: start; }
+}
+@media (max-width: 22rem) {
+  .gallery-tabs { gap: .7rem; }
+  .gallery-tabs button { font-size: .84rem; }
+  .toolbar .switch { gap: 0; padding: 0; }
 }
 @media (max-height: 32rem) and (min-width: 35rem) {
   body:has(#travel-panel:not([hidden])) { --header: 3rem; }

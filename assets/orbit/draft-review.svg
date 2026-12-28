@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192" fill="none">
+  <title>Collecting source material, drafting a document and reviewing it</title>
+  <g stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M61 33C95 33 88 82 122 82M61 127C95 127 88 82 122 82H61m166 0h43m-9-8 9 8-9 8" stroke="#7585ba"/>
+    <g stroke="#c2ccff" fill="#1f2846">
+      <path d="M12 17h18l7 7h24v27H12z"/>
+      <rect x="12" y="64" width="49" height="34" rx="3"/>
+      <path d="m15 94 12-13 8 7 9-10 14 16"/>
+      <circle cx="26" cy="74" r="3"/>
+      <path d="M12 112h49v28H34l-11 9v-9H12z"/>
+      <path d="M22 122h29m-29 8h17"/>
+      <path d="M132 31h64l21 21v80h-85z"/>
+      <path d="M196 31v21h21m-69 8h25m-25 16h51m-51 12h51m-51 12h37m-37 12h29"/>
+    </g>
+    <g stroke="#92ebdb">
+      <circle cx="308" cy="82" r="34" fill="#12302e"/>
+      <path d="m291 82 11 11 23-24" stroke-width="4"/>
+    </g>
+  </g>
+  <g fill="#dbe2ff" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+    <text x="37" y="179">Sources</text>
+    <text x="174" y="179">Draft</text>
+    <text x="308" y="179">Review</text>
+  </g>
+</svg>

@@ -6,6 +6,7 @@
     <title>Projects | Ava Hsueh</title>
     <meta name="description" content="Explore Ava Hsueh's software, AI, robotics, and data projects." />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preload" href="/assets/orbit/newsreader.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/coast/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/site.css" />
     <script src="/assets/site.js" defer></script>
@@ -20,8 +21,7 @@
     <header class="site-header coast-header">
       <a class="coast-mark" href="/" aria-label="Ava Hsueh, home">
         <svg aria-hidden="true" viewBox="0 0 68 40" fill="currentColor">
-          <path d="M1 36 22 4h6l5 32h-6l-1-7H13l3.4-5h8.8l-2-13L8 36z"/>
-          <path d="M35 36 43 4h6l-3.3 13h12.2L61 4h6l-8 32h-6l3.6-14H44.4L41 36z"/>
+          <use href="/assets/orbit/icons.svg#mark" />
         </svg>
       </a>
       <nav aria-label="Main navigation">
@@ -47,8 +47,8 @@
           ><button type="button" aria-pressed="false">AI &amp; ML</button
           ><button type="button" aria-pressed="false">Robotics</button
           ><button type="button" aria-pressed="false">Data</button>
+          <span id="filter-count" role="status"></span>
         </div>
-        <p id="filter-count" class="sr-only" role="status"></p>
         <div class="project-list">
           <article class="project" id="elodin" data-category="Robotics">
             <button
@@ -147,9 +147,7 @@
           </article>
           <article class="project" id="mujoco" data-category="Robotics">
             <div aria-hidden="true" class="card-preview">
-              <span aria-label="Workflow illustration" class="mini-workflow"
-                ><span>Robot model</span><span>Validated plan</span><span>MuJoCo replay</span></span
-              >
+              <img alt="" loading="lazy" src="/assets/orbit/motion-plan.svg" />
             </div>
             <h2>Fusion-to-MuJoCo Harness</h2>
             <p>
@@ -185,10 +183,10 @@
           </article>
           <article class="project" id="qdrant" data-category="Software">
             <div aria-hidden="true" class="card-preview">
-              <span aria-label="Workflow illustration" class="mini-workflow"
-                ><span>Complete filenames</span><span>Correct grouping</span
-                ><span>Accurate reports</span></span
-              >
+              <code class="path-diff">
+                <span class="removed">− 1.mmap</span>
+                <span class="added">+ /qdrant/vector_storage/<b>chunk 1.mmap</b></span>
+              </code>
             </div>
             <h2>Qdrant Diagnostics</h2>
             <p>I fixed a bug that misread filenames with spaces and skewed memory reports.</p>
@@ -250,9 +248,7 @@
           </article>
           <article class="project" id="automation" data-category="AI &amp; ML">
             <div aria-hidden="true" class="card-preview">
-              <span aria-label="Workflow illustration" class="mini-workflow"
-                ><span>Gather context</span><span>Prepare a draft</span><span>Human review</span></span
-              >
+              <img alt="" loading="lazy" src="/assets/orbit/draft-review.svg" />
             </div>
             <h2>Agentic Workflow Automation</h2>
             <p>
