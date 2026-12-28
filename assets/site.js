@@ -45,6 +45,36 @@ matchMedia('(max-width: 47rem)').addEventListener('change', () => {
 });
 window.addEventListener('pageshow', closeMenu);
 
+// Keep the full study index available without JavaScript. On small screens
+// expose the same links through a disclosure so the current study comes first.
+const studies = document.querySelector('.study-nav');
+if (studies) {
+  const compact = matchMedia('(max-width: 56rem)');
+  const disclosure = document.createElement('details');
+  const summary = document.createElement('summary');
+  const current = document.createElement('span');
+  current.textContent = studies.querySelector('[aria-current]').textContent;
+  summary.append('Elodin studies', current);
+  disclosure.append(summary);
+  function layoutStudies() {
+    if (compact.matches) {
+      disclosure.open = false;
+      studies.before(disclosure);
+      disclosure.append(studies);
+    } else if (disclosure.isConnected) {
+      disclosure.replaceWith(studies);
+    }
+  }
+  layoutStudies();
+  compact.addEventListener('change', layoutStudies);
+  disclosure.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && disclosure.open) {
+      disclosure.open = false;
+      summary.focus();
+    }
+  });
+}
+
 const filters = document.querySelector('.filters');
 if (filters) {
   const projects = document.querySelectorAll('.project');
@@ -58,9 +88,10 @@ if (filters) {
       project.hidden = category !== 'All' && project.dataset.category !== category;
       if (!project.hidden) visible++;
     });
-    count.textContent = visible + (visible === 1 ? ' project' : ' projects') + ' shown';
+    count.textContent = visible + (visible === 1 ? ' project' : ' projects');
   }
   buttons.forEach(button => button.addEventListener('click', () => filterBy(button)));
+  filterBy(buttons[0]);
   filters.hidden = false;
 
   // A link from a study can target an item hidden by an earlier filter.

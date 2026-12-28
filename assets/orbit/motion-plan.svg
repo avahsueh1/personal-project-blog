@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 192">
+  <title>Illustration of a jointed arm moving between two poses</title>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#465072"/>
+    </pattern>
+    <g id="joint" fill="#192039" stroke="#d4ddff" stroke-width="2">
+      <circle r="12"/>
+      <circle r="4" fill="#c5d0ff"/>
+    </g>
+    <g id="tool" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0v13m-14 20v-9l9-11H5l9 11v9"/>
+      <circle r="7" fill="#101322"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h360v192H0z"/>
+  <g stroke-linecap="round" fill="none">
+    <g stroke="#68759c" stroke-width="2" stroke-dasharray="4 5">
+      <path d="M109 150l95-43 93-32"/>
+      <use href="#tool" x="297" y="75" stroke-dasharray="none"/>
+    </g>
+    <g stroke="#d4ddff">
+      <path d="M36 173h142" opacity=".6"/>
+      <path d="M78 172v-7h62v7m-50-7 8-17h22l8 17" stroke-width="2" fill="#464f79"/>
+      <path d="M109 150l37-97 96-24" stroke-width="16" stroke-linejoin="round"/>
+      <path d="M109 150l37-97 96-24" stroke-width="12" stroke-linejoin="round" stroke="#525f94"/>
+      <use href="#joint" x="109" y="150"/>
+      <use href="#joint" x="146" y="53"/>
+      <use href="#tool" x="242" y="29"/>
+    </g>
+    <path d="M255 21q40-2 48 35m-9-6 9 7 4-11" stroke="#88e3d9" stroke-width="2.5"/>
+    <g stroke="#88e3d9" stroke-width="1.5">
+      <path d="M32 50V20m-4 6 4-6 4 6m-4 24h30l-6-4m6 4-6 4"/>
+    </g>
+  </g>
+</svg>
