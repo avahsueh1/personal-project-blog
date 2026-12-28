@@ -250,7 +250,9 @@ for (const width of [390, 1360]) {
       assert.equal(await page.locator('.coast-menu [aria-current]').getAttribute('href'), '/' + destination + '.html');
       await page.keyboard.press('Escape');
       if (destination === 'projects') {
+        assert.equal(await page.locator('#filter-count').textContent(), '12 projects');
         await page.getByRole('button', { name: 'Robotics', exact: true }).click();
+        assert.equal(await page.locator('#filter-count').textContent(), '3 projects');
         assert.equal(await page.locator('.project:visible:not([data-category="Robotics"])').count(), 0);
         await page.locator('#elodin .card-footer button').click();
         assert.ok(await page.locator('#details-elodin').isVisible());
@@ -269,3 +271,32 @@ for (const width of [390, 1360]) {
     assert.deepEqual(errors, []);
   });
 }
+
+test('Study navigation follows the current page and adapts to resizing', async t => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 667 }, reducedMotion: 'reduce' });
+  t.after(() => page.close());
+  await localFiles(page);
+  await page.goto('https://portfolio.test/elodin.html');
+  const toggle = page.locator('.study summary');
+  const links = page.locator('.study-nav a:visible');
+  await toggle.press('Enter');
+  assert.equal(await links.count(), 9);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  assert.equal(await links.count(), 0);
+  assert.ok(await toggle.evaluate(node => node === document.activeElement));
+  await toggle.click();
+  await links.filter({ hasText: 'Replanning' }).click();
+  await page.waitForURL('**/continuous-descent.html');
+  assert.match(await toggle.textContent(), /Replanning/);
+  await page.locator('#batch').selectOption('18433');
+  assert.match(await page.locator('#compare').textContent(), /128/);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await links.first().waitFor();
+  assert.equal(await links.count(), 9);
+  assert.equal(await page.locator('.study-nav [aria-current]').textContent(), 'Replanning');
+  await page.setViewportSize({ width: 375, height: 667 });
+  await toggle.waitFor();
+  assert.equal(await links.count(), 0);
+  assert.equal(await page.locator('#batch').inputValue(), '18433');
+});

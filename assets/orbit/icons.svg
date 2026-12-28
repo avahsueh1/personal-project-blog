@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 68 40">
+  <path d="M0 38v-1.3c3.4-.3 4.3-1.2 5.8-5L18 2h1.6l12.7 31c1 2.5 1.9 3.5 4.4 3.7V38H22v-1.3c4.7-.2 5.1-1.1 4-4l-3.1-7.9H10.7L8 32c-1.3 3.4-.4 4.4 4.2 4.7V38zm11.4-15h10.8L16.9 9.3Z"/>
+  <path d="M29 3h15v1.3c-4.4.3-4.9.8-4.9 4.8v10h17.4v-10c0-4-.5-4.5-4.9-4.8V3h15v1.3c-4.4.3-4.9.8-4.9 4.8V32c0 3.9.5 4.4 4.9 4.7V38h-15v-1.3c4.4-.3 4.9-.8 4.9-4.7V21H39.1v11c0 3.9.5 4.4 4.9 4.7V38H29v-1.3c4.4-.3 4.9-.8 4.9-4.7V9.1c0-4-.5-4.5-4.9-4.8Z"/>
+  </symbol>
   <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="icon-projects" viewBox="0 0 24 24"><path d="M3 18.5v-13a1.5 1.5 0 0 1 1.5-1.5h5l2.5 3h7.5A1.5 1.5 0 0 1 21 8.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 10h18"/></symbol>
   <symbol id="icon-experience" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 11q10 5 20 0M12 12v3"/></symbol>

@@ -1,23 +1,22 @@
-.intro > span { margin-top: .38rem; color: #d1d6ee; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.intro > span { color: var(--deep); font-size: clamp(1rem, 1.35vw, 1.16rem); }
 
 .toolbar, .switch, .switch button, #gallery-filters {
   display: flex; justify-content: center; align-items: center;
 }
 .toolbar, #gallery-filters { padding-bottom: 1.3rem; }
-.switch button, #gallery-filters button { font: 700 .9rem/1.35 Manrope, "Segoe UI", sans-serif; }
-.switch button { gap: .48rem; min-height: 42px; padding: 0 1.05rem; border-radius: 2rem; }
+.switch button, #gallery-filters button { font: 550 .9rem/1.35 Manrope, "Segoe UI", sans-serif; }
+.switch button { gap: .48rem; min-height: 44px; padding: 0 1.05rem; border-radius: .22rem; }
 #gallery-filters { flex-wrap: wrap; gap: .5rem 1.25rem; }
-#gallery-filters button { min-height: 40px; color: var(--muted); border-bottom: 2px solid transparent; }
+#gallery-filters button { min-height: 44px; color: var(--muted); border-bottom: 2px solid transparent; }
 #gallery-filters button[aria-pressed=true] { color: var(--accent); border-color: currentColor; }
 #gallery-status:not(:empty) { text-align: center; padding-bottom: 1rem; color: var(--muted); }
 .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.switch { border-radius: 2rem; background: var(--tint); padding: 4px; gap: 2px; }
+.switch { border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); padding: 3px; gap: 2px; }
 .switch button { color: var(--muted); }
 .switch button:hover { color: var(--accent); }
-.switch [aria-pressed=true], .switch [aria-pressed=true]:hover { background: #c0ccff; color: #080c21; }
+.switch [aria-pressed=true], .switch [aria-pressed=true]:hover { background: #343d60; color: var(--ink); }
 .surface { min-height: 55vh; padding-block: 1.5rem 4rem; border-top: 1px solid var(--line); }
 [data-layout=pinboard] .surface {
-  background: radial-gradient(ellipse at 45% 0%, #1c2244a6, transparent 55%);
   padding-block: 2.8rem 1.5rem;
 }
 .print-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.7rem 1.1rem; align-items: start; }
@@ -57,14 +56,15 @@
   position: relative;
   padding: clamp(9px, .85vw, 12px);
   transform: rotate(var(--angle));
-  border-radius: 7px;
-  background: linear-gradient(140deg, #242b48, #111628);
-  box-shadow: 0 0 0 1px #abbbff38, 0 14px 30px -10px #000a;
+  border-radius: 2px;
+  background: #1a1e30;
+  box-shadow: 0 0 0 1px #dbe0ff30, 0 6px 14px #0004;
 }
 [data-layout=pinboard] .print img { aspect-ratio: var(--ratio); border-radius: 1px; }
 [data-layout=pinboard] .print span {
-  font-size: clamp(.9rem, 1.1vw, 1.05rem);
-  padding: .85em .22em .35em;
+  font: 400 clamp(1.05rem, 1.45vw, 1.35rem)/1.2 var(--serif);
+  padding: .85em .15em .15em;
+  text-wrap: balance;
 }
 .print:nth-child(8n+2) { --angle: 2.7deg; margin-top: 18px; }
 .print:nth-child(8n+3) { --angle: -1.9deg; }
@@ -74,11 +74,12 @@
 .print:nth-child(8n+7) { --angle: 3.4deg; }
 .print:nth-child(8n+8) { --angle: -2.6deg; }
 [data-layout=grid] .print { margin-top: 0; }
-/* A point of light holds each print. */
+/* The pin sits in the top margin of each print. */
 [data-layout=pinboard] .print::after {
-  content: ""; position: absolute; top: -4px; left: calc(50% - 4px);
-  border-radius: 50%; width: 8px; height: 8px; pointer-events: none;
-  background: #edf1ff; box-shadow: 0 0 0 4px #acbaff24, 0 0 10px 2px #a9c2ffbd;
+  content: ""; position: absolute; top: 1px; left: calc(50% - 4px);
+  width: 8px; height: 8px; pointer-events: none;
+  border-radius: 50%; background: #bdc9e9;
+  box-shadow: inset 1px 1px 1px #fff9, inset -1px -2px 2px #475474, 0 2px 3px #0009;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .print { transition: transform .23s, box-shadow .23s; }
@@ -89,7 +90,7 @@
 /* Screen-fitted frames share navigation with the enlarged view. */
 .stage { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 1rem; align-items: center; justify-items: center; }
 .stage img { width: 100%; height: clamp(16rem, 100svh - 31rem, 44rem); object-fit: contain; }
-.round { border-radius: 50%; background: var(--panel); border: 1px solid #3b456d; color: var(--ink); width: 44px; height: 44px; font: 400 1.9rem/.9 Arial, sans-serif; }
+.round { border-radius: 50%; background: var(--panel); border: 1px solid var(--line); color: var(--ink); width: 44px; height: 44px; font: 400 1.9rem/.9 Arial, sans-serif; }
 .round:hover { color: var(--accent); background: var(--tint); }
 .round:disabled { visibility: hidden; }
 #enlarge { width: 100%; cursor: zoom-in; }
@@ -140,9 +141,9 @@
   .surface .print-row.pair { grid-template-columns: minmax(0, 1fr); }
   .switch button { font-size: .82rem; gap: .35rem; padding-inline: clamp(.4rem, 2.6vw, .85rem); }
   [data-layout=pinboard] .print-row { column-gap: 1.15rem; }
-  [data-layout=pinboard] .print { padding: 6px; }
-  [data-layout=pinboard] .print span { font-size: clamp(.78rem, 3.3vw, .95rem); }
-  [data-layout=pinboard] :is(.trio, .pair) .print span { font-size: clamp(.91rem, 3.8vw, 1rem); }
+  [data-layout=pinboard] .print { padding: 10px 6px 6px; }
+  [data-layout=pinboard] .print span { font-size: clamp(.94rem, 4vw, 1.12rem); }
+  [data-layout=pinboard] :is(.trio, .pair) .print span { font-size: clamp(1rem, 4vw, 1.2rem); }
   .print span { font-size: 1.08rem; }
   .stage { grid-template-columns: 1fr 1fr; row-gap: .8rem; }
   .stage > :is(img, video, #enlarge) { grid-area: 1/1/2/-1; }
