@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Experience | Ava Hsueh</title>
-    <meta name="description" content="Ava Hsueh’s contributions at OrgOrg and MealStretch." />
+    <meta name="description" content="Ava Hsueh’s engineering work on Brighter Finance and Brighter Robots at Mandalena LLC, plus OrgOrg and MealStretch." />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preload" href="/assets/coast/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/site.css" />
@@ -40,6 +40,84 @@
     </header>
     <main class="wrap page experience" id="main">
       <h1>Experience</h1>
+      <article id="brighter-finance">
+        <div class="company">
+          <img alt="" width="48" height="48" src="/assets/brighter-finance-logo.svg" />
+          <div>
+            <h2>Brighter Finance</h2>
+            <span class="employer">Mandalena LLC</span>
+            <span class="active-tag">Active</span>
+          </div>
+        </div>
+        <div>
+          <div class="contribution">
+            <p>
+              As a full-stack developer intern, I build tools that help 250+ users compare companies
+              and trace answers from Ask Brighter back to published research.
+            </p>
+            <span class="project-tech">TypeScript / Next.js / Supabase / Python / Redis / AWS</span>
+          </div>
+          <details>
+            <summary>What I worked on</summary>
+            <ul>
+              <li>
+                <strong>Source citations.</strong> I indexed about 1,200 passages so Ask Brighter can
+                cite its sources. In the latest evaluation, the search returned the correct source
+                for 37 of 40 questions.
+              </li>
+              <li>
+                <strong>Search speed.</strong> I added Redis caching. In a 20-run benchmark, median
+                search time fell from 346 ms to 6.9 ms with identical results.
+              </li>
+              <li>
+                <strong>Daily updates.</strong> I automated updates to more than 80,000 data points
+                across 12 companies with Python.
+              </li>
+              <li>
+                <strong>Deployment.</strong> I deployed the research API and a background indexing
+                worker on AWS EC2. I kept the Redis job queue separate from the cache so clearing
+                cached results wouldn’t discard pending jobs.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </article>
+      <article id="brighter-robots">
+        <div class="company">
+          <img alt="" width="48" height="48" src="/assets/brighter-robots-logo.svg" />
+          <div>
+            <h2>Brighter Robots</h2>
+            <span class="employer">Mandalena LLC</span>
+          </div>
+        </div>
+        <div>
+          <div class="contribution">
+            <p>
+              I worked on SiteFit, where businesses can test a robot’s route through a 3D model
+              of their workspace before buying it.
+            </p>
+            <span class="project-tech">Next.js / TypeScript / Supabase / pgvector / AWS Lambda</span>
+          </div>
+          <details>
+            <summary>What I worked on</summary>
+            <ul>
+              <li>
+                <strong>Project dashboard.</strong> I helped redesign the dashboard so teams could
+                keep separate scans, conversations and assessment progress for each facility.
+              </li>
+              <li>
+                <strong>AI assistant.</strong> I built a search system that lets Mia look up a client’s
+                project details while keeping each client’s data private.
+              </li>
+              <li>
+                <strong>Image processing.</strong> I moved warehouse photo analysis to background
+                jobs. All six test images finished processing on the live site after the change.
+                All six had timed out before.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </article>
       <article id="orgorg">
         <div class="company">
           <img
@@ -51,13 +129,16 @@
             src="/assets/orgorg.png"
             width="56"
           />
-          <h2>OrgOrg</h2>
-          <span class="active-tag">Active</span>
+          <div>
+            <h2>OrgOrg</h2>
+            <span class="active-tag">Active</span>
+          </div>
         </div>
         <div>
           <div class="contribution">
             <p>
-              I improve financial reporting and investor follow-up workflows in a startup-management platform.
+              As a software engineering intern, I help founders track spending, estimate how long
+              their cash will last and follow up after investor meetings.
             </p>
             <span class="project-tech">TypeScript / Next.js / React / Convex / Google OAuth</span>
           </div>
@@ -65,15 +146,19 @@
             <summary>What I worked on</summary>
             <ul>
               <li>
-                <strong>Financial summaries:</strong> Fixed conflicting spending and cash-runway figures by
-                aligning the financial inputs used across the platform.
+                <strong>Financial summaries.</strong> I made the dashboards use the same inputs for
+                monthly spending and cash runway, then added eight regression tests.
               </li>
               <li>
-                <strong>Investor-meeting reminders:</strong> Built Convex-backed reminders that prompt
-                founders to record overdue meeting notes while preventing duplicate notifications.
+                <strong>Investor reminders.</strong> I grouped overdue meeting notes by fundraising
+                round and used Convex to prevent duplicate alerts.
               </li>
               <li>
-                <strong>Windows development:</strong> Fixed Node.js exit crashes and stalled process restarts
+                <strong>CRM testing.</strong> I wrote 31 tests that caught all 43 bugs deliberately
+                introduced during mutation testing.
+              </li>
+              <li>
+                <strong>Windows development.</strong> I fixed Node.js exit crashes and stalled process restarts
                 so developers could run the platform locally in PowerShell and Git Bash.
               </li>
             </ul>
@@ -105,15 +190,15 @@
             <summary>What I worked on</summary>
             <ul>
               <li>
-                <strong>Password security:</strong> Removed readable household passwords from storage and
+                <strong>Password security.</strong> I removed readable household passwords from storage and
                 admin screens while preserving hashed credentials used for login.
               </li>
               <li>
-                <strong>Account-flow validation:</strong> Checked account creation and login with 18
+                <strong>Account testing.</strong> I checked account creation and login with 18
                 integration checks and 11 automated tests.
               </li>
               <li>
-                <strong>Codebase maintenance:</strong> Resolved 22 lint errors and helped debug workflows
+                <strong>Codebase maintenance.</strong> I resolved 22 lint errors and helped debug workflows
                 across the platform’s connected services.
               </li>
             </ul>

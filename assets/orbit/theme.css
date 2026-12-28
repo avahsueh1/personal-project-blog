@@ -296,7 +296,9 @@
   box-shadow: 0 0 0 6px #9cb4ff18, 0 0 0 7px #b8ccff66, 0 0 22px 3px #91afffa6;
 }
 .orbit .experience :target::after { box-shadow: 0 0 0 6px #9cb4ff50, 0 0 20px 6px #91afff99; }
-.orbit .company img { background: #f3f5ff; }
+.orbit .company { flex-wrap: nowrap; }
+.orbit .company img { flex: none; background: #f3f5ff; }
+.orbit .employer { color: var(--muted); font-size: .875rem; margin-right: .65rem; }
 .orbit #orgorg .company img { padding: .46rem; }
 .orbit .active-tag { color: #8adeca; font-weight: 600; }
 .orbit .experience :is(details li, .contribution p) { color: #d6dbee; }
