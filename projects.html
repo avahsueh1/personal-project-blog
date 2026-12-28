@@ -88,7 +88,7 @@
               <img alt="" decoding="async" loading="lazy" src="/assets/brighter-finance-screen.png" />
             </div>
             <h2>Brighter Finance</h2>
-            <p>Financial dashboards and an AI research assistant that cites its sources.</p>
+            <p>I built tools to compare company data and ask questions about published research.</p>
             <div class="card-footer">
               <button type="button" data-project-dialog="details-brighter-finance" aria-haspopup="dialog">
                 View details<span class="sr-only"> for Brighter Finance</span>
@@ -96,7 +96,7 @@
               <a
                 aria-label="Live demo · Brighter Finance"
                 class="project-link demo-link"
-                href="https://brighterfinance.co/demo"
+                href="https://brighterfinance.com/demo"
                 rel="noopener noreferrer"
                 target="_blank"
                 >Live demo</a
@@ -398,8 +398,8 @@
             <li>It is simulation-only: synthetic faults and noise, with no physical drone validation.</li>
             <li>Implementation and experiment preparation are AI-assisted.</li>
             <li>
-              I also contributed a yaw-headroom correction to Elodin, preserving roll and pitch authority
-              under yaw saturation, with regression coverage.
+              Elodin merged seven of my pull requests. I fixed a motor mixer sign error, corrected
+              how the simulator calculates rotor torque and made each propeller spin at its simulated speed.
             </li>
           </ul>
         </section>
@@ -438,7 +438,7 @@
           <h2 id="dialog-title-brighter-finance">Brighter Finance</h2>
           <a
             class="project-link demo-link"
-            href="https://brighterfinance.co/demo"
+            href="https://brighterfinance.com/demo"
             rel="noopener noreferrer"
             target="_blank"
             >Open demo</a
@@ -465,31 +465,31 @@
             width="1270"
           />
         </a>
-        <span class="status">Internship · Mandalena LLC · In progress</span>
+        <span class="status">Full-Stack Developer Intern · Mandalena LLC</span>
         <div class="project-description">
           <p>
-            I develop features for a financial research platform serving 200+ active users, working across its
-            React and Next.js interface, PostgreSQL database, and Python data pipelines.
+            Brighter Finance helps 250+ users compare companies. I work on the dashboards, the
+            pipelines that keep them up to date and Ask Brighter, an AI assistant that cites its sources.
           </p>
-          <span class="project-tech">React / Next.js / TypeScript / Supabase / Python</span>
+          <span class="project-tech">React / Next.js / TypeScript / Supabase / Python / Redis / AWS</span>
         </div>
 
         <section aria-labelledby="features-brighter-finance" class="project-features">
           <h3 id="features-brighter-finance">My work</h3>
           <ul>
             <li>
-              <strong>Research assistant:</strong> I implemented and shipped features for Ask Brighter, a
-              member-facing assistant that retrieves published research and links answers to supporting
-              sources.
+              <strong>Ask Brighter.</strong> I indexed about 1,200 research passages and built a way
+              to select the evidence each question needs. In an offline test on 32 fictional questions,
+              that selection step cut estimated input tokens by 39.3% and kept all 33 expected references.
             </li>
             <li>
-              <strong>Automated data updates:</strong> I built Python workflows that update 80,000+ data
-              points across 12 companies daily to support interest-rate comparisons.
+              <strong>Company data.</strong> I built Python pipelines that update 80,000+ data points
+              across 12 companies daily. I also modeled Tesla’s 2029 valuation across 50,000 scenarios
+              for the tax planning tool.
             </li>
             <li>
-              <strong>Data-fetching performance:</strong> I added caching and shared fetching, reducing
-              database queries by approximately 50% and external API calls by approximately 80% in
-              burst-request tests.
+              <strong>Performance.</strong> I cached results and combined duplicate requests. In tests
+              with bursts of traffic, database queries fell by about 50% and external API calls by about 80%.
             </li>
           </ul>
         </section>
@@ -532,7 +532,7 @@
             width="1440"
           />
         </a>
-        <span class="status">Mandalena LLC</span>
+        <span class="status">Internship · Mandalena LLC</span>
         <div class="project-description">
           <p>
             Can a floor scrubber get between two rows of shelves? I worked on SiteFit to help buyers answer
@@ -548,8 +548,13 @@
               compare fleet costs and payback.
             </li>
             <li>
-              I worked on Mia, the intake assistant that asks about the task and site constraints and turns
-              the answers into a project brief.
+              I helped build Mia, the assistant that turns site requirements into a project brief.
+              After I added search over client records, the share of test answers that included every
+              required client fact rose from 16% to 95%.
+            </li>
+            <li>
+              I helped redesign the seven-step assessment so teams could switch between facilities
+              and pick up where they left off.
             </li>
             <li>
               I tested the editor on desktop and mobile, including how it handles undo, switching robots and
@@ -690,23 +695,26 @@
         <span class="status">Research in progress</span>
         <div class="project-description">
           <p>
-            I am developing a retrieval evaluation workflow for finding connected evidence across documents,
-            with extensions for de-identified email threads and multimedia. The focus is answer support,
-            context efficiency, and reproducible comparisons.
+            Can an assistant find every source it needs to answer a question? I built a Python tool
+            to test that across documents, email threads, text in images and video transcripts.
           </p>
-          <span class="project-tech">Python / Retrieval evaluation / Hybrid search / Evidence tracking</span>
+          <span class="project-tech">Python / SQLite FTS5 / MCP / Qwen3-8B</span>
         </div>
         <section class="project-features">
           <h3>My work</h3>
           <ul>
             <li>
-              The evaluation compares keyword, semantic, hybrid, and graph-assisted retrieval, alongside
-              full-context and memory-based approaches.
+              We tested 42 search configurations across three public datasets. On SciFact, combining
+              keyword and embedding search raised recall@10 from 74.4% to 81.9%.
             </li>
-            <li>It considers evidence coverage, multi-document completeness, tokens, and latency.</li>
             <li>
-              Real de-identified email validation awaits an approved sample; image text, video frames, and
-              timestamped speech are supported in the prototype, with validation on generated data.
+              On multi-source news questions, limiting repeated passages from the same article helped.
+              The share of questions where search found every required source rose from 54.1% to 59.6%.
+            </li>
+            <li>
+              On 12 questions about 71 synthetic emails, sending only the retrieved evidence to
+              Qwen3-8B used 91.9% fewer tokens than sending the full collection. A review still found
+              errors in dates and source attribution.
             </li>
           </ul>
         </section>
@@ -723,8 +731,8 @@
               src="assets/retrieval-coverage.svg"
           /></a>
           <figcaption>
-            Chart drawn from the repository's original LSI benchmark results. Coverage measures retrieved
-            documents, not answer correctness; newer neural experiments are reported separately. .
+            This earlier benchmark measures how often each method found the supporting documents.
+            Answer quality was evaluated separately.
           </figcaption>
         </figure>
       </div>
@@ -810,7 +818,7 @@
           >
           <div aria-label="Training and evaluation scope" class="training-facts">
             <div><strong>4B</strong><span>Model parameters</span></div>
-            <div><strong>&lt;5 GB</strong><span>Training VRAM</span></div>
+            <div><strong>250</strong><span>Training examples</span></div>
             <div><strong>220</strong><span>Unseen math questions</span></div>
           </div>
         </div>
@@ -819,12 +827,13 @@
           <h3>My work</h3>
           <ul>
             <li>
-              I used QLoRA for the fine-tuning experiment, with a separate evaluation set to investigate
-              whether targeted training helps mathematical reasoning.
+              I included 50 examples where the model checks its work, catches a mistake and corrects
+              its answer. I used Qwen3-14B to grade math quality separately from instruction following.
             </li>
             <li>
-              The project connects memory-efficient training with evaluation on questions excluded from the
-              training data.
+              Across 219 valid pairs, the fine-tuned model averaged 6.25/10 and the baseline with a
+              stronger prompt averaged 6.36/10. Much of the apparent gain in earlier runs came from
+              better answer formatting.
             </li>
           </ul>
         </section>
