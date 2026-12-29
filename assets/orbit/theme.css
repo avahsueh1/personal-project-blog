@@ -318,6 +318,7 @@
 .orbit .company { flex-wrap: nowrap; align-items: flex-start; }
 .orbit .company h2 { font: 570 clamp(1.35rem, 2vw, 1.65rem)/1.25 var(--sans); letter-spacing: -.035em; padding: 0; }
 .orbit .company img { flex: none; background: #f3f5ff; border-radius: .4rem; }
+.orbit #mealstretch .company img { background: transparent; border-radius: 0; }
 .orbit .employer { color: var(--muted); font-size: .875rem; margin-right: .65rem; }
 .orbit #orgorg .company img { padding: .46rem; }
 .orbit .active-tag { color: #97dcc8; font-weight: 550; }
