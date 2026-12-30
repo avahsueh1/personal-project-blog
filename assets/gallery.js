@@ -442,6 +442,7 @@
   let selectedTrip = null;
   let tripIndex = 0;
   const pinboardPanel = document.querySelector('#pinboard-panel');
+  const photoCount = document.querySelector('#gallery-count');
   const travelPanel = document.querySelector('#travel-panel');
   const tabs = [...document.querySelectorAll('.gallery-tabs button')];
 
@@ -571,16 +572,20 @@
     }
   });
 
-  function render() {
-    measure.disconnect();
-    prints.replaceChildren();
-    strip.replaceChildren();
+  function render(start = 0) {
+    photoCount.textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+    if (!start) {
+      measure.disconnect();
+      prints.replaceChildren();
+      strip.replaceChildren();
+    }
     const useFilm = main.dataset.layout === 'filmstrip';
     film.hidden = !useFilm;
     prints.hidden = useFilm;
     prints.classList.toggle('pair', photos.length === 2);
     prints.classList.toggle('trio', photos.length === 3);
     photos.forEach((photo, index) => {
+      if (index < start) return;
       const button = document.createElement('button');
       const img = picture(photo);
       button.append(img);
@@ -635,7 +640,7 @@
     const travel = tab.id === 'travel-tab';
     pinboardPanel.hidden = travel;
     travelPanel.hidden = !travel;
-    document.querySelector('.switch').hidden = travel;
+    photoCount.hidden = travel;
     for (const item of tabs) {
       item.setAttribute('aria-selected', String(item === tab));
       item.tabIndex = item === tab ? 0 : -1;
@@ -663,7 +668,31 @@
   }
   if (location.hash === '#travel') selectTab(tabs[1]);
 
-  // Keep featured photos available even when the studio is offline.
+  // Filters work immediately, even with the studio offline. Adding an album
+  // later keeps the selected filter and the currently focused button intact.
+  const filters = document.querySelector('#gallery-filters');
+  let selectedAlbum = 'All';
+  function addFilters() {
+    const available = new Set(['All', ...pinboard.map(photo => photo.category)]);
+    for (const button of filters.children) available.delete(button.textContent);
+    for (const name of available) {
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.setAttribute('aria-pressed', String(name === selectedAlbum));
+      button.onclick = () => {
+        if (name === selectedAlbum) return;
+        selectedAlbum = name;
+        for (const other of filters.children) other.setAttribute('aria-pressed', String(other === button));
+        photos = selectedAlbum === 'All' ? pinboard : pinboard.filter(photo => photo.category === selectedAlbum);
+        current = 0;
+        render();
+      };
+      filters.append(button);
+    }
+    filters.hidden = false;
+  }
+  addFilters();
+
   async function loadPublishedPhotos() {
     const { connect, getPhotos } = await import('./gallery-data.js');
     const client = await connect();
@@ -678,23 +707,11 @@
     }));
     if (!published.length) return;
 
-    const all = [...pinboard, ...published];
-    const filters = document.querySelector('#gallery-filters');
-    for (const album of ['All', ...new Set(all.map(photo => photo.category))]) {
-      const button = document.createElement('button');
-      button.textContent = album;
-      button.setAttribute('aria-pressed', String(album === 'All'));
-      button.onclick = () => {
-        for (const other of filters.children) other.setAttribute('aria-pressed', String(other === button));
-        photos = album === 'All' ? all : all.filter(photo => photo.category === album);
-        current = 0;
-        render();
-      };
-      filters.append(button);
-    }
-    filters.hidden = false;
-    photos = all;
-    render();
+    const shown = photos.length;
+    pinboard.push(...published);
+    addFilters();
+    if (selectedAlbum !== 'All') photos = pinboard.filter(photo => photo.category === selectedAlbum);
+    render(shown);
   }
 
   if (location.protocol !== 'file:') {

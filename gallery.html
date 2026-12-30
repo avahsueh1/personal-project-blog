@@ -50,7 +50,6 @@
     <main id="main" data-layout="pinboard">
       <div class="intro wrap">
         <h1>Gallery</h1>
-        <span>Life outside the code</span>
       </div>
       <div class="toolbar wrap">
         <div class="gallery-tabs" role="tablist" aria-label="Gallery">
@@ -66,23 +65,26 @@
             </svg>Travel
           </button>
         </div>
-        <div class="switch" role="group" aria-label="Gallery layout">
-          <button data-view="pinboard" title="Pinboard" aria-pressed="true">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3l7 7-2 2-2-1-4 5v3l-8-8h3l5-4-1-2zM9 15l-6 6"/></svg>
-            Pinboard
-          </button>
-          <button data-view="grid" title="Grid" aria-pressed="false">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            Grid
-          </button>
-          <button data-view="filmstrip" title="Filmstrip" aria-pressed="false">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M2 16h20M9 3v5m6-5v5M9 16v5m6-5v5"/></svg>
-            Filmstrip
-          </button>
-        </div>
+        <span id="gallery-count" role="status" aria-atomic="true"></span>
       </div>
       <div id="pinboard-panel" role="tabpanel" aria-labelledby="pinboard-tab">
-        <div id="gallery-filters" class="wrap" role="group" aria-label="Filter photos" hidden></div>
+        <div class="album-bar wrap">
+          <div id="gallery-filters" role="group" aria-label="Filter photos" hidden></div>
+          <div class="switch" role="group" aria-label="Gallery layout">
+            <button data-view="pinboard" title="Pinned photos" aria-pressed="true">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3l7 7-2 2-2-1-4 5v3l-8-8h3l5-4-1-2zM9 15l-6 6"/></svg>
+              Pinned
+            </button>
+            <button data-view="grid" title="Grid" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Grid
+            </button>
+            <button data-view="filmstrip" title="Filmstrip" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M2 16h20M9 3v5m6-5v5M9 16v5m6-5v5"/></svg>
+              Filmstrip
+            </button>
+          </div>
+        </div>
         <p id="gallery-status" class="wrap" role="status"></p>
         <section class="surface" aria-label="Photos">
           <div class="wrap">

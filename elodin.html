@@ -71,122 +71,124 @@
         ><a href="https://github.com/avahsueh1/elodin-drone-sweep">View code</a>
       </div>
       <nav aria-label="Elodin studies" class="study-nav">
-        <a href="/elodin.html" aria-current="page">Demo</a>
-        <a href="/fault-hover.html">Hover</a>
-        <a href="/emergency-landing.html">Landing</a>
-        <a href="/touchdown-spin.html">Spin</a>
+        <a href="/elodin.html" aria-current="page">Flight demo</a>
+        <a href="/fault-hover.html">Weak rotor</a>
+        <a href="/emergency-landing.html">Emergency landing</a>
+        <a href="/touchdown-spin.html">Touchdown spin</a>
         <a href="/spin-braking.html">Yaw brake</a>
         <a href="/rotors-only.html">Sliding frame</a>
         <a href="/fixed-frame.html">Fixed frame</a>
-        <a href="/adaptive-descent.html">Motor 1</a>
+        <a href="/adaptive-descent.html">Motor 1 failure</a>
         <a href="/continuous-descent.html">Replanning</a>
       </nav>
 
-      <h1>Elodin Drone Maneuver Demo</h1>
-      <p class="intro">
-        A motor-aware turn-and-return maneuver, simulated in Elodin. Built with Python and JAX as part of my
-        drone-control and robustness evaluation project.
-      </p>
-      <figure>
-        <video
-          controls
-          playsinline
-          preload="none"
-          poster="/assets/drone-preview.png"
-          aria-label="Drone maneuver and slow-motion rotor demo"
-          aria-describedby="video-caption"
-        >
-          <source src="/assets/drone-rotors-discord.mp4" type="video/mp4" />
-          <a href="/assets/drone-rotors-discord.mp4">Watch or download the MP4</a>
-        </video>
-        <figcaption id="video-caption">
-          The clip shows a nominal maneuver at 2× speed, followed by 100× slow motion to show simulated rotor
-          motion. This is a simulation, not a physical flight.
-        </figcaption>
-      </figure>
-      <div class="links"><a href="/assets/drone-rotors-discord.mp4">Open video file</a></div>
-      <section class="details" aria-labelledby="about-demo">
-        <h2 id="about-demo">Behind the demo</h2>
-        <p>
-          I developed a motor-aware yaw maneuver planner, altitude-control improvements, and reproducible
-          evaluations under motor-strength variation, synthetic sensor noise, and delayed or missing RPM
-          feedback. Development and experiment preparation are AI-assisted.
+      <article class="study-body">
+        <h1>Elodin Drone Maneuver Demo</h1>
+        <p class="intro">
+          A motor-aware turn-and-return maneuver, simulated in Elodin. Built with Python and JAX as part of my
+          drone-control and robustness evaluation project.
         </p>
-        <p>
-          In a separate held-out paired study, the revised controller increased full maneuver passes from
-          8,046 to 9,200 of 9,216 cases. All revised cases remained within the 10 ± 0.5 m altitude band; 16
-          still failed the final vertical-speed settling requirement. The nominal video above does not
-          demonstrate those fault scenarios.
-        </p>
-      </section>
-      <section class="details" aria-labelledby="faults">
-        <h2 id="faults">What happens when one rotor loses thrust?</h2>
-        <p>
-          I tested a fault-tolerant controller in 5,120 simulated flights. With one rotor at half output, the
-          adaptive controller passed all 1,024 matched trials across four rotor positions. At quarter output
-          on rotor one, it passed 48 of 256.
-        </p>
-        <a href="/fault-hover.html">Compare the flight traces and see how the controller works</a>
-      </section>
-      <section class="details">
-        <h2>Could it land on three rotors?</h2>
-        <p>
-          I tested four autonomous descent strategies over 4,096 simulations. Slowing near the ground reduced
-          median downward speed from 1.37 to 0.37 m/s. Spin still exceeded the target on every touchdown.
-        </p>
-        <a href="/emergency-landing.html">Explore the emergency landing study</a>
-      </section>
-      <section class="details">
-        <h2>Could I reduce spin at touchdown?</h2>
-        <p>
-          In 7,168 follow-up simulations, I compared shorter descents with separate tests of hypothetical air
-          resistance. Changing descent timing reduced median spin by 21%, but still missed the target.
-        </p>
-        <a href="/touchdown-spin.html">Explore the spin comparison</a>
-      </section>
-      <section class="details">
-        <h2>What would a yaw brake change?</h2>
-        <p>
-          I tested a hypothetical brake that opposes spin near the ground. With the added torque, 1,504 of
-          1,536 simulated flights met all five targets. Reducing that torque by about 20% left just one pass.
-        </p>
-        <a href="/spin-braking.html">Explore the simulated yaw brake</a>
-      </section>
-      <section class="details">
-        <h2>Could a sliding frame replace the yaw brake?</h2>
-        <p>
-          With no auxiliary yaw torque, the earlier fixed-frame controllers missed the landing targets. A
-          simulated redesign that moved the rotor mounts by 12 cm passed all 1,536 trials. I haven’t tested a
-          physical mechanism.
-        </p>
-        <a href="/rotors-only.html">Compare fixed and sliding frames</a>
-      </section>
-      <section class="details">
-        <h2>How far could software alone get?</h2>
-        <p>
-          I kept the original motor mounts and used feedback to adjust three motor speeds during a rapid
-          descent. The drone met all five targets in 1,065 of 1,536 simulations. The outcome depended on which
-          motor failed.
-        </p>
-        <a href="/fixed-frame.html">See the results by motor</a>
-      </section>
-      <section class="details">
-        <h2>What changed for motor 1?</h2>
-        <p>
-          I replanned the descent at the failure alarm. The original controller passed none of these
-          384 simulations. The new one met all five touchdown targets in 242.
-        </p>
-        <a href="/adaptive-descent.html">Compare the two descents</a>
-      </section>
-      <section class="details">
-        <h2>Did replanning throughout descent help?</h2>
-        <p>
-          I tested repeated corrections and a different hover heading. The 145° setup with repeated
-          updates met all five targets in 765 of 768 simulations. The original hover with the same
-          update interval passed 465.
-        </p>
-        <a href="/continuous-descent.html">Compare the landing strategies</a>
-      </section>
+        <figure>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="/assets/drone-preview.png"
+            aria-label="Drone maneuver and slow-motion rotor demo"
+            aria-describedby="video-caption"
+          >
+            <source src="/assets/drone-rotors-discord.mp4" type="video/mp4" />
+            <a href="/assets/drone-rotors-discord.mp4">Watch or download the MP4</a>
+          </video>
+          <figcaption id="video-caption">
+            The clip shows a nominal maneuver at 2× speed, followed by 100× slow motion to show simulated rotor
+            motion. This is a simulation, not a physical flight.
+          </figcaption>
+        </figure>
+        <div class="links"><a href="/assets/drone-rotors-discord.mp4">Open video file</a></div>
+        <section class="details" aria-labelledby="about-demo">
+          <h2 id="about-demo">Behind the demo</h2>
+          <p>
+            I developed a motor-aware yaw maneuver planner, altitude-control improvements, and reproducible
+            evaluations under motor-strength variation, synthetic sensor noise, and delayed or missing RPM
+            feedback. Development and experiment preparation are AI-assisted.
+          </p>
+          <p>
+            In a separate held-out paired study, the revised controller increased full maneuver passes from
+            8,046 to 9,200 of 9,216 cases. All revised cases remained within the 10 ± 0.5 m altitude band; 16
+            still failed the final vertical-speed settling requirement. The nominal video above does not
+            demonstrate those fault scenarios.
+          </p>
+        </section>
+        <section class="details" aria-labelledby="faults">
+          <h2 id="faults">What happens when one rotor loses thrust?</h2>
+          <p>
+            I tested a fault-tolerant controller in 5,120 simulated flights. With one rotor at half output, the
+            adaptive controller passed all 1,024 matched trials across four rotor positions. At quarter output
+            on rotor one, it passed 48 of 256.
+          </p>
+          <a href="/fault-hover.html">Compare the flight traces and see how the controller works</a>
+        </section>
+        <section class="details">
+          <h2>Could it land on three rotors?</h2>
+          <p>
+            I tested four autonomous descent strategies over 4,096 simulations. Slowing near the ground reduced
+            median downward speed from 1.37 to 0.37 m/s. Spin still exceeded the target on every touchdown.
+          </p>
+          <a href="/emergency-landing.html">Explore the emergency landing study</a>
+        </section>
+        <section class="details">
+          <h2>Could I reduce spin at touchdown?</h2>
+          <p>
+            In 7,168 follow-up simulations, I compared shorter descents with separate tests of hypothetical air
+            resistance. Changing descent timing reduced median spin by 21%, but still missed the target.
+          </p>
+          <a href="/touchdown-spin.html">Explore the spin comparison</a>
+        </section>
+        <section class="details">
+          <h2>What would a yaw brake change?</h2>
+          <p>
+            I tested a hypothetical brake that opposes spin near the ground. With the added torque, 1,504 of
+            1,536 simulated flights met all five targets. Reducing that torque by about 20% left just one pass.
+          </p>
+          <a href="/spin-braking.html">Explore the simulated yaw brake</a>
+        </section>
+        <section class="details">
+          <h2>Could a sliding frame replace the yaw brake?</h2>
+          <p>
+            With no auxiliary yaw torque, the earlier fixed-frame controllers missed the landing targets. A
+            simulated redesign that moved the rotor mounts by 12 cm passed all 1,536 trials. I haven’t tested a
+            physical mechanism.
+          </p>
+          <a href="/rotors-only.html">Compare fixed and sliding frames</a>
+        </section>
+        <section class="details">
+          <h2>How far could software alone get?</h2>
+          <p>
+            I kept the original motor mounts and used feedback to adjust three motor speeds during a rapid
+            descent. The drone met all five targets in 1,065 of 1,536 simulations. The outcome depended on which
+            motor failed.
+          </p>
+          <a href="/fixed-frame.html">See the results by motor</a>
+        </section>
+        <section class="details">
+          <h2>What changed for motor 1?</h2>
+          <p>
+            I replanned the descent at the failure alarm. The original controller passed none of these
+            384 simulations. The new one met all five touchdown targets in 242.
+          </p>
+          <a href="/adaptive-descent.html">Compare the two descents</a>
+        </section>
+        <section class="details">
+          <h2>Did replanning throughout descent help?</h2>
+          <p>
+            I tested repeated corrections and a different hover heading. The 145° setup with repeated
+            updates met all five targets in 765 of 768 simulations. The original hover with the same
+            update interval passed 465.
+          </p>
+          <a href="/continuous-descent.html">Compare the landing strategies</a>
+        </section>
+      </article>
     </main>
     <footer class="site-footer wrap">
       <a href="mailto:avahsueh1@ucla.edu">avahsueh1@ucla.edu</a> <a href="#main">Back to top</a>

@@ -39,7 +39,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(max-width: 47rem)').addEventListener('change', () => {
+matchMedia('(max-width: 55rem)').addEventListener('change', () => {
   navigation.classList.remove('menu-animated');
   closeMenu();
 });
@@ -92,7 +92,20 @@ if (filters) {
   }
   buttons.forEach(button => button.addEventListener('click', () => filterBy(button)));
   filterBy(buttons[0]);
-  filters.hidden = false;
+  const views = document.querySelectorAll('[data-layout-mode]');
+  const list = document.querySelector('#work .project-list');
+  function showLayout(mode) {
+    list.classList.toggle('compact', mode === 'list');
+    views.forEach(view => view.setAttribute('aria-pressed', String(view.dataset.layoutMode === mode)));
+  }
+  views.forEach(view => view.addEventListener('click', () => {
+    showLayout(view.dataset.layoutMode);
+    try { sessionStorage.setItem('project-layout', view.dataset.layoutMode); } catch {}
+  }));
+  try {
+    if (sessionStorage.getItem('project-layout') === 'list') showLayout('list');
+  } catch {}
+  filters.closest('.project-toolbar').hidden = false;
 
   // A link from a study can target an item hidden by an earlier filter.
   window.addEventListener('hashchange', () => {
@@ -149,6 +162,7 @@ if (preview) {
     const y = event.detail ? event.clientY : before.top;
     const zoomIn = preview.getAttribute('aria-pressed') === 'false';
     preview.setAttribute('aria-pressed', String(zoomIn));
+    preview.setAttribute('aria-label', zoomIn ? 'Reduce résumé preview' : 'Enlarge résumé preview');
     const resized = preview.getBoundingClientRect();
     const scale = resized.width / before.width;
     frame.scrollLeft += resized.left + (x - before.left) * scale - x;
