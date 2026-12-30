@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/assets/site.css" />
     <script src="/assets/site.js" defer></script>
     <link rel="stylesheet" href="/assets/orbit/theme.css" />
+    <link rel="stylesheet" href="/assets/orbit/projects.css" />
     <script src="/assets/orbit/fjord.js" defer></script>
     <script src="/assets/orbit/scene.js" defer></script>
     <script src="/assets/orbit/vista.js" defer></script>
@@ -41,239 +42,174 @@
     <main class="wrap page" id="main">
       <section id="work">
         <h1>Projects</h1>
-        <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button type="button" aria-pressed="true">All</button
-          ><button type="button" aria-pressed="false">Software</button
-          ><button type="button" aria-pressed="false">AI &amp; ML</button
-          ><button type="button" aria-pressed="false">Robotics</button
-          ><button type="button" aria-pressed="false">Data</button>
-          <span id="filter-count" role="status"></span>
+        <div class="project-toolbar" hidden>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Software</button>
+            <button type="button" aria-pressed="false">AI &amp; ML</button>
+            <button type="button" aria-pressed="false">Robotics</button>
+            <button type="button" aria-pressed="false">Data</button>
+          </div>
+          <span id="filter-count" role="status" aria-atomic="true"></span>
+          <div class="project-views" role="group" aria-label="Project layout">
+            <button type="button" data-layout-mode="grid" aria-label="Project previews" title="Project previews" aria-pressed="true">
+              <svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m3 17 4-4 3 3 5-5 6 6"/>
+              </svg>
+            </button>
+            <button type="button" data-layout-mode="list" aria-label="Compact list" title="Compact list" aria-pressed="false">
+              <svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+            </button>
+          </div>
         </div>
         <div class="project-list">
           <article class="project" id="elodin" data-category="Robotics">
-            <button
-              aria-haspopup="dialog"
-              aria-label="Play the Elodin drone demo"
-              class="card-preview"
-              data-play=""
-              data-project-dialog="details-elodin"
-              type="button"
-            >
-              <img alt="" decoding="async" loading="lazy" src="/assets/drone-preview.png" /><span
-                aria-hidden="true"
-                class="play"
-                ><svg fill="currentColor" height="17" viewBox="0 0 24 24" width="17">
-                  <path d="M6 3 21 12 6 21Z"></path></svg
-              ></span>
-            </button>
-            <h2>Elodin Drone Maneuver Planner</h2>
-            <p>
-              I replanned a simulated drone’s descent after motor 1 failed. With a 145° hover heading, it met all five
-              landing targets in 765 of 768 simulations.
-            </p>
-            <div class="card-footer">
-              <button type="button" data-project-dialog="details-elodin" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Elodin Drone Maneuver Planner</span>
+            <div class="project-cover">
+              <img alt="" decoding="async" src="/assets/drone-preview.png" />
+              <button type="button" class="play" data-project-dialog="details-elodin" data-play aria-haspopup="dialog" aria-label="Play the Elodin drone demo">
+                <svg aria-hidden="true" fill="currentColor" width="16" height="16" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>
               </button>
-              <a
-                aria-label="Landing results · Elodin Drone Maneuver Planner"
-                class="project-link demo-link"
-                href="/continuous-descent.html"
-                >Landing results</a
-              >
+            </div>
+            <span class="project-type">Robotics</span>
+            <h2 class="project-title">Elodin Drone Planner</h2>
+            <p>I replanned a drone’s descent after one motor failed. With a 145° hover heading, it met all five landing targets in 765 of 768 simulations.</p>
+            <div class="card-footer">
+              <button type="button" data-project-dialog="details-elodin" aria-haspopup="dialog" aria-label="View details for Elodin Drone Planner"><span>View details</span></button>
+              <a href="/continuous-descent.html" aria-label="Landing results · Elodin Drone Planner">Landing results</a>
             </div>
           </article>
           <article class="project" id="brighter-finance" data-category="Software">
-            <div aria-hidden="true" class="card-preview">
-              <img alt="" decoding="async" loading="lazy" src="/assets/brighter-finance-screen.png" />
+            <div class="project-cover">
+              <img alt="" decoding="async" src="/assets/brighter-finance-screen.png" />
             </div>
-            <h2>Brighter Finance</h2>
-            <p>I built tools to compare company data and ask questions about published research.</p>
+            <span class="project-type">Software</span>
+            <h2 class="project-title">Brighter Finance</h2>
+            <p>I built dashboards for comparing companies and a research assistant that links each answer to the reports it used.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-brighter-finance" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Brighter Finance</span>
-              </button>
-              <a
-                aria-label="Live demo · Brighter Finance"
-                class="project-link demo-link"
-                href="https://brighterfinance.com/demo"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Live demo</a
-              >
+              <button type="button" data-project-dialog="details-brighter-finance" aria-haspopup="dialog" aria-label="View details for Brighter Finance"><span>View details</span></button>
+              <a href="https://brighterfinance.com/demo" target="_blank" rel="noopener noreferrer" aria-label="Live demo · Brighter Finance">Live demo</a>
             </div>
           </article>
           <article class="project" id="brighter-robots" data-category="Robotics">
-            <div aria-hidden="true" class="card-preview">
-              <img alt="" decoding="async" loading="lazy" src="/assets/brighter-robots-screen.png" />
+            <div class="project-cover">
+              <img alt="" decoding="async" src="/assets/brighter-robots-screen.png" />
             </div>
-            <h2>Brighter Robots</h2>
-            <p>
-              I worked on tools that help businesses compare robots and check whether they fit in a workspace.
-            </p>
+            <span class="project-type">Robotics</span>
+            <h2 class="project-title">Brighter Robots</h2>
+            <p>Can a floor scrubber fit between two rows of shelves? I built a 3D workspace to test routes and compare fleet costs.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-brighter-robots" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Brighter Robots</span>
-              </button>
-              <a
-                aria-label="Live demo · Brighter Robots"
-                class="project-link demo-link"
-                href="https://brighterrobots.com/try-sitefit"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Live demo</a
-              >
+              <button type="button" data-project-dialog="details-brighter-robots" aria-haspopup="dialog" aria-label="View details for Brighter Robots"><span>View details</span></button>
+              <a href="https://brighterrobots.com/try-sitefit" target="_blank" rel="noopener noreferrer" aria-label="Live demo · Brighter Robots">Live demo</a>
             </div>
           </article>
           <article class="project" id="nourishme" data-category="Software">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/nourishme-screen.png" />
             </div>
-            <h2>NourishMe</h2>
-            <p>A nutrition app that brings food logs, symptoms, and health records into one place.</p>
+            <span class="project-type">Software</span>
+            <h2 class="project-title">NourishMe</h2>
+            <p>With NourishMe, people can log meals and symptoms alongside their health records and track nutrition over time.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-nourishme" aria-haspopup="dialog">
-                View details<span class="sr-only"> for NourishMe</span>
-              </button>
-              <a
-                aria-label="Live demo · NourishMe"
-                class="project-link demo-link"
-                href="https://www.nourishme.lol/demo"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Live demo</a
-              >
+              <button type="button" data-project-dialog="details-nourishme" aria-haspopup="dialog" aria-label="View details for NourishMe"><span>View details</span></button>
+              <a href="https://www.nourishme.lol/demo" target="_blank" rel="noopener noreferrer" aria-label="Live demo · NourishMe">Live demo</a>
             </div>
           </article>
           <article class="project" id="mujoco" data-category="Robotics">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" loading="lazy" src="/assets/orbit/motion-plan.svg" />
             </div>
-            <h2>Fusion-to-MuJoCo Harness</h2>
-            <p>
-              A tool that turns motion requests into validated plans and replays them in a robot simulator.
-            </p>
+            <span class="project-type">Robotics</span>
+            <h2 class="project-title">Fusion to MuJoCo</h2>
+            <p>My tool turns plain-language instructions into a motion plan, checks the robot’s joint limits and replays the motion in MuJoCo.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-mujoco" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Fusion-to-MuJoCo Harness</span>
-              </button>
-              <a
-                aria-label="Organization · Fusion-to-MuJoCo Harness"
-                class="project-link"
-                href="https://github.com/PhysicalAI-BML"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Organization</a
-              >
+              <button type="button" data-project-dialog="details-mujoco" aria-haspopup="dialog" aria-label="View details for Fusion to MuJoCo"><span>View details</span></button>
+              <a href="https://github.com/PhysicalAI-BML" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Fusion to MuJoCo">GitHub</a>
             </div>
           </article>
           <article class="project" id="retrieval" data-category="AI &amp; ML">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/retrieval-coverage.svg" />
             </div>
-            <h2>Evidence-Based Retrieval</h2>
-            <p>
-              I compare how well search methods find supporting evidence in documents, email, and multimedia.
-            </p>
+            <span class="project-type">AI &amp; ML</span>
+            <h2 class="project-title">Evidence Retrieval</h2>
+            <p>We tested 42 search configurations. On SciFact, combining keyword and semantic search raised recall from 74.4% to 81.9%.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-retrieval" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Evidence-Based Retrieval</span>
-              </button>
+              <button type="button" data-project-dialog="details-retrieval" aria-haspopup="dialog" aria-label="View details for Evidence Retrieval"><span>View details</span></button>
+              <a href="https://github.com/avahsueh1/indexing-workflow" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Evidence Retrieval">GitHub</a>
             </div>
           </article>
           <article class="project" id="qdrant" data-category="Software">
-            <div aria-hidden="true" class="card-preview">
-              <code class="path-diff">
+            <div class="project-cover">
+              <code aria-hidden="true" class="path-diff">
                 <span class="removed">− 1.mmap</span>
                 <span class="added">+ /qdrant/vector_storage/<b>chunk 1.mmap</b></span>
               </code>
             </div>
-            <h2>Qdrant Diagnostics</h2>
-            <p>I fixed a bug that misread filenames with spaces and skewed memory reports.</p>
+            <span class="project-type">Software</span>
+            <h2 class="project-title">Qdrant Diagnostics</h2>
+            <p>A space in a filename threw off Qdrant’s memory reports. I fixed the parser and added six tests to cover the edge cases.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-qdrant" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Qdrant Diagnostics</span>
-              </button>
-              <a
-                aria-label="Contribution · Qdrant Diagnostics"
-                class="project-link"
-                href="https://github.com/qdrant/qdrant/pull/11802"
-                rel="noopener noreferrer"
-                target="_blank"
-                >Contribution</a
-              >
+              <button type="button" data-project-dialog="details-qdrant" aria-haspopup="dialog" aria-label="View details for Qdrant Diagnostics"><span>View details</span></button>
+              <a href="https://github.com/qdrant/qdrant/pull/11802" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Qdrant Diagnostics">GitHub</a>
             </div>
           </article>
           <article class="project" id="qwen-sft" data-category="AI &amp; ML">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/qwen-evaluation.svg" />
             </div>
-            <h2>Qwen Reasoning Fine-Tuning</h2>
-            <p>I tested how fine-tuning affected Qwen’s math reasoning on held-out questions.</p>
+            <span class="project-type">AI &amp; ML</span>
+            <h2 class="project-title">Fine-tuning Qwen</h2>
+            <p>Did fine-tuning help Qwen solve math problems? Across 219 comparisons, the original model with a stronger prompt scored slightly higher.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-qwen-sft" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Qwen Reasoning Fine-Tuning</span>
-              </button>
+              <button type="button" data-project-dialog="details-qwen-sft" aria-haspopup="dialog" aria-label="View details for Fine-tuning Qwen"><span>View details</span></button>
+              <a href="https://github.com/avahsueh1/quant-qwen" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Fine-tuning Qwen">GitHub</a>
             </div>
           </article>
           <article class="project" id="yelp" data-category="Data">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/yelp-sentiment.png" />
             </div>
-            <h2>Yelp QSR Analytics</h2>
-            <p>
-              I analyzed more than six million Yelp reviews to compare ratings, sentiment, and themes across
-              restaurant brands.
-            </p>
+            <span class="project-type">Data</span>
+            <h2 class="project-title">Yelp Review Analysis</h2>
+            <p>I analyzed over six million Yelp reviews to see how comments about food and service lined up with star ratings.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-yelp" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Yelp QSR Analytics</span>
-              </button>
+              <button type="button" data-project-dialog="details-yelp" aria-haspopup="dialog" aria-label="View details for Yelp Review Analysis"><span>View details</span></button>
+              <a href="https://github.com/avahsueh1/yelp-qsr-business-analysis" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Yelp Review Analysis">GitHub</a>
             </div>
           </article>
           <article class="project" id="options" data-category="Data">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/options-notebook.png" />
             </div>
-            <h2>Options Backtesting</h2>
-            <p>
-              A Python notebook for testing how an AAPL options strategy behaves under different pricing
-              assumptions.
-            </p>
+            <span class="project-type">Data</span>
+            <h2 class="project-title">Options Backtesting</h2>
+            <p>I used seven years of Apple stock data to simulate a wheel strategy and compare its exposure with buying and holding the stock.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-options" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Options Backtesting</span>
-              </button>
+              <button type="button" data-project-dialog="details-options" aria-haspopup="dialog" aria-label="View details for Options Backtesting"><span>View details</span></button>
+              <a href="https://github.com/avahsueh1/options-backtesting" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Options Backtesting">GitHub</a>
             </div>
           </article>
           <article class="project" id="automation" data-category="AI &amp; ML">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" loading="lazy" src="/assets/orbit/draft-review.svg" />
             </div>
-            <h2>Agentic Workflow Automation</h2>
-            <p>
-              I built tools to help people draft content, coordinate work, and organize files while keeping
-              review in their hands.
-            </p>
+            <span class="project-type">AI &amp; ML</span>
+            <h2 class="project-title">Workflow Automation</h2>
+            <p>My tools organize files and draft content for review at Art with Francis. They’ve saved an estimated 100 hours of manual work.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-automation" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Agentic Workflow Automation</span>
-              </button>
+              <button type="button" data-project-dialog="details-automation" aria-haspopup="dialog" aria-label="View details for Workflow Automation"><span>View details</span></button>
             </div>
           </article>
           <article class="project" id="copart" data-category="Data">
-            <div aria-hidden="true" class="card-preview">
+            <div class="project-cover">
               <img alt="" decoding="async" loading="lazy" src="/assets/copart-weather-forecast.svg" />
             </div>
-            <h2>Weather-Informed Forecasting for Copart</h2>
-            <p>
-              I compared seasonal forecasts for quarterly hail and flood counts using 16 years of weather
-              data.
-            </p>
+            <span class="project-type">Data</span>
+            <h2 class="project-title">Copart Weather Forecasts</h2>
+            <p>I used 16 years of NOAA data to forecast quarterly hail and flood counts for Copart and estimate the margin of error.</p>
             <div class="card-footer">
-              <button type="button" data-project-dialog="details-copart" aria-haspopup="dialog">
-                View details<span class="sr-only"> for Weather-Informed Forecasting for Copart</span>
-              </button>
+              <button type="button" data-project-dialog="details-copart" aria-haspopup="dialog" aria-label="View details for Copart Weather Forecasts"><span>View details</span></button>
+              <a href="https://github.com/avahsueh1/citadel-comp" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Copart Weather Forecasts">GitHub</a>
             </div>
           </article>
         </div>
@@ -283,6 +219,7 @@
       <div class="dialog-header">
         <div class="dialog-title-links">
           <h2 id="dialog-title-elodin">Elodin Drone Maneuver Planner</h2>
+          <a href="/continuous-descent.html">Landing results</a>
           <a
             class="project-link github-link"
             href="https://github.com/avahsueh1/elodin-drone-sweep"
@@ -316,6 +253,9 @@
         <span class="status">Independent project / Open source</span>
         <div class="project-description">
           <p>
+            I replanned a simulated drone’s descent after motor 1 failed. With a 145° hover heading, it met all five landing targets in 765 of 768 simulations.
+          </p>
+          <p>
             I built a motor-aware yaw maneuver planner and a reproducible simulation workflow to study weak
             motors, sensor noise, and delayed or missing RPM feedback. The project combines controller
             improvements with paired experiments and focused upstream fixes.
@@ -337,50 +277,21 @@
             >Yaw mixer contribution</a
           ><a href="/elodin.html">Full drone demo</a>
         </div>
-        <p>
-          In a separate hover study, I tested a controller that detects and compensates for a weak rotor. It
-          passed all 1,024 half-output trials across four rotor positions. With one rotor completely off, it
-          passed none. <a href="/fault-hover.html">View the hover study</a>
-        </p>
-        <p>
-          My next controller let the drone spin while it descended. Slowing near the ground reduced median
-          downward speed by 73%, but every touchdown exceeded my spin limit.
-          <a href="/emergency-landing.html">Explore the emergency landing study</a>
-        </p>
-        <p>
-          In a follow-up, a shorter descent cut median spin from 352°/s to 278°/s. All 1,024 matched flights
-          still exceeded the 90°/s target. <a href="/touchdown-spin.html">Explore the spin comparison</a>
-        </p>
-        <p>
-          I modeled an extra yaw brake. It helped 1,504 of 1,536 simulated flights meet all five targets. The
-          original aircraft lacks this brake, and the rotor-only adjustment passed none.
-          <a href="/spin-braking.html">Explore the simulated yaw brake</a>
-        </p>
-        <p>
-          Without a brake, a hypothetical 12 cm frame shift met all five landing targets in 1,536 simulated
-          flights. The three fixed-frame strategies in that comparison all fell short.
-          <a href="/rotors-only.html">Compare fixed and sliding frames</a>
-        </p>
-        <p>
-          I went back to the original frame and programmed the three remaining motors to follow a planned
-          descent. Feedback raised the five-target pass count from 1 to 1,065 out of 1,536 compared with
-          replaying the same commands. That controller missed the spin limit every time motor 1 failed.
-          <a href="/fixed-frame.html">Explore the software-only landing tests</a>
-        </p>
-          <p>
-            For motor 1, I used the drone’s estimated motion at the alarm to plan a different descent for
-            each flight. Median spin fell from 99.6°/s to 89.6°/s. In the same 384 simulations, 242 met all
-            five landing targets. The planner assumes ideal vertical measurements and takes time to solve
-            offline. <a href="/adaptive-descent.html">See the motor 1 experiment</a>
-          </p>
-          <p>
-            I then tried updating the descent every 150 milliseconds. That passed 465 of 768 simulations
-            with the original hover and 765 with a 145° heading and a retuned plan. The 145° setup
-            also passed 763 trials with a single plan.
-            <a href="/continuous-descent.html">Compare all four landing tests</a>
-          </p>
+        <details class="flight-notes">
+          <summary>Eight flight studies</summary>
+          <ol>
+            <li>In a separate hover study, I tested a controller that detects and compensates for a weak rotor. It passed all 1,024 half-output trials across four rotor positions. With one rotor completely off, it passed none. <a href="/fault-hover.html">View the hover study</a></li>
+            <li>My next controller let the drone spin while it descended. Slowing near the ground reduced median downward speed by 73%, but every touchdown exceeded my spin limit. <a href="/emergency-landing.html">Explore the emergency landing study</a></li>
+            <li>In a follow-up, a shorter descent cut median spin from 352°/s to 278°/s. All 1,024 matched flights still exceeded the 90°/s target. <a href="/touchdown-spin.html">Explore the spin comparison</a></li>
+            <li>I modeled an extra yaw brake. It helped 1,504 of 1,536 simulated flights meet all five targets. The original aircraft lacks this brake, and the rotor-only adjustment passed none. <a href="/spin-braking.html">Explore the simulated yaw brake</a></li>
+            <li>Without a brake, a hypothetical 12 cm frame shift met all five landing targets in 1,536 simulated flights. The three fixed-frame strategies in that comparison all fell short. <a href="/rotors-only.html">Compare fixed and sliding frames</a></li>
+            <li>I went back to the original frame and programmed the three remaining motors to follow a planned descent. Feedback raised the five-target pass count from 1 to 1,065 out of 1,536 compared with replaying the same commands. That controller missed the spin limit every time motor 1 failed. <a href="/fixed-frame.html">Explore the software-only landing tests</a></li>
+            <li>For motor 1, I used the drone’s estimated motion at the alarm to plan a different descent for each flight. Median spin fell from 99.6°/s to 89.6°/s. In the same 384 simulations, 242 met all five landing targets. The planner assumes ideal vertical measurements and takes time to solve offline. <a href="/adaptive-descent.html">See the motor 1 experiment</a></li>
+            <li>I then tried updating the descent every 150 milliseconds. That passed 465 of 768 simulations with the original hover and 765 with a 145° heading and a retuned plan. The 145° setup also passed 763 trials with a single plan. <a href="/continuous-descent.html">Compare all four landing tests</a></li>
+          </ol>
+        </details>
         <section class="project-features">
-          <h3>Experiments, results, and limitations</h3>
+          <h3>Results and limitations</h3>
           <ul>
             <li>
               In a held-out paired study, age-aware RPM compensation increased full maneuver passes from 8,046

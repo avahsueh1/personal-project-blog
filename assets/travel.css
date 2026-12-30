@@ -1,26 +1,9 @@
-.toolbar { position: relative; justify-content: start; padding-bottom: 0; }
-.gallery-tabs, .gallery-tabs button { display: flex; align-items: center; justify-content: center; }
-.gallery-tabs { gap: clamp(1.3rem, 3vw, 2.5rem); }
-.gallery-tabs button {
-  color: var(--muted); gap: .55rem; padding: .7rem .35rem 1.05rem;
-  font: 550 1rem/1.6 Manrope, "Segoe UI", sans-serif;
-  border-bottom: 2px solid transparent;
-}
-.gallery-tabs .icon { width: 21px; height: 21px; }
-.gallery-tabs button:hover, .gallery-tabs [aria-selected=true] { color: var(--accent); }
-.gallery-tabs [aria-selected=true] { border-color: currentColor; }
-.toolbar .switch { position: absolute; right: 0; bottom: .65rem; padding: 2px; }
-.toolbar .switch button { font-size: 0; gap: 0; padding: 0; width: 44px; min-height: 44px; }
-.toolbar .switch .icon { display: block; }
-#gallery-filters { padding-block: .75rem; }
-
 /* Let the map take the space left after the actual title and tab heights. */
 main:has(#travel-panel:not([hidden])) {
   display: grid; grid-template-rows: auto auto minmax(15rem, 1fr);
   height: min(calc(100svh - var(--header) - 1px), 59rem);
 }
 body[data-page=gallery]:has(#travel-panel:not([hidden])) { --title-space: clamp(3rem, 11svh, 7rem); }
-main:has(#travel-panel:not([hidden])) .intro > span { display: none; }
 main:has(#travel-panel:not([hidden])) .intro {
   padding-block: .35rem;
 }
@@ -30,7 +13,7 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 }
 #travel-panel {
   background: transparent;
-  border-top: 1px solid var(--line); padding-block: clamp(.6rem, 2.1svh, 1.5rem);
+  padding-block: clamp(.6rem, 2.1svh, 1.5rem);
 }
 #travel-panel .wrap, .atlas { height: 100%; }
 .atlas {
@@ -60,6 +43,7 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
   color: var(--ink); font: 400 1.6rem/1 Arial, sans-serif;
 }
 .map-actions button + button { border-top: 1px solid var(--line); }
+.map-actions button:active, #map-back:active { opacity: .75; }
 .map-actions button:hover { color: var(--accent); }
 .map-actions button:disabled { opacity: .32; cursor: default; }
 .compass { width: 54px; bottom: 1rem; left: 1rem; color: #c8d4ff; pointer-events: none; }
@@ -104,13 +88,13 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 .map-print {
   display: block; position: absolute; width: calc(var(--size) * var(--scale)); top: calc(50% - var(--rise)); left: calc(50% + var(--offset));
   transform: translate(-50%, -50%) rotate(var(--tilt)); padding: 6px 6px 7px;
-  color: var(--ink); background: #1a1e30; border-radius: 2px;
+  color: #1d2432; background: #f0efe9; border-radius: 2px;
   box-shadow: 0 2px 4px #0000005c, 1px 8px 18px #05091ab0;
   text-align: center; font: 600 clamp(.72rem, min(1.27cqw, 2.65cqh), .94rem)/1.35 Manrope, sans-serif;
 }
 .stack .map-print::before {
   content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(-11deg);
-  background: #282f4c; box-shadow: 0 2px 5px #0006;
+  background: #cccac1; box-shadow: 0 2px 5px #0006;
 }
 :is(.west, .europe, .lower-left, .upper-right).stack .map-print::before { transform: rotate(10deg); }
 #travel-map .map-print img { margin-bottom: 6px; width: 100%; aspect-ratio: 1.4; object-fit: cover; object-position: 50% 25%; }
@@ -122,7 +106,7 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
 .map-pin:is(.west, .europe, .middle-east) .map-count { padding-inline: .45rem; background: #39488cee; }
 .map-pin:focus-visible { outline: none; }
 .map-pin:focus-visible .map-print { outline: 3px solid var(--accent); outline-offset: 4px; }
-.map-pin:is(:hover, :focus-visible) .map-print { color: var(--accent); transform: translate(-50%, -50%) translateY(-4px) rotate(0); }
+.map-pin:is(:hover, :focus-visible) .map-print { color: #303d62; transform: translate(-50%, -50%) translateY(-4px) rotate(0); }
 @media (prefers-reduced-motion: no-preference) { .map-print { transition: transform .2s ease-out; } }
 @container (aspect-ratio > 2.12) {
   .map-actions { top: 60%; }
@@ -168,23 +152,6 @@ main:has(#travel-panel:not([hidden])) .intro h1 { font-size: min(7vw, 6.6svh, 3.
   .map-actions { top: 65%; }
   .map-actions button { width: 32px; height: 32px; }
   #map-back { top: .4rem; left: .4rem; padding: .4rem .6rem; }
-}
-@media (max-width: 47rem) {
-  .toolbar { justify-content: space-between; }
-  .toolbar .switch { position: static; margin-bottom: .5rem; }
-  .toolbar:has(.switch[hidden]) { justify-content: center; }
-}
-@media (max-width: 36rem) {
-  .gallery-tabs { gap: clamp(.8rem, 4vw, 1.4rem); }
-  .gallery-tabs button { min-height: 58px; font-size: .94rem; padding: .6rem 0; }
-  .gallery-tabs .icon { display: none; }
-  .toolbar .switch { margin-bottom: .4rem; }
-  .toolbar:has(.switch[hidden]) { justify-content: start; }
-}
-@media (max-width: 22rem) {
-  .gallery-tabs { gap: .7rem; }
-  .gallery-tabs button { font-size: .84rem; }
-  .toolbar .switch { gap: 0; padding: 0; }
 }
 @media (max-height: 32rem) and (min-width: 35rem) {
   body:has(#travel-panel:not([hidden])) { --header: 3rem; }
